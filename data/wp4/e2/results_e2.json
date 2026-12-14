@@ -1,0 +1,2872 @@
+{
+  "attribution": {
+    "mean_effective_sources": 2.94712962223917,
+    "mean_top1_bootstrap_support": 0.710548780487805,
+    "mean_view_agreement": 0.536585365853659,
+    "median_top1_bootstrap_support": 0.7025,
+    "n_support_ge_080": 34,
+    "n_targets": 82,
+    "region_counts": {
+      "Guangdong_East_Enclave": 2,
+      "Guangdong_West_Pearl": 8,
+      "Guangxi": 30,
+      "Hainan": 2,
+      "Hunan_Jiangxi_Zhejiang_Shaanxi": 24,
+      "Sichuan_Chongqing": 7,
+      "Southeast_Asia": 3,
+      "Taiwan": 6
+    },
+    "top1_counts": {
+      "longhua": 26,
+      "meihui": 14,
+      "ninglong": 10,
+      "tingzhou": 6,
+      "tonggui": 0,
+      "yuebei": 21,
+      "yuxin": 5
+    }
+  },
+  "case_studies": [
+    {
+      "case": "Taiwan Sixian -> Meihui",
+      "contact_checks": {},
+      "criterion": "top1",
+      "expected_clusters": [
+        "meihui"
+      ],
+      "expected_nearest": {},
+      "interpretation": "Both Sixian varieties should reconstruct to the Meixian–Huizhou heartland.",
+      "lect_ids": [
+        "tw-sixian",
+        "tw-nansixian"
+      ],
+      "observed": [
+        {
+          "component_ok": true,
+          "contact_mandarin": 0.0433066,
+          "contact_min": 0.0,
+          "contact_observed": {},
+          "contact_ok": true,
+          "contact_yue_gx": 0.0681202039855556,
+          "expected_weight": 0.91293500633451,
+          "founder_retention": 0.6703484125,
+          "hailu_reference_dist": 0.129782515073213,
+          "hailu_reference_rank": 39,
+          "lect_id": "tw-sixian",
+          "nearest_homeland_dist": 0.241238589708793,
+          "nearest_homeland_phon_dist": 0.0562669908966205,
+          "nearest_homeland_phon_slug": "mcp_093",
+          "nearest_homeland_slug": "mcp_151",
+          "status": "supported",
+          "top1_bootstrap_support": 1.0,
+          "top1_homeland": "meihui",
+          "top1_ok": true,
+          "top1_weight": 0.91293500633451,
+          "top2_homeland": "longhua",
+          "top2_ok": true,
+          "top2_weight": 0.0506620342547735
+        },
+        {
+          "component_ok": true,
+          "contact_mandarin": 0.0413079733333333,
+          "contact_min": 0.0,
+          "contact_observed": {},
+          "contact_ok": true,
+          "contact_yue_gx": 0.0684170426683333,
+          "expected_weight": 0.875151721659783,
+          "founder_retention": 0.66856215,
+          "hailu_reference_dist": 0.13008151008151,
+          "hailu_reference_rank": 38,
+          "lect_id": "tw-nansixian",
+          "nearest_homeland_dist": 0.246110254475234,
+          "nearest_homeland_phon_dist": 0.0538676892380596,
+          "nearest_homeland_phon_slug": "mcp_093",
+          "nearest_homeland_slug": "mcp_093",
+          "status": "supported",
+          "top1_bootstrap_support": 1.0,
+          "top1_homeland": "meihui",
+          "top1_ok": true,
+          "top1_weight": 0.875151721659783,
+          "top2_homeland": "longhua",
+          "top2_ok": true,
+          "top2_weight": 0.057487081191213
+        }
+      ],
+      "pass": true,
+      "status": "supported"
+    },
+    {
+      "case": "Taiwan Hailu -> Luhe (Hailu reference)",
+      "contact_checks": {},
+      "criterion": "reference-only",
+      "expected_clusters": [],
+      "expected_nearest": {},
+      "interpretation": "Hailu is a single-lect reference group outside the seven-component basis; the 7-cluster model assigns the nearest Longhua admixture, while the Hailu reference (Luhe) is ranked fifth in the phonetic distance profile (d = 0.069, within 0.01 of the nearest individual).",
+      "lect_ids": [
+        "tw-hailu"
+      ],
+      "observed": [
+        {
+          "component_ok": false,
+          "contact_mandarin": 0.0451167466666667,
+          "contact_min": 0.0,
+          "contact_observed": {},
+          "contact_ok": true,
+          "contact_yue_gx": 0.0657667194487407,
+          "expected_weight": 0.0,
+          "founder_retention": 0.665998383333333,
+          "hailu_reference_dist": 0.0685105240549828,
+          "hailu_reference_rank": 5,
+          "lect_id": "tw-hailu",
+          "nearest_homeland_dist": 0.188463365245521,
+          "nearest_homeland_phon_dist": 0.0601857872735718,
+          "nearest_homeland_phon_slug": "mcp_082",
+          "nearest_homeland_slug": "mcp_082",
+          "status": "reference_only",
+          "top1_bootstrap_support": 1.0,
+          "top1_homeland": "longhua",
+          "top1_ok": false,
+          "top1_weight": 0.877498448994943,
+          "top2_homeland": "meihui",
+          "top2_ok": false,
+          "top2_weight": 0.051252733168004
+        }
+      ],
+      "pass": null,
+      "status": "reference_only"
+    },
+    {
+      "case": "Sichuan Chengdu Longtan/Heping -> Meihui or Longhua + Mandarin drift",
+      "contact_checks": {
+        "mcp_077": [
+          [
+            "contact_mandarin",
+            0.45
+          ]
+        ],
+        "mcp_080": [
+          [
+            "contact_mandarin",
+            0.45
+          ]
+        ]
+      },
+      "criterion": "top2_or_component + Mandarin contact",
+      "expected_clusters": [
+        "meihui",
+        "longhua"
+      ],
+      "expected_nearest": {},
+      "interpretation": "Chengdu Hakka genealogies point to Meixian/Wuhua; the structural profile should retain a Longhua/Meihui component while showing strong Southwestern Mandarin drift.",
+      "lect_ids": [
+        "mcp_080",
+        "mcp_077"
+      ],
+      "observed": [
+        {
+          "component_ok": false,
+          "contact_mandarin": 0.501836166666667,
+          "contact_min": 0.406373075546008,
+          "contact_observed": {
+            "contact_mandarin": 0.501836166666667
+          },
+          "contact_ok": true,
+          "contact_yue_gx": 0.018034902984,
+          "expected_weight": 0.00462622299636453,
+          "founder_retention": 0.375496197916667,
+          "hailu_reference_dist": 0.281374002538992,
+          "hailu_reference_rank": 83,
+          "lect_id": "mcp_080",
+          "nearest_homeland_dist": 0.56885457030543,
+          "nearest_homeland_phon_dist": 0.189708971680594,
+          "nearest_homeland_phon_slug": "mcp_102",
+          "nearest_homeland_slug": "mcp_142",
+          "status": "not_supported",
+          "top1_bootstrap_support": 0.855,
+          "top1_homeland": "yuxin",
+          "top1_ok": false,
+          "top1_weight": 0.455082720216939,
+          "top2_homeland": "tonggui",
+          "top2_ok": false,
+          "top2_weight": 0.178609354666415
+        },
+        {
+          "component_ok": true,
+          "contact_mandarin": 0.643476866666667,
+          "contact_min": 0.371359092203596,
+          "contact_observed": {
+            "contact_mandarin": 0.643476866666667
+          },
+          "contact_ok": true,
+          "contact_yue_gx": 0.0283105568069475,
+          "expected_weight": 0.28615777785636,
+          "founder_retention": 0.416671597916667,
+          "hailu_reference_dist": 0.225627679806362,
+          "hailu_reference_rank": 69,
+          "lect_id": "mcp_077",
+          "nearest_homeland_dist": 0.555302425366724,
+          "nearest_homeland_phon_dist": 0.140303060388301,
+          "nearest_homeland_phon_slug": "mcp_052",
+          "nearest_homeland_slug": "mcp_156",
+          "status": "partial",
+          "top1_bootstrap_support": 0.34,
+          "top1_homeland": "ninglong",
+          "top1_ok": false,
+          "top1_weight": 0.306870746605947,
+          "top2_homeland": "longhua",
+          "top2_ok": true,
+          "top2_weight": 0.28615777785636
+        }
+      ],
+      "pass": null,
+      "status": "partial"
+    },
+    {
+      "case": "Sichuan Yilong -> Yuebei component",
+      "contact_checks": {
+        "mcp_026": [
+          [
+            "contact_mandarin",
+            0.45
+          ]
+        ]
+      },
+      "criterion": "component >= 0.20 + Mandarin contact",
+      "expected_clusters": [
+        "yuebei"
+      ],
+      "expected_nearest": {},
+      "interpretation": "Yilong genealogies point to northern Guangdong (Shaoguan); Yuebei should be a substantial component even if no single cluster dominates.",
+      "lect_ids": [
+        "mcp_026"
+      ],
+      "observed": [
+        {
+          "component_ok": true,
+          "contact_mandarin": 0.7069642,
+          "contact_min": 0.333333333333333,
+          "contact_observed": {
+            "contact_mandarin": 0.7069642
+          },
+          "contact_ok": true,
+          "contact_yue_gx": 0.0559197566308148,
+          "expected_weight": 0.246011833748656,
+          "founder_retention": 0.197379483333333,
+          "hailu_reference_dist": 0.261178707553708,
+          "hailu_reference_rank": 75,
+          "lect_id": "mcp_026",
+          "nearest_homeland_dist": 0.596779432165164,
+          "nearest_homeland_phon_dist": 0.174040928050052,
+          "nearest_homeland_phon_slug": "mcp_203",
+          "nearest_homeland_slug": "mcp_156",
+          "status": "partial",
+          "top1_bootstrap_support": 0.3,
+          "top1_homeland": "ninglong",
+          "top1_ok": false,
+          "top1_weight": 0.263554837152416,
+          "top2_homeland": "tonggui",
+          "top2_ok": false,
+          "top2_weight": 0.247033661564948
+        }
+      ],
+      "pass": null,
+      "status": "partial"
+    },
+    {
+      "case": "Sichuan Xichang -> Longhua/Meihui component",
+      "contact_checks": {
+        "mcp_157": [
+          [
+            "contact_mandarin",
+            0.45
+          ]
+        ]
+      },
+      "criterion": "component >= 0.20 + Mandarin contact",
+      "expected_clusters": [
+        "longhua",
+        "meihui"
+      ],
+      "expected_nearest": {},
+      "interpretation": "Xichang genealogies point to Longchuan/Wuhua in eastern Guangdong.",
+      "lect_ids": [
+        "mcp_157"
+      ],
+      "observed": [
+        {
+          "component_ok": false,
+          "contact_mandarin": 0.700161573333333,
+          "contact_min": 0.333333333333333,
+          "contact_observed": {
+            "contact_mandarin": 0.700161573333333
+          },
+          "contact_ok": true,
+          "contact_yue_gx": 0.0250100477837407,
+          "expected_weight": 0.17587124034149,
+          "founder_retention": 0.309904552083333,
+          "hailu_reference_dist": 0.235116504854369,
+          "hailu_reference_rank": 67,
+          "lect_id": "mcp_157",
+          "nearest_homeland_dist": 0.625359427716931,
+          "nearest_homeland_phon_dist": 0.169515151515152,
+          "nearest_homeland_phon_slug": "mcp_052",
+          "nearest_homeland_slug": "mcp_156",
+          "status": "not_supported",
+          "top1_bootstrap_support": 0.38,
+          "top1_homeland": "ninglong",
+          "top1_ok": false,
+          "top1_weight": 0.223768277330786,
+          "top2_homeland": "yuebei",
+          "top2_ok": false,
+          "top2_weight": 0.200123518011376
+        }
+      ],
+      "pass": false,
+      "status": "not_supported"
+    },
+    {
+      "case": "Guangxi Xinmin/Majie -> Meihui/Longhua/Yuebei + Yue/Pinghua drift",
+      "contact_checks": {
+        "mcp_028": [
+          [
+            "contact_yue_gx",
+            0.12
+          ]
+        ],
+        "mcp_166": [
+          [
+            "contact_yue_gx",
+            0.1
+          ]
+        ],
+        "mcp_193": [
+          [
+            "contact_yue_gx",
+            0.12
+          ]
+        ]
+      },
+      "criterion": "component >= 0.20 + Yue/GX contact",
+      "expected_clusters": [
+        "meihui",
+        "longhua",
+        "yuebei"
+      ],
+      "expected_nearest": {},
+      "interpretation": "Guangxi Xinmin/Majie lects combine a Meihui/Longhua (or northern-route Yuebei) founder signal with a measurable Yue/Pinghua contact profile.",
+      "lect_ids": [
+        "mcp_193",
+        "mcp_166",
+        "mcp_028"
+      ],
+      "observed": [
+        {
+          "component_ok": true,
+          "contact_mandarin": 0.0555141566666667,
+          "contact_min": 0.0,
+          "contact_observed": {
+            "contact_yue_gx": 0.170658451778111
+          },
+          "contact_ok": true,
+          "contact_yue_gx": 0.170658451778111,
+          "expected_weight": 0.912765974609607,
+          "founder_retention": 0.592913425,
+          "hailu_reference_dist": 0.148248194014448,
+          "hailu_reference_rank": 28,
+          "lect_id": "mcp_193",
+          "nearest_homeland_dist": 0.449537043876878,
+          "nearest_homeland_phon_dist": 0.109502961865976,
+          "nearest_homeland_phon_slug": "mcp_162",
+          "nearest_homeland_slug": "huiyang",
+          "status": "supported",
+          "top1_bootstrap_support": 0.585,
+          "top1_homeland": "longhua",
+          "top1_ok": true,
+          "top1_weight": 0.392352815677494,
+          "top2_homeland": "meihui",
+          "top2_ok": true,
+          "top2_weight": 0.345142313083544
+        },
+        {
+          "component_ok": true,
+          "contact_mandarin": 0.03576196,
+          "contact_min": 0.0,
+          "contact_observed": {
+            "contact_yue_gx": 0.111111111111111
+          },
+          "contact_ok": true,
+          "contact_yue_gx": 0.111111111111111,
+          "expected_weight": 0.851412346795946,
+          "founder_retention": 0.703752904166667,
+          "hailu_reference_dist": 0.149092246888665,
+          "hailu_reference_rank": 34,
+          "lect_id": "mcp_166",
+          "nearest_homeland_dist": 0.43309841653066,
+          "nearest_homeland_phon_dist": 0.107983856893543,
+          "nearest_homeland_phon_slug": "mcp_130",
+          "nearest_homeland_slug": "mcp_137",
+          "status": "supported",
+          "top1_bootstrap_support": 0.755,
+          "top1_homeland": "yuebei",
+          "top1_ok": true,
+          "top1_weight": 0.514068094480793,
+          "top2_homeland": "meihui",
+          "top2_ok": true,
+          "top2_weight": 0.257582319271056
+        },
+        {
+          "component_ok": true,
+          "contact_mandarin": 0.15225592,
+          "contact_min": 0.0,
+          "contact_observed": {
+            "contact_yue_gx": 0.157615210144807
+          },
+          "contact_ok": true,
+          "contact_yue_gx": 0.157615210144807,
+          "expected_weight": 0.82407936491682,
+          "founder_retention": 0.541484395833333,
+          "hailu_reference_dist": 0.149383981773572,
+          "hailu_reference_rank": 26,
+          "lect_id": "mcp_028",
+          "nearest_homeland_dist": 0.462445519843847,
+          "nearest_homeland_phon_dist": 0.102486009094089,
+          "nearest_homeland_phon_slug": "mcp_209",
+          "nearest_homeland_slug": "huiyang",
+          "status": "supported",
+          "top1_bootstrap_support": 0.855,
+          "top1_homeland": "meihui",
+          "top1_ok": true,
+          "top1_weight": 0.410534417848233,
+          "top2_homeland": "longhua",
+          "top2_ok": true,
+          "top2_weight": 0.23549217787205
+        }
+      ],
+      "pass": true,
+      "status": "supported"
+    },
+    {
+      "case": "Sabah/Kuching -> Huiyang/Hopo/Meihui or Longhua",
+      "contact_checks": {},
+      "criterion": "top2_or_component",
+      "expected_clusters": [
+        "meihui",
+        "longhua"
+      ],
+      "expected_nearest": {},
+      "interpretation": "Overseas Hakka associations in Sabah and Sarawak trace to Huizhou/Hopo and Meixian sources.",
+      "lect_ids": [
+        "mcp_018",
+        "mcp_039"
+      ],
+      "observed": [
+        {
+          "component_ok": true,
+          "contact_mandarin": 0.08326064,
+          "contact_min": 0.0,
+          "contact_observed": {},
+          "contact_ok": true,
+          "contact_yue_gx": 0.0796126425072222,
+          "expected_weight": 0.982961766878324,
+          "founder_retention": 0.604408033333333,
+          "hailu_reference_dist": 0.102176265270506,
+          "hailu_reference_rank": 25,
+          "lect_id": "mcp_018",
+          "nearest_homeland_dist": 0.316312572706654,
+          "nearest_homeland_phon_dist": 0.0572068781183179,
+          "nearest_homeland_phon_slug": "mcp_129",
+          "nearest_homeland_slug": "mcp_129",
+          "status": "supported",
+          "top1_bootstrap_support": 0.65,
+          "top1_homeland": "longhua",
+          "top1_ok": true,
+          "top1_weight": 0.570494558785061,
+          "top2_homeland": "meihui",
+          "top2_ok": true,
+          "top2_weight": 0.412467208093264
+        },
+        {
+          "component_ok": true,
+          "contact_mandarin": 0.0663506,
+          "contact_min": 0.0,
+          "contact_observed": {},
+          "contact_ok": true,
+          "contact_yue_gx": 0.0,
+          "expected_weight": 0.912521446211011,
+          "founder_retention": 0.613339095833333,
+          "hailu_reference_dist": 0.0951288562829195,
+          "hailu_reference_rank": 7,
+          "lect_id": "mcp_039",
+          "nearest_homeland_dist": 0.338808517726351,
+          "nearest_homeland_phon_dist": 0.0589577959300659,
+          "nearest_homeland_phon_slug": "mcp_081",
+          "nearest_homeland_slug": "mcp_081",
+          "status": "supported",
+          "top1_bootstrap_support": 0.975,
+          "top1_homeland": "longhua",
+          "top1_ok": true,
+          "top1_weight": 0.768445762408179,
+          "top2_homeland": "meihui",
+          "top2_ok": true,
+          "top2_weight": 0.144075683802833
+        }
+      ],
+      "pass": true,
+      "status": "supported"
+    },
+    {
+      "case": "Hainan Danzhou/Qiongzhong -> Meihui or Longhua",
+      "contact_checks": {},
+      "criterion": "top1",
+      "expected_clusters": [
+        "meihui",
+        "longhua"
+      ],
+      "expected_nearest": {},
+      "interpretation": "Hainan Hakka enclaves are historically linked to Meizhou/Heyuan migration.",
+      "lect_ids": [
+        "mcp_027",
+        "mcp_120"
+      ],
+      "observed": [
+        {
+          "component_ok": true,
+          "contact_mandarin": 0.166672306666667,
+          "contact_min": 0.00662251655629139,
+          "contact_observed": {},
+          "contact_ok": true,
+          "contact_yue_gx": 0.14627061202,
+          "expected_weight": 0.843074170909072,
+          "founder_retention": 0.552637066666667,
+          "hailu_reference_dist": 0.126427285817135,
+          "hailu_reference_rank": 36,
+          "lect_id": "mcp_027",
+          "nearest_homeland_dist": 0.408725841739199,
+          "nearest_homeland_phon_dist": 0.0925158672037105,
+          "nearest_homeland_phon_slug": "mcp_129",
+          "nearest_homeland_slug": "mcp_093",
+          "status": "supported",
+          "top1_bootstrap_support": 0.92,
+          "top1_homeland": "meihui",
+          "top1_ok": true,
+          "top1_weight": 0.685331074749869,
+          "top2_homeland": "longhua",
+          "top2_ok": true,
+          "top2_weight": 0.157743096159203
+        },
+        {
+          "component_ok": true,
+          "contact_mandarin": 0.0331225333333333,
+          "contact_min": 0.0,
+          "contact_observed": {},
+          "contact_ok": true,
+          "contact_yue_gx": 0.0853554148201852,
+          "expected_weight": 0.99261536668176,
+          "founder_retention": 0.728407425,
+          "hailu_reference_dist": 0.0898938321536906,
+          "hailu_reference_rank": 10,
+          "lect_id": "mcp_120",
+          "nearest_homeland_dist": 0.372513780768997,
+          "nearest_homeland_phon_dist": 0.064743947858473,
+          "nearest_homeland_phon_slug": "huiyang-1987",
+          "nearest_homeland_slug": "mcp_181",
+          "status": "supported",
+          "top1_bootstrap_support": 0.465,
+          "top1_homeland": "longhua",
+          "top1_ok": true,
+          "top1_weight": 0.549254401284526,
+          "top2_homeland": "meihui",
+          "top2_ok": true,
+          "top2_weight": 0.443360965397234
+        }
+      ],
+      "pass": true,
+      "status": "supported"
+    },
+    {
+      "case": "Shaanxi Shangzhou/Xunyang -> northern route (Yuebei/Ninglong/Meihui/Longhua)",
+      "contact_checks": {},
+      "criterion": "top1",
+      "expected_clusters": [
+        "yuebei",
+        "ninglong",
+        "meihui",
+        "longhua"
+      ],
+      "expected_nearest": {},
+      "interpretation": "Shaanxi Hakka enclaves should retain a Guangdong/Jiangxi founder signal after long-distance migration; the northern route makes Yuebei/Ninglong plausible.",
+      "lect_ids": [
+        "mcp_040",
+        "mcp_108"
+      ],
+      "observed": [
+        {
+          "component_ok": true,
+          "contact_mandarin": 0.601825866666667,
+          "contact_min": 0.0422870140612076,
+          "contact_observed": {},
+          "contact_ok": true,
+          "contact_yue_gx": 0.0220447795020741,
+          "expected_weight": 0.666839256869897,
+          "founder_retention": 0.4008654875,
+          "hailu_reference_dist": 0.286700275766977,
+          "hailu_reference_rank": 86,
+          "lect_id": "mcp_040",
+          "nearest_homeland_dist": 0.612297943112257,
+          "nearest_homeland_phon_dist": 0.184744065190652,
+          "nearest_homeland_phon_slug": "mcp_154",
+          "nearest_homeland_slug": "mcp_156",
+          "status": "supported",
+          "top1_bootstrap_support": 0.665,
+          "top1_homeland": "yuebei",
+          "top1_ok": true,
+          "top1_weight": 0.364421193432427,
+          "top2_homeland": "yuxin",
+          "top2_ok": true,
+          "top2_weight": 0.247925466034241
+        },
+        {
+          "component_ok": true,
+          "contact_mandarin": 0.6403678,
+          "contact_min": 0.333333333333333,
+          "contact_observed": {},
+          "contact_ok": true,
+          "contact_yue_gx": 0.026353506602963,
+          "expected_weight": 0.614253002505926,
+          "founder_retention": 0.273584620833333,
+          "hailu_reference_dist": 0.228387001352265,
+          "hailu_reference_rank": 66,
+          "lect_id": "mcp_108",
+          "nearest_homeland_dist": 0.514753784177121,
+          "nearest_homeland_phon_dist": 0.155045816395664,
+          "nearest_homeland_phon_slug": "mcp_203",
+          "nearest_homeland_slug": "mcp_156",
+          "status": "supported",
+          "top1_bootstrap_support": 0.45,
+          "top1_homeland": "ninglong",
+          "top1_ok": true,
+          "top1_weight": 0.289217034522963,
+          "top2_homeland": "yuxin",
+          "top2_ok": true,
+          "top2_weight": 0.280636895267578
+        }
+      ],
+      "pass": true,
+      "status": "supported"
+    }
+  ],
+  "counts": {
+    "homeland_cluster_counts": {
+      "hailu": 1,
+      "longhua": 18,
+      "meihui": 17,
+      "ninglong": 14,
+      "tingzhou": 41,
+      "tonggui": 3,
+      "yuebei": 12,
+      "yuxin": 21
+    },
+    "n_base": 225,
+    "n_dispersed_flag_non_she": 80,
+    "n_historical": 4,
+    "n_homeland": 127,
+    "n_languages_total": 244,
+    "n_other_dispersed": 40,
+    "n_she": 16,
+    "n_strict": 42,
+    "n_targets": 82,
+    "n_tongyong": 13,
+    "target_region_counts": {
+      "Guangdong_East_Enclave": 2,
+      "Guangdong_West_Pearl": 8,
+      "Guangxi": 30,
+      "Hainan": 2,
+      "Hunan_Jiangxi_Zhejiang_Shaanxi": 24,
+      "Sichuan_Chongqing": 7,
+      "Southeast_Asia": 3,
+      "Taiwan": 6
+    }
+  },
+  "feature_views": {
+    "view_a": {
+      "block_names": [
+        "TONE_01",
+        "TONE_02",
+        "TONE_03",
+        "TONE_04",
+        "TONE_05",
+        "TONE_06",
+        "TONE_07",
+        "TONE_08",
+        "TONE_09",
+        "TONE_10",
+        "TONE_11",
+        "TONE_12",
+        "TONE_13",
+        "TONE_14",
+        "TONE_15",
+        "TONE_16",
+        "TONE_17",
+        "TONE_18",
+        "TONE_19",
+        "TONE_20",
+        "INIT_01",
+        "INIT_02",
+        "INIT_03",
+        "INIT_04",
+        "INIT_05",
+        "INIT_06",
+        "INIT_07",
+        "INIT_08",
+        "INIT_09",
+        "INIT_10",
+        "INIT_11",
+        "INIT_12",
+        "INIT_13",
+        "INIT_14",
+        "INIT_15",
+        "INIT_16",
+        "INIT_17",
+        "INIT_18",
+        "INIT_19",
+        "INIT_20",
+        "INIT_21",
+        "INIT_22",
+        "INIT_23",
+        "INIT_24",
+        "INIT_25",
+        "INIT_26",
+        "INIT_27",
+        "INIT_28",
+        "INIT_29",
+        "INIT_30",
+        "INIT_31",
+        "INIT_32",
+        "INIT_33",
+        "INIT_34",
+        "INIT_35",
+        "INIT_36",
+        "FIN_01",
+        "FIN_02",
+        "FIN_03",
+        "FIN_04",
+        "FIN_05",
+        "FIN_06",
+        "FIN_07",
+        "FIN_08",
+        "FIN_09",
+        "FIN_10",
+        "FIN_11",
+        "FIN_12",
+        "FIN_13",
+        "FIN_14",
+        "FIN_15",
+        "FIN_16",
+        "FIN_17",
+        "FIN_18",
+        "FIN_19",
+        "FIN_20",
+        "FIN_21",
+        "FIN_22",
+        "FIN_23",
+        "FIN_24",
+        "CODA_01",
+        "CODA_02",
+        "CODA_03",
+        "CODA_04",
+        "CODA_05",
+        "CODA_06",
+        "CODA_07",
+        "CODA_08",
+        "CODA_09",
+        "CODA_10",
+        "CODA_11",
+        "CODA_12",
+        "CODA_13",
+        "CODA_14",
+        "CODA_15",
+        "CODA_16"
+      ],
+      "missing_cells": 119,
+      "n_dim_cladistic": 1438,
+      "n_dim_onehot": 719,
+      "n_features": 96,
+      "n_features_by_domain": {
+        "coda": 16,
+        "final": 24,
+        "initial": 36,
+        "tone": 20
+      },
+      "n_lects": 225,
+      "secondary_mapping_coverage": 0.687457374121378,
+      "secondary_mass_mapped": 2492.75372800002,
+      "secondary_mass_total": 3626.04842400003
+    },
+    "view_b": {
+      "max_distance": 0.491804035318155,
+      "max_overlap_chars": 9339,
+      "median_distance": 0.232440758147362,
+      "median_overlap_chars": 1522,
+      "min_overlap_chars": 164,
+      "min_positive_distance": 0.00676994301994302,
+      "n_lects": 225,
+      "n_pairwise": 25200
+    }
+  },
+  "figures": [
+    "fig4_migration_flow_map.pdf",
+    "fig4_migration_flow_map.png",
+    "fig5_founder_vs_contact.pdf",
+    "fig5_founder_vs_contact.png"
+  ],
+  "hypothesis_tests": {
+    "contact_ecology": [
+      {
+        "ci95_high": -0.606813101976954,
+        "ci95_low": -0.838184501262829,
+        "label": "headline: founder vs Mandarin",
+        "n": 82,
+        "p_raw": 2.44978590503434e-15,
+        "q_holm": 1.71485013352404e-14,
+        "spearman_rho": -0.738378990215605,
+        "x": "founder_retention",
+        "y": "contact_mandarin"
+      },
+      {
+        "ci95_high": -0.259086841598436,
+        "ci95_low": -0.661475501212496,
+        "label": "conservative: founder without coda vs Mandarin without stop-loss",
+        "n": 82,
+        "p_raw": 6.73503688147669e-06,
+        "q_holm": 2.69401475259068e-05,
+        "spearman_rho": -0.474341811691209,
+        "x": "founder_retention_nocoda",
+        "y": "contact_mandarin_nostop"
+      },
+      {
+        "ci95_high": 0.0323697664504677,
+        "ci95_low": -0.444000505611829,
+        "label": "strict: founder without coda/voicing vs Mandarin without stop-loss/de-aspiration",
+        "n": 82,
+        "p_raw": 0.0566162361759291,
+        "q_holm": 0.113232472351858,
+        "spearman_rho": -0.211371230178165,
+        "x": "founder_retention_strict",
+        "y": "contact_mandarin_strict"
+      },
+      {
+        "ci95_high": 0.550973187620137,
+        "ci95_low": 0.160483586673196,
+        "label": "headline: founder vs Yue/GX",
+        "n": 82,
+        "p_raw": 0.000772406351834343,
+        "q_holm": 0.00231721905550303,
+        "spearman_rho": 0.364083674221885,
+        "x": "founder_retention",
+        "y": "contact_yue_gx"
+      },
+      {
+        "ci95_high": 0.253480319614907,
+        "ci95_low": -0.14059991892688,
+        "label": "conservative: founder without coda vs Yue without coda",
+        "n": 82,
+        "p_raw": 0.551838178432207,
+        "q_holm": 0.551838178432207,
+        "spearman_rho": 0.0666578133287703,
+        "x": "founder_retention_nocoda",
+        "y": "contact_yue_gx_nocoda"
+      },
+      {
+        "ci95_high": -0.31841275941653,
+        "ci95_low": -0.642446625354152,
+        "label": "headline: founder vs Min",
+        "n": 82,
+        "p_raw": 1.71553699447852e-06,
+        "q_holm": 8.57768497239258e-06,
+        "spearman_rho": -0.500143755841265,
+        "x": "founder_retention",
+        "y": "contact_min"
+      },
+      {
+        "ci95_high": -0.531109981927362,
+        "ci95_low": -0.78808590239996,
+        "label": "headline: founder vs composite drift",
+        "n": 82,
+        "p_raw": 1.44201109022505e-12,
+        "q_holm": 8.6520665413503e-12,
+        "spearman_rho": -0.683786637063158,
+        "x": "founder_retention",
+        "y": "contact_composite"
+      }
+    ],
+    "distance_correlations": [
+      {
+        "ci95_high": 0.152488533106355,
+        "ci95_low": -0.314594406203712,
+        "family": "overall",
+        "index": "founder_retention",
+        "n": 82,
+        "p_raw": 0.406949560675886,
+        "q_holm": 1.0,
+        "spearman_rho": -0.0928048236305656
+      },
+      {
+        "ci95_high": 0.358857888272704,
+        "ci95_low": -0.0887235061941068,
+        "family": "region_centred",
+        "index": "founder_retention",
+        "n": 82,
+        "p_raw": 0.189384253805536,
+        "q_holm": 0.757537015222143,
+        "spearman_rho": 0.146395881629499
+      },
+      {
+        "ci95_high": 0.19005526590222,
+        "ci95_low": -0.320935138498081,
+        "family": "overall",
+        "index": "contact_mandarin",
+        "n": 82,
+        "p_raw": 0.581867219821887,
+        "q_holm": 1.0,
+        "spearman_rho": -0.0616993720138005
+      },
+      {
+        "ci95_high": -0.00651290242932038,
+        "ci95_low": -0.477516952411409,
+        "family": "region_centred",
+        "index": "contact_mandarin",
+        "n": 82,
+        "p_raw": 0.0199174322955911,
+        "q_holm": 0.159339458364729,
+        "spearman_rho": -0.256690719517637
+      },
+      {
+        "ci95_high": 0.419726804181313,
+        "ci95_low": -0.0435091996654428,
+        "family": "overall",
+        "index": "contact_yue_gx",
+        "n": 82,
+        "p_raw": 0.0808184370412339,
+        "q_holm": 0.484910622247404,
+        "spearman_rho": 0.19395081096727
+      },
+      {
+        "ci95_high": 0.444935220444676,
+        "ci95_low": 0.0153645090108187,
+        "family": "region_centred",
+        "index": "contact_yue_gx",
+        "n": 82,
+        "p_raw": 0.0318894389523936,
+        "q_holm": 0.223226072666756,
+        "spearman_rho": 0.237211580336209
+      },
+      {
+        "ci95_high": 0.411055483814673,
+        "ci95_low": -0.0782182103250339,
+        "family": "overall",
+        "index": "contact_min",
+        "n": 82,
+        "p_raw": 0.117071342079394,
+        "q_holm": 0.58535671039697,
+        "spearman_rho": 0.174414871564843
+      },
+      {
+        "ci95_high": 0.311326787630465,
+        "ci95_low": -0.142116064403517,
+        "family": "region_centred",
+        "index": "contact_min",
+        "n": 82,
+        "p_raw": 0.379138713447309,
+        "q_holm": 1.0,
+        "spearman_rho": 0.0983974107696688
+      }
+    ],
+    "group_descriptives": {
+      "contact_mandarin": {
+        "Guangxi": {
+          "mean": 0.142494479111111,
+          "median": 0.0813403583333333,
+          "n": 30,
+          "q1": 0.05052382,
+          "q3": 0.167544414166667,
+          "sd": 0.135111198146897
+        },
+        "Heartland": {
+          "mean": 0.244541982939633,
+          "median": 0.22451148,
+          "n": 127,
+          "q1": 0.0484742866666667,
+          "q3": 0.396639041666667,
+          "sd": 0.183795191547432
+        },
+        "Sichuan_Chongqing": {
+          "mean": 0.649579094761905,
+          "median": 0.667322666666667,
+          "n": 7,
+          "q1": 0.636809308333333,
+          "q3": 0.698656006666667,
+          "sd": 0.0714988636676508
+        },
+        "Southeast_Asia": {
+          "mean": 0.0596818666666667,
+          "median": 0.0663506,
+          "n": 3,
+          "q1": 0.04789248,
+          "q3": 0.07480562,
+          "sd": 0.0275258261976445
+        },
+        "Taiwan": {
+          "mean": 0.0526619422222222,
+          "median": 0.0447163866666667,
+          "n": 6,
+          "q1": 0.0435589566666667,
+          "q3": 0.0454174666666667,
+          "sd": 0.0214832702623458
+        }
+      },
+      "contact_yue_gx": {
+        "Guangxi": {
+          "mean": 0.122913521074016,
+          "median": 0.101758202095274,
+          "n": 30,
+          "q1": 0.0651030488732963,
+          "q3": 0.161211578278881,
+          "sd": 0.0874602022526254
+        },
+        "Heartland": {
+          "mean": 0.0591695409114999,
+          "median": 0.0367969974133333,
+          "n": 127,
+          "q1": 0.0121217031942778,
+          "q3": 0.0778089005823241,
+          "sd": 0.0673624317432326
+        },
+        "Sichuan_Chongqing": {
+          "mean": 0.0379894258574634,
+          "median": 0.0283105568069475,
+          "n": 7,
+          "q1": 0.0244015922118704,
+          "q3": 0.0564624849097778,
+          "sd": 0.0179791348093742
+        },
+        "Southeast_Asia": {
+          "mean": 0.0265375475024074,
+          "median": 0.0,
+          "n": 3,
+          "q1": 0.0,
+          "q3": 0.0398063212536111,
+          "sd": 0.0459643805824422
+        },
+        "Taiwan": {
+          "mean": 0.0772228854398272,
+          "median": 0.0682686233269444,
+          "n": 6,
+          "q1": 0.0664216199433889,
+          "q3": 0.0699137367781944,
+          "sd": 0.0233560440781315
+        }
+      },
+      "founder_retention": {
+        "Guangxi": {
+          "mean": 0.542750232847222,
+          "median": 0.557440025,
+          "n": 30,
+          "q1": 0.500992627083333,
+          "q3": 0.608939823958333,
+          "sd": 0.0996825117767643
+        },
+        "Heartland": {
+          "mean": 0.527818349261811,
+          "median": 0.562247341666667,
+          "n": 127,
+          "q1": 0.419568197916667,
+          "q3": 0.669403302083333,
+          "sd": 0.161238530729389
+        },
+        "Sichuan_Chongqing": {
+          "mean": 0.38064891577381,
+          "median": 0.416671597916667,
+          "n": 7,
+          "q1": 0.342700375,
+          "q3": 0.440624222916667,
+          "sd": 0.098182432396409
+        },
+        "Southeast_Asia": {
+          "mean": 0.629019570833333,
+          "median": 0.613339095833333,
+          "n": 3,
+          "q1": 0.608873564583333,
+          "q3": 0.641325339583333,
+          "sd": 0.0351784830943553
+        },
+        "Taiwan": {
+          "mean": 0.647425664583333,
+          "median": 0.664059220833333,
+          "n": 6,
+          "q1": 0.648303545833333,
+          "q3": 0.667921208333333,
+          "sd": 0.0373195435793092
+        }
+      }
+    },
+    "kruskal_wallis": [
+      {
+        "H": 12.158947168678,
+        "ci95_high": 0.0866621290154102,
+        "ci95_low": 0.0284083041129246,
+        "df": 4,
+        "epsilon_squared": 0.0485651617183212,
+        "group_medians": {
+          "Guangxi": 0.557440025,
+          "Heartland": 0.562247341666667,
+          "Sichuan_Chongqing": 0.416671597916667,
+          "Southeast_Asia": 0.613339095833333,
+          "Taiwan": 0.664059220833333
+        },
+        "group_n": {
+          "Guangxi": 30,
+          "Heartland": 127,
+          "Sichuan_Chongqing": 7,
+          "Southeast_Asia": 3,
+          "Taiwan": 6
+        },
+        "index": "founder_retention",
+        "k_groups": 5,
+        "n": 173,
+        "p_raw": 0.0162076158682043,
+        "q_holm": 0.0162076158682043,
+        "test": "kruskal_wallis"
+      },
+      {
+        "H": 28.8756809524782,
+        "ci95_high": 0.205662888890259,
+        "ci95_low": 0.113683854663465,
+        "df": 4,
+        "epsilon_squared": 0.148069529479037,
+        "group_medians": {
+          "Guangxi": 0.0813403583333333,
+          "Heartland": 0.22451148,
+          "Sichuan_Chongqing": 0.667322666666667,
+          "Southeast_Asia": 0.0663506,
+          "Taiwan": 0.0447163866666667
+        },
+        "group_n": {
+          "Guangxi": 30,
+          "Heartland": 127,
+          "Sichuan_Chongqing": 7,
+          "Southeast_Asia": 3,
+          "Taiwan": 6
+        },
+        "index": "contact_mandarin",
+        "k_groups": 5,
+        "n": 173,
+        "p_raw": 8.28537366302485e-06,
+        "q_holm": 2.48561209890745e-05,
+        "test": "kruskal_wallis"
+      },
+      {
+        "H": 23.442734654964,
+        "ci95_high": 0.214502882539273,
+        "ci95_low": 0.0457715922651574,
+        "df": 4,
+        "epsilon_squared": 0.115730563422405,
+        "group_medians": {
+          "Guangxi": 0.101758202095274,
+          "Heartland": 0.0367969974133333,
+          "Sichuan_Chongqing": 0.0283105568069475,
+          "Southeast_Asia": 0.0,
+          "Taiwan": 0.0682686233269444
+        },
+        "group_n": {
+          "Guangxi": 30,
+          "Heartland": 127,
+          "Sichuan_Chongqing": 7,
+          "Southeast_Asia": 3,
+          "Taiwan": 6
+        },
+        "index": "contact_yue_gx",
+        "k_groups": 5,
+        "n": 173,
+        "p_raw": 0.000103278195753167,
+        "q_holm": 0.000206556391506333,
+        "test": "kruskal_wallis"
+      }
+    ],
+    "pairwise_mannwhitney": [
+      {
+        "U": 27.0,
+        "ci95_high": -0.437619047619048,
+        "ci95_low": -0.923809523809524,
+        "delta_median": -0.140768427083333,
+        "group1": "Sichuan_Chongqing",
+        "group2": "Guangxi",
+        "index": "founder_retention",
+        "median1": 0.416671597916667,
+        "median2": 0.557440025,
+        "n1": 7,
+        "n2": 30,
+        "p_raw": 0.00139750756449049,
+        "q_holm_all": 0.0335401815477717,
+        "q_holm_within_index": 0.0125775680804144,
+        "rank_biserial": -0.742857142857143
+      },
+      {
+        "U": 0.0,
+        "ci95_high": -1.0,
+        "ci95_low": -1.0,
+        "delta_median": -0.247387622916667,
+        "group1": "Sichuan_Chongqing",
+        "group2": "Taiwan",
+        "index": "founder_retention",
+        "median1": 0.416671597916667,
+        "median2": 0.664059220833333,
+        "n1": 7,
+        "n2": 6,
+        "p_raw": 0.00116550116550117,
+        "q_holm_all": 0.0314685314685315,
+        "q_holm_within_index": 0.0116550116550117,
+        "rank_biserial": -1.0
+      },
+      {
+        "U": 0.0,
+        "ci95_high": -1.0,
+        "ci95_low": -1.0,
+        "delta_median": -0.196667497916667,
+        "group1": "Sichuan_Chongqing",
+        "group2": "Southeast_Asia",
+        "index": "founder_retention",
+        "median1": 0.416671597916667,
+        "median2": 0.613339095833333,
+        "n1": 7,
+        "n2": 3,
+        "p_raw": 0.0166666666666667,
+        "q_holm_all": 0.316666666666667,
+        "q_holm_within_index": 0.1,
+        "rank_biserial": -1.0
+      },
+      {
+        "U": 198.0,
+        "ci95_high": -0.354330708661417,
+        "ci95_low": -0.748031496062992,
+        "delta_median": -0.14557574375,
+        "group1": "Sichuan_Chongqing",
+        "group2": "Heartland",
+        "index": "founder_retention",
+        "median1": 0.416671597916667,
+        "median2": 0.562247341666667,
+        "n1": 7,
+        "n2": 127,
+        "p_raw": 0.0115753822051466,
+        "q_holm_all": 0.231507644102931,
+        "q_holm_within_index": 0.081027675436026,
+        "rank_biserial": -0.554555680539933
+      },
+      {
+        "U": 28.0,
+        "ci95_high": -0.366666666666667,
+        "ci95_low": -0.933333333333333,
+        "delta_median": -0.106619195833333,
+        "group1": "Guangxi",
+        "group2": "Taiwan",
+        "index": "founder_retention",
+        "median1": 0.557440025,
+        "median2": 0.664059220833333,
+        "n1": 30,
+        "n2": 6,
+        "p_raw": 0.00645243434617249,
+        "q_holm_all": 0.141953555615795,
+        "q_holm_within_index": 0.0516194747693799,
+        "rank_biserial": -0.688888888888889
+      },
+      {
+        "U": 18.0,
+        "ci95_high": -0.244444444444444,
+        "ci95_low": -0.866666666666667,
+        "delta_median": -0.0558990708333333,
+        "group1": "Guangxi",
+        "group2": "Southeast_Asia",
+        "index": "founder_retention",
+        "median1": 0.557440025,
+        "median2": 0.613339095833333,
+        "n1": 30,
+        "n2": 3,
+        "p_raw": 0.100439882697947,
+        "q_holm_all": 1.0,
+        "q_holm_within_index": 0.502199413489736,
+        "rank_biserial": -0.6
+      },
+      {
+        "U": 1881.0,
+        "ci95_high": 0.180590551181102,
+        "ci95_low": -0.183727034120735,
+        "delta_median": -0.00480731666666667,
+        "group1": "Guangxi",
+        "group2": "Heartland",
+        "index": "founder_retention",
+        "median1": 0.557440025,
+        "median2": 0.562247341666667,
+        "n1": 30,
+        "n2": 127,
+        "p_raw": 0.916437530544133,
+        "q_holm_all": 1.0,
+        "q_holm_within_index": 1.0,
+        "rank_biserial": -0.0125984251968504
+      },
+      {
+        "U": 11.0,
+        "ci95_high": 1.0,
+        "ci95_low": -0.666666666666667,
+        "delta_median": 0.050720125,
+        "group1": "Taiwan",
+        "group2": "Southeast_Asia",
+        "index": "founder_retention",
+        "median1": 0.664059220833333,
+        "median2": 0.613339095833333,
+        "n1": 6,
+        "n2": 3,
+        "p_raw": 0.714285714285714,
+        "q_holm_all": 1.0,
+        "q_holm_within_index": 1.0,
+        "rank_biserial": 0.222222222222222
+      },
+      {
+        "U": 530.0,
+        "ci95_high": 0.564370078740157,
+        "ci95_low": 0.188910761154856,
+        "delta_median": 0.101811879166667,
+        "group1": "Taiwan",
+        "group2": "Heartland",
+        "index": "founder_retention",
+        "median1": 0.664059220833333,
+        "median2": 0.562247341666667,
+        "n1": 6,
+        "n2": 127,
+        "p_raw": 0.10881853566001,
+        "q_holm_all": 1.0,
+        "q_holm_within_index": 0.502199413489736,
+        "rank_biserial": 0.391076115485564
+      },
+      {
+        "U": 253.0,
+        "ci95_high": 0.532808398950131,
+        "ci95_low": 0.118110236220472,
+        "delta_median": 0.0510917541666667,
+        "group1": "Southeast_Asia",
+        "group2": "Heartland",
+        "index": "founder_retention",
+        "median1": 0.613339095833333,
+        "median2": 0.562247341666667,
+        "n1": 3,
+        "n2": 127,
+        "p_raw": 0.353029964221825,
+        "q_holm_all": 1.0,
+        "q_holm_within_index": 1.0,
+        "rank_biserial": 0.328083989501312
+      },
+      {
+        "U": 208.0,
+        "ci95_high": 1.0,
+        "ci95_low": 0.904761904761905,
+        "delta_median": 0.585982308333333,
+        "group1": "Sichuan_Chongqing",
+        "group2": "Guangxi",
+        "index": "contact_mandarin",
+        "median1": 0.667322666666667,
+        "median2": 0.0813403583333333,
+        "n1": 7,
+        "n2": 30,
+        "p_raw": 7.77040625237969e-07,
+        "q_holm_all": 2.25341781319011e-05,
+        "q_holm_within_index": 6.99336562714172e-06,
+        "rank_biserial": 0.980952380952381
+      },
+      {
+        "U": 42.0,
+        "ci95_high": 1.0,
+        "ci95_low": 1.0,
+        "delta_median": 0.62260628,
+        "group1": "Sichuan_Chongqing",
+        "group2": "Taiwan",
+        "index": "contact_mandarin",
+        "median1": 0.667322666666667,
+        "median2": 0.0447163866666667,
+        "n1": 7,
+        "n2": 6,
+        "p_raw": 0.00116550116550117,
+        "q_holm_all": 0.0314685314685315,
+        "q_holm_within_index": 0.00932400932400932,
+        "rank_biserial": 1.0
+      },
+      {
+        "U": 21.0,
+        "ci95_high": 1.0,
+        "ci95_low": 1.0,
+        "delta_median": 0.600972066666667,
+        "group1": "Sichuan_Chongqing",
+        "group2": "Southeast_Asia",
+        "index": "contact_mandarin",
+        "median1": 0.667322666666667,
+        "median2": 0.0663506,
+        "n1": 7,
+        "n2": 3,
+        "p_raw": 0.0166666666666667,
+        "q_holm_all": 0.316666666666667,
+        "q_holm_within_index": 0.1,
+        "rank_biserial": 1.0
+      },
+      {
+        "U": 870.0,
+        "ci95_high": 1.0,
+        "ci95_low": 0.883014623172103,
+        "delta_median": 0.442811186666667,
+        "group1": "Sichuan_Chongqing",
+        "group2": "Heartland",
+        "index": "contact_mandarin",
+        "median1": 0.667322666666667,
+        "median2": 0.22451148,
+        "n1": 7,
+        "n2": 127,
+        "p_raw": 2.25058971045651e-08,
+        "q_holm_all": 6.75176913136954e-07,
+        "q_holm_within_index": 2.25058971045651e-07,
+        "rank_biserial": 0.957255343082115
+      },
+      {
+        "U": 151.0,
+        "ci95_high": 0.933888888888888,
+        "ci95_low": 0.3,
+        "delta_median": 0.0366239716666667,
+        "group1": "Guangxi",
+        "group2": "Taiwan",
+        "index": "contact_mandarin",
+        "median1": 0.0813403583333333,
+        "median2": 0.0447163866666667,
+        "n1": 30,
+        "n2": 6,
+        "p_raw": 0.00753776583947362,
+        "q_holm_all": 0.158293082628946,
+        "q_holm_within_index": 0.0527643608763153,
+        "rank_biserial": 0.677777777777778
+      },
+      {
+        "U": 61.0,
+        "ci95_high": 0.869999999999997,
+        "ci95_low": -0.222222222222222,
+        "delta_median": 0.0149897583333333,
+        "group1": "Guangxi",
+        "group2": "Southeast_Asia",
+        "index": "contact_mandarin",
+        "median1": 0.0813403583333333,
+        "median2": 0.0663506,
+        "n1": 30,
+        "n2": 3,
+        "p_raw": 0.348240469208211,
+        "q_holm_all": 1.0,
+        "q_holm_within_index": 0.696480938416422,
+        "rank_biserial": 0.355555555555556
+      },
+      {
+        "U": 1431.0,
+        "ci95_high": -0.0603018372703413,
+        "ci95_low": -0.427874015748031,
+        "delta_median": -0.143171121666667,
+        "group1": "Guangxi",
+        "group2": "Heartland",
+        "index": "contact_mandarin",
+        "median1": 0.0813403583333333,
+        "median2": 0.22451148,
+        "n1": 30,
+        "n2": 127,
+        "p_raw": 0.0345092010404371,
+        "q_holm_all": 0.552147216646993,
+        "q_holm_within_index": 0.153018225946085,
+        "rank_biserial": -0.248818897637795
+      },
+      {
+        "U": 8.0,
+        "ci95_high": 1.0,
+        "ci95_low": -1.0,
+        "delta_median": -0.0216342133333333,
+        "group1": "Taiwan",
+        "group2": "Southeast_Asia",
+        "index": "contact_mandarin",
+        "median1": 0.0447163866666667,
+        "median2": 0.0663506,
+        "n1": 6,
+        "n2": 3,
+        "p_raw": 0.904761904761905,
+        "q_holm_all": 1.0,
+        "q_holm_within_index": 0.904761904761905,
+        "rank_biserial": -0.111111111111111
+      },
+      {
+        "U": 184.0,
+        "ci95_high": -0.362073490813648,
+        "ci95_low": -0.677165354330709,
+        "delta_median": -0.179795093333333,
+        "group1": "Taiwan",
+        "group2": "Heartland",
+        "index": "contact_mandarin",
+        "median1": 0.0447163866666667,
+        "median2": 0.22451148,
+        "n1": 6,
+        "n2": 127,
+        "p_raw": 0.0306036451892171,
+        "q_holm_all": 0.52026196821669,
+        "q_holm_within_index": 0.153018225946085,
+        "rank_biserial": -0.517060367454068
+      },
+      {
+        "U": 90.0,
+        "ci95_high": -0.301837270341207,
+        "ci95_low": -0.753412073490814,
+        "delta_median": -0.15816088,
+        "group1": "Southeast_Asia",
+        "group2": "Heartland",
+        "index": "contact_mandarin",
+        "median1": 0.0663506,
+        "median2": 0.22451148,
+        "n1": 3,
+        "n2": 127,
+        "p_raw": 0.126878354203936,
+        "q_holm_all": 1.0,
+        "q_holm_within_index": 0.380635062611807,
+        "rank_biserial": -0.52755905511811
+      },
+      {
+        "U": 27.0,
+        "ci95_high": -0.50452380952381,
+        "ci95_low": -0.933333333333333,
+        "delta_median": -0.0734476452883266,
+        "group1": "Sichuan_Chongqing",
+        "group2": "Guangxi",
+        "index": "contact_yue_gx",
+        "median1": 0.0283105568069475,
+        "median2": 0.101758202095274,
+        "n1": 7,
+        "n2": 30,
+        "p_raw": 0.00139750756449049,
+        "q_holm_all": 0.0335401815477717,
+        "q_holm_within_index": 0.0111800605159239,
+        "rank_biserial": -0.742857142857143
+      },
+      {
+        "U": 0.0,
+        "ci95_high": -1.0,
+        "ci95_low": -1.0,
+        "delta_median": -0.0399580665199969,
+        "group1": "Sichuan_Chongqing",
+        "group2": "Taiwan",
+        "index": "contact_yue_gx",
+        "median1": 0.0283105568069475,
+        "median2": 0.0682686233269444,
+        "n1": 7,
+        "n2": 6,
+        "p_raw": 0.00116550116550117,
+        "q_holm_all": 0.0314685314685315,
+        "q_holm_within_index": 0.0104895104895105,
+        "rank_biserial": -1.0
+      },
+      {
+        "U": 14.0,
+        "ci95_high": 1.0,
+        "ci95_low": -1.0,
+        "delta_median": 0.0283105568069475,
+        "group1": "Sichuan_Chongqing",
+        "group2": "Southeast_Asia",
+        "index": "contact_yue_gx",
+        "median1": 0.0283105568069475,
+        "median2": 0.0,
+        "n1": 7,
+        "n2": 3,
+        "p_raw": 0.492810896842702,
+        "q_holm_all": 1.0,
+        "q_holm_within_index": 1.0,
+        "rank_biserial": 0.333333333333333
+      },
+      {
+        "U": 435.0,
+        "ci95_high": 0.23740157480315,
+        "ci95_low": -0.255511811023622,
+        "delta_median": -0.00848644060638581,
+        "group1": "Sichuan_Chongqing",
+        "group2": "Heartland",
+        "index": "contact_yue_gx",
+        "median1": 0.0283105568069475,
+        "median2": 0.0367969974133333,
+        "n1": 7,
+        "n2": 127,
+        "p_raw": 0.928205120350784,
+        "q_holm_all": 1.0,
+        "q_holm_within_index": 1.0,
+        "rank_biserial": -0.0213723284589427
+      },
+      {
+        "U": 117.0,
+        "ci95_high": 0.644444444444444,
+        "ci95_low": -0.0666666666666667,
+        "delta_median": 0.0334895787683296,
+        "group1": "Guangxi",
+        "group2": "Taiwan",
+        "index": "contact_yue_gx",
+        "median1": 0.101758202095274,
+        "median2": 0.0682686233269444,
+        "n1": 30,
+        "n2": 6,
+        "p_raw": 0.268256569489966,
+        "q_holm_all": 1.0,
+        "q_holm_within_index": 1.0,
+        "rank_biserial": 0.3
+      },
+      {
+        "U": 79.0,
+        "ci95_high": 1.0,
+        "ci95_low": 0.333333333333333,
+        "delta_median": 0.101758202095274,
+        "group1": "Guangxi",
+        "group2": "Southeast_Asia",
+        "index": "contact_yue_gx",
+        "median1": 0.101758202095274,
+        "median2": 0.0,
+        "n1": 30,
+        "n2": 3,
+        "p_raw": 0.0358563337544109,
+        "q_holm_all": 0.552147216646993,
+        "q_holm_within_index": 0.250994336280877,
+        "rank_biserial": 0.755555555555556
+      },
+      {
+        "U": 2870.0,
+        "ci95_high": 0.675669291338583,
+        "ci95_low": 0.331745406824147,
+        "delta_median": 0.0649612046819407,
+        "group1": "Guangxi",
+        "group2": "Heartland",
+        "index": "contact_yue_gx",
+        "median1": 0.101758202095274,
+        "median2": 0.0367969974133333,
+        "n1": 30,
+        "n2": 127,
+        "p_raw": 1.63190712724305e-05,
+        "q_holm_all": 0.000456933995628055,
+        "q_holm_within_index": 0.000163190712724305,
+        "rank_biserial": 0.506561679790026
+      },
+      {
+        "U": 13.0,
+        "ci95_high": 1.0,
+        "ci95_low": -0.666666666666667,
+        "delta_median": 0.0682686233269444,
+        "group1": "Taiwan",
+        "group2": "Southeast_Asia",
+        "index": "contact_yue_gx",
+        "median1": 0.0682686233269444,
+        "median2": 0.0,
+        "n1": 6,
+        "n2": 3,
+        "p_raw": 0.364150265595905,
+        "q_holm_all": 1.0,
+        "q_holm_within_index": 1.0,
+        "rank_biserial": 0.444444444444444
+      },
+      {
+        "U": 529.0,
+        "ci95_high": 0.566929133858268,
+        "ci95_low": 0.196850393700787,
+        "delta_median": 0.0314716259136111,
+        "group1": "Taiwan",
+        "group2": "Heartland",
+        "index": "contact_yue_gx",
+        "median1": 0.0682686233269444,
+        "median2": 0.0367969974133333,
+        "n1": 6,
+        "n2": 127,
+        "p_raw": 0.109377939361487,
+        "q_holm_all": 1.0,
+        "q_holm_within_index": 0.656267636168922,
+        "rank_biserial": 0.388451443569554
+      },
+      {
+        "U": 114.0,
+        "ci95_high": 0.480708661417322,
+        "ci95_low": -0.905511811023622,
+        "delta_median": -0.0367969974133333,
+        "group1": "Southeast_Asia",
+        "group2": "Heartland",
+        "index": "contact_yue_gx",
+        "median1": 0.0,
+        "median2": 0.0367969974133333,
+        "n1": 3,
+        "n2": 127,
+        "p_raw": 0.237768674225151,
+        "q_holm_all": 1.0,
+        "q_holm_within_index": 1.0,
+        "rank_biserial": -0.401574803149606
+      }
+    ]
+  },
+  "lolo": {
+    "knn5_cladistic": {
+      "ci95_high": 0.785908105293484,
+      "ci95_low": 0.629983709928431,
+      "confusion_matrix": [
+        [
+          9,
+          7,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          4,
+          10,
+          1,
+          0,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          39,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          18,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          9,
+          5,
+          0
+        ],
+        [
+          0,
+          2,
+          1,
+          2,
+          2,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0
+        ]
+      ],
+      "labels": [
+        "meihui",
+        "longhua",
+        "tingzhou",
+        "yuxin",
+        "ninglong",
+        "yuebei",
+        "tonggui"
+      ],
+      "macro_f1": 0.555581697241807,
+      "macro_precision": 0.552274489335578,
+      "macro_recall": 0.564693357017604,
+      "n": 126,
+      "per_class": {
+        "longhua": {
+          "f1": 0.540540540540541,
+          "precision": 0.526315789473684,
+          "recall": 0.555555555555556,
+          "support": 18
+        },
+        "meihui": {
+          "f1": 0.6,
+          "precision": 0.692307692307692,
+          "recall": 0.529411764705882,
+          "support": 17
+        },
+        "ninglong": {
+          "f1": 0.580645161290323,
+          "precision": 0.529411764705882,
+          "recall": 0.642857142857143,
+          "support": 14
+        },
+        "tingzhou": {
+          "f1": 0.951219512195122,
+          "precision": 0.951219512195122,
+          "recall": 0.951219512195122,
+          "support": 41
+        },
+        "tonggui": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3
+        },
+        "yuebei": {
+          "f1": 0.416666666666667,
+          "precision": 0.416666666666667,
+          "recall": 0.416666666666667,
+          "support": 12
+        },
+        "yuxin": {
+          "f1": 0.8,
+          "precision": 0.75,
+          "recall": 0.857142857142857,
+          "support": 21
+        }
+      },
+      "top1_accuracy": 0.714285714285714,
+      "top2_accuracy": 0.928571428571429
+    },
+    "knn5_phonetic": {
+      "ci95_high": 0.742969496322804,
+      "ci95_low": 0.580501915516463,
+      "confusion_matrix": [
+        [
+          9,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          9,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          34,
+          2,
+          4,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          17,
+          3,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          11,
+          2,
+          0
+        ],
+        [
+          0,
+          3,
+          2,
+          0,
+          3,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "labels": [
+        "meihui",
+        "longhua",
+        "tingzhou",
+        "yuxin",
+        "ninglong",
+        "yuebei",
+        "tonggui"
+      ],
+      "macro_f1": 0.525591302646613,
+      "macro_precision": 0.520722183222183,
+      "macro_recall": 0.541035926565748,
+      "n": 126,
+      "per_class": {
+        "longhua": {
+          "f1": 0.473684210526316,
+          "precision": 0.45,
+          "recall": 0.5,
+          "support": 18
+        },
+        "meihui": {
+          "f1": 0.545454545454545,
+          "precision": 0.5625,
+          "recall": 0.529411764705882,
+          "support": 17
+        },
+        "ninglong": {
+          "f1": 0.611111111111111,
+          "precision": 0.5,
+          "recall": 0.785714285714286,
+          "support": 14
+        },
+        "tingzhou": {
+          "f1": 0.871794871794872,
+          "precision": 0.918918918918919,
+          "recall": 0.829268292682927,
+          "support": 41
+        },
+        "tonggui": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3
+        },
+        "yuebei": {
+          "f1": 0.347826086956522,
+          "precision": 0.363636363636364,
+          "recall": 0.333333333333333,
+          "support": 12
+        },
+        "yuxin": {
+          "f1": 0.829268292682927,
+          "precision": 0.85,
+          "recall": 0.80952380952381,
+          "support": 21
+        }
+      },
+      "top1_accuracy": 0.666666666666667,
+      "top2_accuracy": 0.920634920634921
+    },
+    "logreg_l2": {
+      "ci95_high": 0.728451743722476,
+      "ci95_low": 0.564212866989241,
+      "confusion_matrix": [
+        [
+          7,
+          8,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          10,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          41,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          18,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          6,
+          1,
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          4,
+          2,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "labels": [
+        "meihui",
+        "longhua",
+        "tingzhou",
+        "yuxin",
+        "ninglong",
+        "yuebei",
+        "tonggui"
+      ],
+      "macro_f1": 0.446939667133082,
+      "macro_precision": 0.445166738023881,
+      "macro_recall": 0.464719221021742,
+      "n": 126,
+      "per_class": {
+        "longhua": {
+          "f1": 0.512820512820513,
+          "precision": 0.476190476190476,
+          "recall": 0.555555555555556,
+          "support": 18
+        },
+        "meihui": {
+          "f1": 0.466666666666667,
+          "precision": 0.538461538461538,
+          "recall": 0.411764705882353,
+          "support": 17
+        },
+        "ninglong": {
+          "f1": 0.5,
+          "precision": 0.6,
+          "recall": 0.428571428571429,
+          "support": 14
+        },
+        "tingzhou": {
+          "f1": 0.811881188118812,
+          "precision": 0.683333333333333,
+          "recall": 1.0,
+          "support": 41
+        },
+        "tonggui": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3
+        },
+        "yuebei": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 12
+        },
+        "yuxin": {
+          "f1": 0.837209302325581,
+          "precision": 0.818181818181818,
+          "recall": 0.857142857142857,
+          "support": 21
+        }
+      },
+      "top1_accuracy": 0.650793650793651,
+      "top2_accuracy": 0.825396825396825
+    },
+    "logreg_l2_pca30": {
+      "ci95_high": 0.868526688553466,
+      "ci95_low": 0.732205933433744,
+      "confusion_matrix": [
+        [
+          13,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          11,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          40,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          20,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          11,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          2,
+          1,
+          7,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          1,
+          0
+        ]
+      ],
+      "labels": [
+        "meihui",
+        "longhua",
+        "tingzhou",
+        "yuxin",
+        "ninglong",
+        "yuebei",
+        "tonggui"
+      ],
+      "macro_f1": 0.661089650848778,
+      "macro_precision": 0.659831775111545,
+      "macro_recall": 0.667550760141455,
+      "n": 126,
+      "per_class": {
+        "longhua": {
+          "f1": 0.628571428571429,
+          "precision": 0.647058823529412,
+          "recall": 0.611111111111111,
+          "support": 18
+        },
+        "meihui": {
+          "f1": 0.702702702702703,
+          "precision": 0.65,
+          "recall": 0.764705882352941,
+          "support": 17
+        },
+        "ninglong": {
+          "f1": 0.814814814814815,
+          "precision": 0.846153846153846,
+          "recall": 0.785714285714286,
+          "support": 14
+        },
+        "tingzhou": {
+          "f1": 0.975609756097561,
+          "precision": 0.975609756097561,
+          "recall": 0.975609756097561,
+          "support": 41
+        },
+        "tonggui": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3
+        },
+        "yuebei": {
+          "f1": 0.636363636363636,
+          "precision": 0.7,
+          "recall": 0.583333333333333,
+          "support": 12
+        },
+        "yuxin": {
+          "f1": 0.869565217391304,
+          "precision": 0.8,
+          "recall": 0.952380952380952,
+          "support": 21
+        }
+      },
+      "top1_accuracy": 0.80952380952381,
+      "top2_accuracy": 0.904761904761905
+    },
+    "nearest_centroid_cladistic": {
+      "ci95_high": 0.785908105293484,
+      "ci95_low": 0.629983709928431,
+      "confusion_matrix": [
+        [
+          11,
+          4,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          5,
+          11,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          5,
+          34,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          18,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          10,
+          3,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          1,
+          1,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          1,
+          0
+        ]
+      ],
+      "labels": [
+        "meihui",
+        "longhua",
+        "tingzhou",
+        "yuxin",
+        "ninglong",
+        "yuebei",
+        "tonggui"
+      ],
+      "macro_f1": 0.586133440730539,
+      "macro_precision": 0.581982234013126,
+      "macro_recall": 0.594123828393146,
+      "n": 126,
+      "per_class": {
+        "longhua": {
+          "f1": 0.536585365853659,
+          "precision": 0.478260869565217,
+          "recall": 0.611111111111111,
+          "support": 18
+        },
+        "meihui": {
+          "f1": 0.666666666666667,
+          "precision": 0.6875,
+          "recall": 0.647058823529412,
+          "support": 17
+        },
+        "ninglong": {
+          "f1": 0.740740740740741,
+          "precision": 0.769230769230769,
+          "recall": 0.714285714285714,
+          "support": 14
+        },
+        "tingzhou": {
+          "f1": 0.860759493670886,
+          "precision": 0.894736842105263,
+          "recall": 0.829268292682927,
+          "support": 41
+        },
+        "tonggui": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3
+        },
+        "yuebei": {
+          "f1": 0.48,
+          "precision": 0.461538461538462,
+          "recall": 0.5,
+          "support": 12
+        },
+        "yuxin": {
+          "f1": 0.818181818181818,
+          "precision": 0.782608695652174,
+          "recall": 0.857142857142857,
+          "support": 21
+        }
+      },
+      "top1_accuracy": 0.714285714285714,
+      "top2_accuracy": 0.865079365079365
+    },
+    "nnls_admixture": {
+      "ci95_high": 0.855110730299228,
+      "ci95_low": 0.714815090560433,
+      "confusion_matrix": [
+        [
+          10,
+          6,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          4,
+          10,
+          3,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          40,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          20,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          13,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          2,
+          7,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0
+        ]
+      ],
+      "labels": [
+        "meihui",
+        "longhua",
+        "tingzhou",
+        "yuxin",
+        "ninglong",
+        "yuebei",
+        "tonggui"
+      ],
+      "macro_f1": 0.649255981027287,
+      "macro_precision": 0.652744279529994,
+      "macro_recall": 0.65481233143664,
+      "n": 126,
+      "per_class": {
+        "longhua": {
+          "f1": 0.555555555555556,
+          "precision": 0.555555555555556,
+          "recall": 0.555555555555556,
+          "support": 18
+        },
+        "meihui": {
+          "f1": 0.645161290322581,
+          "precision": 0.714285714285714,
+          "recall": 0.588235294117647,
+          "support": 17
+        },
+        "ninglong": {
+          "f1": 0.866666666666667,
+          "precision": 0.8125,
+          "recall": 0.928571428571429,
+          "support": 14
+        },
+        "tingzhou": {
+          "f1": 0.941176470588235,
+          "precision": 0.909090909090909,
+          "recall": 0.975609756097561,
+          "support": 41
+        },
+        "tonggui": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3
+        },
+        "yuebei": {
+          "f1": 0.666666666666667,
+          "precision": 0.777777777777778,
+          "recall": 0.583333333333333,
+          "support": 12
+        },
+        "yuxin": {
+          "f1": 0.869565217391304,
+          "precision": 0.8,
+          "recall": 0.952380952380952,
+          "support": 21
+        }
+      },
+      "top1_accuracy": 0.793650793650794,
+      "top2_accuracy": 0.920634920634921
+    }
+  },
+  "metadata": {
+    "analysis": "RQ3 strict dialect islands / dispersed lects",
+    "n_bootstrap": 200,
+    "seed": 42,
+    "software": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "python": "3.12.7"
+    },
+    "worker": "E2"
+  },
+  "migration_stream_summary": [
+    {
+      "contact_composite_mean": 0.345589451369136,
+      "contact_composite_median": 0.351425636657778,
+      "contact_composite_sd": 0.017870117861523,
+      "contact_mandarin_mean": 0.649579094761905,
+      "contact_mandarin_median": 0.667322666666667,
+      "contact_mandarin_sd": 0.0714988636676508,
+      "contact_min_mean": 0.349199833488039,
+      "contact_min_median": 0.333333333333333,
+      "contact_min_sd": 0.0289209886012404,
+      "contact_yue_gx_mean": 0.0379894258574634,
+      "contact_yue_gx_median": 0.0283105568069475,
+      "contact_yue_gx_sd": 0.0179791348093742,
+      "displacement_km_mean": 1201.79147170469,
+      "displacement_km_median": 1235.40325909054,
+      "dominant_inferred_homeland": "ninglong",
+      "founder_retention_mean": 0.38064891577381,
+      "founder_retention_median": 0.416671597916667,
+      "founder_retention_sd": 0.098182432396409,
+      "migration_region": "Sichuan_Chongqing",
+      "n": 7,
+      "n_clusters": 2,
+      "n_dispersed_flag": 7,
+      "n_strict_islands": 7,
+      "top1_bootstrap_support_mean": 0.565714285714286,
+      "top1_longhua": 0.0,
+      "top1_meihui": 0.0,
+      "top1_mixture": "ninglong:6; yuxin:1",
+      "top1_ninglong": 0.857142857142857,
+      "top1_tingzhou": 0.0,
+      "top1_tonggui": 0.0,
+      "top1_yuebei": 0.0,
+      "top1_yuxin": 0.142857142857143
+    },
+    {
+      "contact_composite_mean": 0.0926718566859824,
+      "contact_composite_median": 0.0829118029874922,
+      "contact_composite_sd": 0.0503423281921002,
+      "contact_mandarin_mean": 0.142494479111111,
+      "contact_mandarin_median": 0.0813403583333333,
+      "contact_mandarin_sd": 0.135111198146897,
+      "contact_min_mean": 0.01260756987282,
+      "contact_min_median": 0.0,
+      "contact_min_sd": 0.0611267864166331,
+      "contact_yue_gx_mean": 0.122913521074016,
+      "contact_yue_gx_median": 0.101758202095274,
+      "contact_yue_gx_sd": 0.0874602022526254,
+      "displacement_km_mean": 563.756295180131,
+      "displacement_km_median": 553.970879219312,
+      "dominant_inferred_homeland": "longhua",
+      "founder_retention_mean": 0.542750232847222,
+      "founder_retention_median": 0.557440025,
+      "founder_retention_sd": 0.0996825117767643,
+      "migration_region": "Guangxi",
+      "n": 30,
+      "n_clusters": 4,
+      "n_dispersed_flag": 30,
+      "n_strict_islands": 29,
+      "top1_bootstrap_support_mean": 0.681666666666667,
+      "top1_longhua": 0.5,
+      "top1_meihui": 0.233333333333333,
+      "top1_mixture": "longhua:15; meihui:7; yuebei:7; yuxin:1",
+      "top1_ninglong": 0.0,
+      "top1_tingzhou": 0.0,
+      "top1_tonggui": 0.0,
+      "top1_yuebei": 0.233333333333333,
+      "top1_yuxin": 0.0333333333333333
+    },
+    {
+      "contact_composite_mean": 0.0433874195503636,
+      "contact_composite_median": 0.0370517116834938,
+      "contact_composite_sd": 0.0151518680202796,
+      "contact_mandarin_mean": 0.0526619422222222,
+      "contact_mandarin_median": 0.0447163866666667,
+      "contact_mandarin_sd": 0.0214832702623458,
+      "contact_min_mean": 0.000277430989041476,
+      "contact_min_median": 0.0,
+      "contact_min_sd": 0.000679564361987288,
+      "contact_yue_gx_mean": 0.0772228854398272,
+      "contact_yue_gx_median": 0.0682686233269444,
+      "contact_yue_gx_sd": 0.0233560440781315,
+      "displacement_km_mean": 527.811290273,
+      "displacement_km_median": 572.842433858308,
+      "dominant_inferred_homeland": "longhua",
+      "founder_retention_mean": 0.647425664583333,
+      "founder_retention_median": 0.664059220833333,
+      "founder_retention_sd": 0.0373195435793092,
+      "migration_region": "Taiwan",
+      "n": 6,
+      "n_clusters": 3,
+      "n_dispersed_flag": 4,
+      "n_strict_islands": 0,
+      "top1_bootstrap_support_mean": 0.879166666666667,
+      "top1_longhua": 0.333333333333333,
+      "top1_meihui": 0.333333333333333,
+      "top1_mixture": "longhua:2; meihui:2; tingzhou:2",
+      "top1_ninglong": 0.0,
+      "top1_tingzhou": 0.333333333333333,
+      "top1_tonggui": 0.0,
+      "top1_yuebei": 0.0,
+      "top1_yuxin": 0.0
+    },
+    {
+      "contact_composite_mean": 0.0287398047230247,
+      "contact_composite_median": 0.0221168666666667,
+      "contact_composite_sd": 0.0229675225828318,
+      "contact_mandarin_mean": 0.0596818666666667,
+      "contact_mandarin_median": 0.0663506,
+      "contact_mandarin_sd": 0.0275258261976445,
+      "contact_min_mean": 0.0,
+      "contact_min_median": 0.0,
+      "contact_min_sd": 0.0,
+      "contact_yue_gx_mean": 0.0265375475024074,
+      "contact_yue_gx_median": 0.0,
+      "contact_yue_gx_sd": 0.0459643805824422,
+      "displacement_km_mean": 2393.28459844852,
+      "displacement_km_median": 2538.24938473644,
+      "dominant_inferred_homeland": "longhua",
+      "founder_retention_mean": 0.629019570833333,
+      "founder_retention_median": 0.613339095833333,
+      "founder_retention_sd": 0.0351784830943553,
+      "migration_region": "Southeast_Asia",
+      "n": 3,
+      "n_clusters": 1,
+      "n_dispersed_flag": 3,
+      "n_strict_islands": 2,
+      "top1_bootstrap_support_mean": 0.841666666666667,
+      "top1_longhua": 1.0,
+      "top1_meihui": 0.0,
+      "top1_mixture": "longhua:3",
+      "top1_ninglong": 0.0,
+      "top1_tingzhou": 0.0,
+      "top1_tonggui": 0.0,
+      "top1_yuebei": 0.0,
+      "top1_yuxin": 0.0
+    },
+    {
+      "contact_composite_mean": 0.0730072305660794,
+      "contact_composite_median": 0.0730072305660794,
+      "contact_composite_sd": 0.047396775244235,
+      "contact_mandarin_mean": 0.09989742,
+      "contact_mandarin_median": 0.09989742,
+      "contact_mandarin_sd": 0.0944339503499264,
+      "contact_min_mean": 0.0033112582781457,
+      "contact_min_median": 0.0033112582781457,
+      "contact_min_sd": 0.00468282636547382,
+      "contact_yue_gx_mean": 0.115813013420093,
+      "contact_yue_gx_median": 0.115813013420093,
+      "contact_yue_gx_sd": 0.0430735490173048,
+      "displacement_km_mean": 748.520518238987,
+      "displacement_km_median": 748.520518238987,
+      "dominant_inferred_homeland": "longhua",
+      "founder_retention_mean": 0.640522245833333,
+      "founder_retention_median": 0.640522245833333,
+      "founder_retention_sd": 0.124288412309089,
+      "migration_region": "Hainan",
+      "n": 2,
+      "n_clusters": 2,
+      "n_dispersed_flag": 2,
+      "n_strict_islands": 2,
+      "top1_bootstrap_support_mean": 0.6925,
+      "top1_longhua": 0.5,
+      "top1_meihui": 0.5,
+      "top1_mixture": "meihui:1; longhua:1",
+      "top1_ninglong": 0.0,
+      "top1_tingzhou": 0.0,
+      "top1_tonggui": 0.0,
+      "top1_yuebei": 0.0,
+      "top1_yuxin": 0.0
+    },
+    {
+      "contact_composite_mean": 0.0399537111171116,
+      "contact_composite_median": 0.0295813322701961,
+      "contact_composite_sd": 0.0303337135568888,
+      "contact_mandarin_mean": 0.04537756625,
+      "contact_mandarin_median": 0.0530338783333333,
+      "contact_mandarin_sd": 0.0208129872233995,
+      "contact_min_mean": 0.000612745098039216,
+      "contact_min_median": 0.0,
+      "contact_min_sd": 0.00173310485584938,
+      "contact_yue_gx_mean": 0.0738708220032957,
+      "contact_yue_gx_median": 0.0532887456468989,
+      "contact_yue_gx_sd": 0.0785638745322397,
+      "displacement_km_mean": 383.458676042374,
+      "displacement_km_median": 372.536987689601,
+      "dominant_inferred_homeland": "longhua",
+      "founder_retention_mean": 0.644487813020833,
+      "founder_retention_median": 0.650386839583333,
+      "founder_retention_sd": 0.0723642522995319,
+      "migration_region": "Guangdong_West_Pearl",
+      "n": 8,
+      "n_clusters": 3,
+      "n_dispersed_flag": 8,
+      "n_strict_islands": 0,
+      "top1_bootstrap_support_mean": 0.6325,
+      "top1_longhua": 0.625,
+      "top1_meihui": 0.25,
+      "top1_mixture": "longhua:5; meihui:2; yuebei:1",
+      "top1_ninglong": 0.0,
+      "top1_tingzhou": 0.0,
+      "top1_tonggui": 0.0,
+      "top1_yuebei": 0.125,
+      "top1_yuxin": 0.0
+    },
+    {
+      "contact_composite_mean": 0.20864670628028,
+      "contact_composite_median": 0.194146344240314,
+      "contact_composite_sd": 0.06543430921075,
+      "contact_mandarin_mean": 0.451394650277778,
+      "contact_mandarin_median": 0.403073563333333,
+      "contact_mandarin_sd": 0.113755617264288,
+      "contact_min_mean": 0.123441050131307,
+      "contact_min_median": 0.000809061488673139,
+      "contact_min_sd": 0.167256091420119,
+      "contact_yue_gx_mean": 0.0511044184317557,
+      "contact_yue_gx_median": 0.0475384589868518,
+      "contact_yue_gx_sd": 0.0391213571526357,
+      "displacement_km_mean": 394.187756600984,
+      "displacement_km_median": 400.92906261107,
+      "dominant_inferred_homeland": "yuebei",
+      "founder_retention_mean": 0.486954514322917,
+      "founder_retention_median": 0.450768775,
+      "founder_retention_sd": 0.154135130670886,
+      "migration_region": "Hunan_Jiangxi_Zhejiang_Shaanxi",
+      "n": 24,
+      "n_clusters": 5,
+      "n_dispersed_flag": 24,
+      "n_strict_islands": 2,
+      "top1_bootstrap_support_mean": 0.761666666666667,
+      "top1_longhua": 0.0,
+      "top1_meihui": 0.0416666666666667,
+      "top1_mixture": "yuebei:13; tingzhou:4; ninglong:3; yuxin:3; meihui:1",
+      "top1_ninglong": 0.125,
+      "top1_tingzhou": 0.166666666666667,
+      "top1_tonggui": 0.0,
+      "top1_yuebei": 0.541666666666667,
+      "top1_yuxin": 0.125
+    },
+    {
+      "contact_composite_mean": 0.0420436585805401,
+      "contact_composite_median": 0.0420436585805401,
+      "contact_composite_sd": 0.000182102947196099,
+      "contact_mandarin_mean": 0.06040628,
+      "contact_mandarin_median": 0.06040628,
+      "contact_mandarin_sd": 0.0241562949959798,
+      "contact_min_mean": 0.0,
+      "contact_min_median": 0.0,
+      "contact_min_sd": 0.0,
+      "contact_yue_gx_mean": 0.0657246957416204,
+      "contact_yue_gx_median": 0.0657246957416204,
+      "contact_yue_gx_sd": 0.0247026038375681,
+      "displacement_km_mean": 220.843181098915,
+      "displacement_km_median": 220.843181098915,
+      "dominant_inferred_homeland": "meihui",
+      "founder_retention_mean": 0.69014808125,
+      "founder_retention_median": 0.69014808125,
+      "founder_retention_sd": 0.0525574940100344,
+      "migration_region": "Guangdong_East_Enclave",
+      "n": 2,
+      "n_clusters": 2,
+      "n_dispersed_flag": 2,
+      "n_strict_islands": 0,
+      "top1_bootstrap_support_mean": 0.665,
+      "top1_longhua": 0.0,
+      "top1_meihui": 0.5,
+      "top1_mixture": "ninglong:1; meihui:1",
+      "top1_ninglong": 0.5,
+      "top1_tingzhou": 0.0,
+      "top1_tonggui": 0.0,
+      "top1_yuebei": 0.0,
+      "top1_yuxin": 0.0
+    },
+    {
+      "contact_composite_mean": 0.144905198473372,
+      "contact_composite_median": 0.137120091814617,
+      "contact_composite_sd": 0.0929710411846443,
+      "contact_mandarin_mean": 0.244541982939633,
+      "contact_mandarin_median": 0.22451148,
+      "contact_mandarin_sd": 0.183795191547432,
+      "contact_min_mean": 0.131004071568983,
+      "contact_min_median": 0.0,
+      "contact_min_sd": 0.165855087829834,
+      "contact_yue_gx_mean": 0.0591695409114999,
+      "contact_yue_gx_median": 0.0367969974133333,
+      "contact_yue_gx_sd": 0.0673624317432326,
+      "displacement_km_mean": null,
+      "displacement_km_median": null,
+      "dominant_inferred_homeland": "",
+      "founder_retention_mean": 0.527818349261811,
+      "founder_retention_median": 0.562247341666667,
+      "founder_retention_sd": 0.161238530729389,
+      "migration_region": "Heartland",
+      "n": 127,
+      "n_clusters": 0,
+      "n_dispersed_flag": 0,
+      "n_strict_islands": 0,
+      "top1_bootstrap_support_mean": null,
+      "top1_longhua": null,
+      "top1_meihui": null,
+      "top1_mixture": "",
+      "top1_ninglong": null,
+      "top1_tingzhou": null,
+      "top1_tonggui": null,
+      "top1_yuebei": null,
+      "top1_yuxin": null
+    },
+    {
+      "contact_composite_mean": 0.221111999061845,
+      "contact_composite_median": 0.200557331223422,
+      "contact_composite_sd": 0.0737703953136924,
+      "contact_mandarin_mean": 0.317981173125,
+      "contact_mandarin_median": 0.25587645,
+      "contact_mandarin_sd": 0.186484209363794,
+      "contact_min_mean": 0.235877031483862,
+      "contact_min_median": 0.221405787195261,
+      "contact_min_sd": 0.0887780228635744,
+      "contact_yue_gx_mean": 0.109477792576673,
+      "contact_yue_gx_median": 0.0993000467262778,
+      "contact_yue_gx_sd": 0.0631287219928897,
+      "displacement_km_mean": null,
+      "displacement_km_median": null,
+      "dominant_inferred_homeland": "",
+      "founder_retention_mean": 0.364203113802083,
+      "founder_retention_median": 0.335979365625,
+      "founder_retention_sd": 0.114812816147873,
+      "migration_region": "She",
+      "n": 16,
+      "n_clusters": 0,
+      "n_dispersed_flag": 0,
+      "n_strict_islands": 0,
+      "top1_bootstrap_support_mean": null,
+      "top1_longhua": null,
+      "top1_meihui": null,
+      "top1_mixture": "",
+      "top1_ninglong": null,
+      "top1_tingzhou": null,
+      "top1_tonggui": null,
+      "top1_yuebei": null,
+      "top1_yuxin": null
+    },
+    {
+      "contact_composite_mean": 0.135403392799897,
+      "contact_composite_median": 0.10191561263292,
+      "contact_composite_sd": 0.10307578432031,
+      "contact_mandarin_mean": 0.254073229593496,
+      "contact_mandarin_median": 0.156055748333333,
+      "contact_mandarin_sd": 0.225112530416845,
+      "contact_min_mean": 0.0707121975247206,
+      "contact_min_median": 0.0,
+      "contact_min_sd": 0.139261820984926,
+      "contact_yue_gx_mean": 0.0814247512814737,
+      "contact_yue_gx_median": 0.0649408884045926,
+      "contact_yue_gx_sd": 0.071229274912567,
+      "displacement_km_mean": 611.449434875107,
+      "displacement_km_median": 495.831096916324,
+      "dominant_inferred_homeland": "longhua",
+      "founder_retention_mean": 0.539302604852642,
+      "founder_retention_median": 0.5638643375,
+      "founder_retention_sd": 0.13369644684711,
+      "migration_region": "All_targets",
+      "n": 82,
+      "n_clusters": 6,
+      "n_dispersed_flag": 80,
+      "n_strict_islands": 42,
+      "top1_bootstrap_support_mean": 0.710548780487805,
+      "top1_longhua": 0.317073170731707,
+      "top1_meihui": 0.170731707317073,
+      "top1_mixture": "longhua:26; yuebei:21; meihui:14; ninglong:10; tingzhou:6; yuxin:5",
+      "top1_ninglong": 0.121951219512195,
+      "top1_tingzhou": 0.0731707317073171,
+      "top1_tonggui": 0.0,
+      "top1_yuebei": 0.25609756097561,
+      "top1_yuxin": 0.0609756097560976
+    }
+  ],
+  "notes": {
+    "bootstrap": "200 feature-block resamples, common across targets, seed=42.",
+    "hailu": "Hailu has a single homeland lect (Luhe) and cannot enter LOLO; the 7-cluster weights are a closest validated admixture, while nearest_homeland_slug provides the correct Hailu singleton attribution.",
+    "homeland_definition": "Non-She, non-dispersed, non-strict-island, non-Taiwan-tier contemporary base lects; 7 clusters with n>=3 plus a Hailu singleton (n=1).",
+    "simplex": "NNLS with a large-row simplex augmentation, then projection to sum=1.",
+    "target_definition": "All 42 strict islands plus the remaining dispersed non-She lects; the two Taiwan-tier lects with Is_Dispersed=0 are promoted so that all six Taiwan varieties are targets; She is excluded from attribution."
+  }
+}

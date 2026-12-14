@@ -1,0 +1,342 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "en"
+    }
+  ],
+  "dc:conformsTo": "http://cldf.clld.org/v1.0/terms.rdf#Wordlist",
+  "dc:title": "Hakka-CLDF: Cross-Linguistic Phonological and Historical Dataset of 229 Hakka and She Varieties (1860-2024)",
+  "dc:identifier": "hakka-cldf-wordlist",
+  "dc:description": "CLTS/BIPA-normalized character readings and Middle Chinese alignments across 229 open-source Hakka and She varieties (plus two Meixian diachronic slices, 1860-2024). Only objective phonological facts are included.",
+  "dc:license": "https://creativecommons.org/licenses/by/4.0/",
+  "dialect": {
+    "delimiter": ",",
+    "header": true,
+    "commentPrefix": null
+  },
+  "tables": [
+    {
+      "url": "languages.csv",
+      "dc:conformsTo": "http://cldf.clld.org/v1.0/terms.rdf#LanguageTable",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "ID",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#id",
+            "required": true,
+            "datatype": {
+              "base": "string",
+              "format": "[a-zA-Z0-9_\\-]+"
+            }
+          },
+          {
+            "name": "Name",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#name",
+            "required": true,
+            "datatype": "string"
+          },
+          {
+            "name": "Name_Trad",
+            "datatype": "string"
+          },
+          {
+            "name": "Glottocode",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#glottocode",
+            "datatype": "string"
+          },
+          {
+            "name": "ISO639P3code",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#iso639P3code",
+            "datatype": "string"
+          },
+          {
+            "name": "Latitude",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#latitude",
+            "datatype": {
+              "base": "decimal"
+            }
+          },
+          {
+            "name": "Longitude",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#longitude",
+            "datatype": {
+              "base": "decimal"
+            }
+          },
+          {
+            "name": "Tier",
+            "datatype": "string"
+          },
+          {
+            "name": "Subgroup",
+            "datatype": "string"
+          },
+          {
+            "name": "Location",
+            "datatype": "string"
+          },
+          {
+            "name": "Is_Strict_Island",
+            "datatype": "integer"
+          },
+          {
+            "name": "Is_Dispersed",
+            "datatype": "integer"
+          },
+          {
+            "name": "Is_Historical",
+            "datatype": "integer"
+          },
+          {
+            "name": "Is_She",
+            "datatype": "integer"
+          },
+          {
+            "name": "Year",
+            "datatype": "integer"
+          },
+          {
+            "name": "Tones_JSON",
+            "datatype": "string"
+          },
+          {
+            "name": "Source_License",
+            "datatype": "string"
+          },
+          {
+            "name": "Reference",
+            "datatype": "string"
+          },
+          {
+            "name": "Original_Slug",
+            "datatype": "string"
+          }
+        ],
+        "primaryKey": [
+          "ID"
+        ]
+      }
+    },
+    {
+      "url": "parameters.csv",
+      "dc:conformsTo": "http://cldf.clld.org/v1.0/terms.rdf#ParameterTable",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "ID",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#id",
+            "required": true,
+            "datatype": {
+              "base": "string",
+              "format": "[a-zA-Z0-9_\\-]+"
+            }
+          },
+          {
+            "name": "Name",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#name",
+            "required": true,
+            "datatype": "string"
+          },
+          {
+            "name": "Parameter_Type",
+            "datatype": "string"
+          },
+          {
+            "name": "Core_Dialect_Count",
+            "datatype": "integer"
+          },
+          {
+            "name": "MC_Pos",
+            "datatype": "string"
+          },
+          {
+            "name": "MC_Pos_Count",
+            "datatype": "integer"
+          },
+          {
+            "name": "MC_Initial",
+            "datatype": "string"
+          },
+          {
+            "name": "MC_Voicing",
+            "datatype": "string"
+          },
+          {
+            "name": "MC_She",
+            "datatype": "string"
+          },
+          {
+            "name": "MC_Division",
+            "datatype": "string"
+          },
+          {
+            "name": "MC_Kaihe",
+            "datatype": "string"
+          },
+          {
+            "name": "MC_Tone",
+            "datatype": "string"
+          },
+          {
+            "name": "MC_Alignment_Count",
+            "datatype": "integer"
+          },
+          {
+            "name": "MC_EM_Posterior_Mean",
+            "datatype": "decimal"
+          },
+          {
+            "name": "MC_Strict_1to1_Rate",
+            "datatype": "decimal"
+          },
+          {
+            "name": "MC_Via_Variant_Rate",
+            "datatype": "decimal"
+          },
+          {
+            "name": "POS",
+            "datatype": "string"
+          },
+          {
+            "name": "Headword_Alt",
+            "datatype": "string"
+          },
+          {
+            "name": "Num_Cognate_Sets",
+            "datatype": "integer"
+          }
+        ],
+        "primaryKey": [
+          "ID"
+        ]
+      }
+    },
+    {
+      "url": "forms.csv",
+      "dc:conformsTo": "http://cldf.clld.org/v1.0/terms.rdf#FormTable",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "ID",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#id",
+            "required": true,
+            "datatype": {
+              "base": "string",
+              "format": "[a-zA-Z0-9_\\-]+"
+            }
+          },
+          {
+            "name": "Language_ID",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#languageReference",
+            "required": true,
+            "datatype": "string"
+          },
+          {
+            "name": "Parameter_ID",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#parameterReference",
+            "required": true,
+            "datatype": "string"
+          },
+          {
+            "name": "Value",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#value",
+            "datatype": "string"
+          },
+          {
+            "name": "Form",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#form",
+            "required": true,
+            "datatype": "string"
+          },
+          {
+            "name": "Segments",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#segments",
+            "datatype": "string",
+            "separator": " ",
+            "dc:extent": "multivalued"
+          },
+          {
+            "name": "Comment",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#comment",
+            "datatype": "string"
+          },
+          {
+            "name": "Source",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#source",
+            "datatype": {
+              "base": "string"
+            },
+            "separator": ";",
+            "dc:extent": "multivalued"
+          },
+          {
+            "name": "Broad_Segments",
+            "datatype": "string",
+            "separator": " ",
+            "dc:extent": "multivalued"
+          },
+          {
+            "name": "Onset",
+            "datatype": "string"
+          },
+          {
+            "name": "Medial",
+            "datatype": "string"
+          },
+          {
+            "name": "Nucleus",
+            "datatype": "string"
+          },
+          {
+            "name": "Coda",
+            "datatype": "string"
+          },
+          {
+            "name": "Tone_Class",
+            "datatype": "string"
+          },
+          {
+            "name": "Tone_Contour",
+            "datatype": "string"
+          },
+          {
+            "name": "Reading_Mark",
+            "datatype": "string"
+          },
+          {
+            "name": "Wordform",
+            "datatype": "string"
+          },
+          {
+            "name": "Form_Script",
+            "datatype": "string"
+          },
+          {
+            "name": "Loan_Char",
+            "datatype": "string"
+          },
+          {
+            "name": "Unattested_Char",
+            "datatype": "string"
+          },
+          {
+            "name": "Is_Dirty",
+            "datatype": "integer"
+          },
+          {
+            "name": "Is_Multisyllable",
+            "datatype": "integer"
+          },
+          {
+            "name": "Provenance_License",
+            "datatype": "string"
+          }
+        ],
+        "primaryKey": [
+          "ID"
+        ]
+      }
+    }
+  ]
+}

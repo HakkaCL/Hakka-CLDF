@@ -1,0 +1,12 @@
+.venv/
+.cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+work/
+cldf/wordlist/forms.csv
+data/normalized_chars.tsv.gz
+data/mc/mc_aligned_231.tsv.gz
+*.parquet
+.mplconfig/

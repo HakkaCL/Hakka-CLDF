@@ -1,0 +1,33 @@
+--- a/scripts/build_db.py
++++ b/scripts/build_db.py
+@@ -568,6 +568,13 @@
+         return lat, lon
+     except ValueError:
+         return None, None
++
++
++def normalize_subgroup(value: str | None) -> str | None:
++    """Normalize the simplified 粤 variant found in some MCPDict metadata rows."""
++    if not value:
++        return value
++    return value.replace("粤", "粵")
+ 
+ 
+ def normalize_mcp_tones(raw: Any) -> dict[str, dict[str, str]]:
+@@ -1090,6 +1097,7 @@
+         use_tone_value = 0
+         is_island = 1 if info.get("方言島") else 0
+         is_historical = 1 if info.get("歷史音") else 0
++        subgroup = normalize_subgroup(info.get("地圖集二分區"))
+         name_simp = to_simp(short_name)
+         slug = f"mcp:{short_name}"
+         ref_parts = [p for p in [info.get("字表來源"), info.get("參考文獻")] if p]
+@@ -1144,7 +1152,7 @@
+                 short_name,
+                 name_simp,
+                 "mcpdict",
+-                info.get("地圖集二分區"),
++                subgroup,
+                 info.get("地點"),
+                 lat,
+                 lon,

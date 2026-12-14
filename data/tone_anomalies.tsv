@@ -1,0 +1,312 @@
+dialect_slug	tier	char	seq	raw_ipa	extracted_tone	issue_type	tones_json_keys
+mcp:龍泉碧龍	mcpdict	□	41	a0	0	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	上	0	soŋ		NO_TONE	1|2|3|5|6|7|8
+mcp:浦北張黃	mcpdict	与	0	i33	33	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7|8
+mcp:清流長校	mcpdict	世	0	ʃe		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	么	0	iau		NO_TONE	1|2|3|6|7
+mcp:崇義	mcpdict	亂	0	loɜ̃4	4	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:金華琴壇	mcpdict	了	1	lə0	0	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|6|7
+mcp:浦北張黃	mcpdict	予	0	i33	33	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7|8
+mcp:寧化石壁	mcpdict	伊	0	i		NO_TONE	1|2|3|6|7
+mcp:石城	mcpdict	休	0	hiəu43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:詔安白葉	mcpdict	伸	0	tʃʰun		NO_TONE	1|2|3|6|7|8
+mcp:寧化石壁	mcpdict	似	0	sɿ		NO_TONE	1|2|3|6|7
+mcp:贛縣梅林	mcpdict	住	0	tsʰu22	22	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:南雄	mcpdict	你	0	n		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	侍	0	sɿ		NO_TONE	1|2|3|6|7
+mcp:清流江坊	mcpdict	係	0	kʰe		NO_TONE	1|2|3|5|6|7|8
+mcp:清流長校	mcpdict	係	0	kʰi		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	俊	0	tsiŋ		NO_TONE	1|2|3|6|7
+mcp:武寧畲話	mcpdict	俊	0	tɕyn3b	3b	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|6|7|8|9
+mcp:浦北張黃	mcpdict	修	0	sieu4	4	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7|8
+mcp:寧化石壁	mcpdict	俸	0	fəŋ		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	個	0	kie		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	倍	0	pɤ		NO_TONE	1|2|3|5|6|7|8
+mcp:1900梅惠	mcpdict	偈	0	ket		NO_TONE	1|2|3|5|7|8
+mcp:南雄	mcpdict	傳	0	tɕiõ		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	償	0	soŋ		NO_TONE	1|2|3|6|7
+mcp:古晉河婆話	mcpdict	儡	0	ui		NO_TONE	1|2|3|5|7|8
+mcp:石城	mcpdict	優	0	iəu43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:南雄	mcpdict	共	0	tɕiəŋ		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	冀	0	tsi		NO_TONE	1|2|3|6|7
+mcp:石城	mcpdict	删	0	san43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:寧化石壁	mcpdict	利	0	li		NO_TONE	1|2|3|6|7
+mcp:清流長校	mcpdict	刴	0	tuʔ		NO_TONE	1|2|3|5|6|7|8
+mcp:武寧畲話	mcpdict	劇	0	tɕy3b	3b	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|6|7|8|9
+mcp:寧化石壁	mcpdict	劑	0	tsi		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	動	0	təŋ		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	務	0	u		NO_TONE	1|2|3|6|7
+mcp:寧化石壁	mcpdict	募	0	bu		NO_TONE	1|2|3|6|7
+mcp:清流長校	mcpdict	勳	0	sãi		NO_TONE	1|2|3|5|6|7|8
+mcp:石城	mcpdict	區	0	kʰiu43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:寧化石壁	mcpdict	南	0	nɑŋ		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	去	0	i		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	叔	0	sɤʔ		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	叛	0	pʰan		NO_TONE	1|2|3|6|7
+mcp:始興隘子	mcpdict	句	0	tɕi		NO_TONE	1|2|3|5|7|8
+mcp:清流長校	mcpdict	叩	0	kʰo		NO_TONE	1|2|3|5|6|7|8
+tw-dabu	taiwan	叭	1	pa55	55	TONE_CLASS_NOT_IN_TONES_JSON	01|1|2|3|5|7|8
+mcp:石城	mcpdict	吁	0	hiu43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:南雄	mcpdict	名	0	miaŋ		NO_TONE	1|2|3|5|6|7|8
+mcp:萬載株山	mcpdict	名	1	min		NO_TONE	1|2|3|5|7|8
+mcp:寧化石壁	mcpdict	吏	0	li		NO_TONE	1|2|3|6|7
+mcp:清流江坊	mcpdict	吝	0	liŋ		NO_TONE	1|2|3|5|6|7|8
+mcp:雲浮富林	mcpdict	吾	0	m		NO_TONE	1|2|3|5|7|8
+mcp:南雄	mcpdict	命	0	miaŋ		NO_TONE	1|2|3|5|6|7|8
+mcp:贛縣楊梅	mcpdict	和	0	fɔ11	11	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|4|5|7|8
+mcp:南雄	mcpdict	哩	0	le		NO_TONE	1|2|3|5|6|7|8
+mcp:瀏陽小河	mcpdict	哩	0	li0	0	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7|8
+mcp:金華琴壇	mcpdict	哩	0	li0	0	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|6|7
+mcp:石城	mcpdict	唆	0	sɔ43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+tw-dabu	taiwan	問	1	mun55	55	TONE_CLASS_NOT_IN_TONES_JSON	01|1|2|3|5|7|8
+mcp:武寧畲話	mcpdict	善	0	san3b	3b	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|6|7|8|9
+mcp:南雄	mcpdict	喊	0	kɔ̃ɑ̃		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	嗣	0	sɿ		NO_TONE	1|2|3|6|7
+mcp:石城	mcpdict	嗦	0	sɔ43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:石城	mcpdict	嘘	0	hiu43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:清流江坊	mcpdict	嘴	0	kue		NO_TONE	1|2|3|5|6|7|8
+mcp:武寧畲話	mcpdict	困	0	kʰuən3b	3b	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|6|7|8|9
+mcp:石城	mcpdict	圩	0	hiu43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:寧化石壁	mcpdict	坐	0	tsʰo		NO_TONE	1|2|3|6|7
+mcp:1900梅惠	mcpdict	塓	1	men		NO_TONE	1|2|3|5|7|8
+mcp:南雄	mcpdict	塞	0	siʔ		NO_TONE	1|2|3|5|6|7|8
+mcp:1900梅惠	mcpdict	太	0	tʰai		NO_TONE	1|2|3|5|7|8
+mcp:南雄	mcpdict	女	0	n		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	妙	0	miau		NO_TONE	1|2|3|6|7
+mcp:寧化石壁	mcpdict	妾	0	tsʰie		NO_TONE	1|2|3|6|7
+mcp:武寧畲話	mcpdict	姐	0	tɕia3b	3b	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|6|7|8|9
+mcp:南雄	mcpdict	姨	0	i		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	婦	0	fu		NO_TONE	1|2|3|5|6|7|8
+mcp:武寧畲話	mcpdict	嫂	0	sɑu3b	3b	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|6|7|8|9
+mcp:1860新安	mcpdict	字	0	lpa		NO_TONE	1|2|3|5|7|8
+mcp:平遠	mcpdict	字	0	lpa		NO_TONE	1|2|3|5|7|8
+mcp:寧化石壁	mcpdict	孟	0	məŋ		NO_TONE	1|2|3|6|7
+mcp:武寧畲話	mcpdict	宋	0	suŋ3b	3b	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|6|7|8|9
+mcp:南雄	mcpdict	定	0	tiaŋ		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	宴	0	ien		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	宿	0	ɕiɤʔ		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	寺	0	tsɿ		NO_TONE	1|2|3|5|6|7|8
+mcp:清流江坊	mcpdict	尿	0	ŋio		NO_TONE	1|2|3|5|6|7|8
+mcp:清流長校	mcpdict	尿	0	ŋio		NO_TONE	1|2|3|5|6|7|8
+mcp:石城	mcpdict	居	0	kiu43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:石城	mcpdict	山	0	san43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:平遠	mcpdict	崔	0	tsʰui		NO_TONE	1|2|3|5|7|8
+mcp:浦北張黃	mcpdict	已	0	i33	33	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7|8
+mcp:清流江坊	mcpdict	市	0	ʃɿʔ		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	席	0	tɕiaʔ		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	幔	0	man		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	平	0	piaŋ		NO_TONE	1|2|3|5|6|7|8
+mcp:石城	mcpdict	幽	0	iəu43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:南雄	mcpdict	序	0	ɕy		NO_TONE	1|2|3|5|6|7|8
+mcp:古晉河婆話	mcpdict	廿	0	ŋi		NO_TONE	1|2|3|5|7|8
+mcp:南雄	mcpdict	弟	0	tei		NO_TONE	1|2|3|5|6|7|8
+mcp:花縣花東	mcpdict	影	0	iaŋ31	31	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7|8
+mcp:南雄	mcpdict	後	0	hei		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	恃	0	sɿ		NO_TONE	1|2|3|6|7
+mcp:石城	mcpdict	悠	0	iəu43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:南雄	mcpdict	惜	0	siʔ		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	惡	0	uoʔ		NO_TONE	1|2|3|6|7
+mcp:寧化石壁	mcpdict	慰	0	vi		NO_TONE	1|2|3|6|7
+mcp:清流長校	mcpdict	慰	0	vi		NO_TONE	1|2|3|5|6|7|8
+mcp:武寧畲話	mcpdict	慶	0	tɕʰin3b	3b	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|6|7|8|9
+mcp:寧化石壁	mcpdict	慾	0	i		NO_TONE	1|2|3|6|7
+mcp:石城	mcpdict	憂	0	iəu43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:寧化石壁	mcpdict	憶	0	i		NO_TONE	1|2|3|6|7
+mcp:寧化石壁	mcpdict	憾	0	han		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	懷	0	voa		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	戲	0	tɕʰi		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	扮	0	pan		NO_TONE	1|2|3|6|7
+mcp:古晉河婆話	mcpdict	把	0	piaŋ		NO_TONE	1|2|3|5|7|8
+mcp:南雄	mcpdict	拐	0	koa		NO_TONE	1|2|3|5|6|7|8
+mcp:石城	mcpdict	拘	1	kiu43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:賓陽山口羅	mcpdict	指	0	tʃi		NO_TONE	1|2|3|5|7|8
+mcp:南雄	mcpdict	捏	0	ȵiʔ		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	掉	0	tiau		NO_TONE	1|2|3|6|7
+mcp:翁源周陂	mcpdict	掐	0	kʰak45	45	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7|8
+mcp:南雄	mcpdict	擇	0	tsoʔ		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	操	0	tsʰau		NO_TONE	1|2|3|6|7
+mcp:石城	mcpdict	攸	0	iəu43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:南雄	mcpdict	整	0	tsaŋ		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	數	0	su		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	斗	0	tei		NO_TONE	1|2|3|5|6|7|8
+mcp:1860新安	mcpdict	新	0	sin		NO_TONE	1|2|3|5|7|8
+mcp:寧化石壁	mcpdict	旋	1	tsʰien		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	日	0	ȵiʔ		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	明	0	miaŋ		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	星	0	ɕiaŋ		NO_TONE	1|2|3|5|6|7|8
+mcp:花縣花東	mcpdict	映	0	iaŋ31	31	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7|8
+mcp:寧化石壁	mcpdict	曝	0	pʰu		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	曲	0	tɕʰiəʔ		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	更	0	kaŋ		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	更	2	keŋ		NO_TONE	1|2|3|6|7
+mcp:清流江坊	mcpdict	更	0	kəŋ		NO_TONE	1|2|3|5|6|7|8
+mcp:清流長校	mcpdict	更	0	kəŋ		NO_TONE	1|2|3|5|6|7|8
+mcp:清流長校	mcpdict	會	2	fa		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	月	0	ɡie		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	有	0	io		NO_TONE	1|2|3|5|6|7|8
+mcp:石城	mcpdict	有	0	iəu43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:清流長校	mcpdict	末	0	boʔ		NO_TONE	1|2|3|5|6|7|8
+mcp:古晉河婆話	mcpdict	朽	0	siu		NO_TONE	1|2|3|5|7|8
+mcp:南雄	mcpdict	松	0	tɕiəŋ		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	桃	0	tau		NO_TONE	1|2|3|5|6|7|8
+mcp:石城	mcpdict	梭	0	sɔ43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:寧化石壁	mcpdict	棄	0	tsʰi		NO_TONE	1|2|3|6|7
+mcp:武寧畲話	mcpdict	棉	0	mien3b	3b	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|6|7|8|9
+mcp:古晉河婆話	mcpdict	森	0	san		NO_TONE	1|2|3|5|7|8
+mcp:浦北張黃	mcpdict	椅	0	i33	33	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7|8
+mcp:南雄	mcpdict	橘	0	tɕiɤʔ		NO_TONE	1|2|3|5|6|7|8
+mcp:古晉河婆話	mcpdict	橫	0	baŋ		NO_TONE	1|2|3|5|7|8
+mcp:寧化石壁	mcpdict	次	1	tsʰɿ		NO_TONE	1|2|3|6|7
+mcp:寧化石壁	mcpdict	欲	0	i		NO_TONE	1|2|3|6|7
+mcp:平遠	mcpdict	歉	0	ȶʰak		NO_TONE	1|2|3|5|7|8
+mcp:南雄	mcpdict	歡	0	kɔ̃ã		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	殉	0	siŋ		NO_TONE	1|2|3|6|7
+mcp:寧化石壁	mcpdict	殮	0	lien		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	段	0	tõ		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	毅	0	i		NO_TONE	1|2|3|6|7
+tw-dabu	taiwan	毛	1	mu11	11	TONE_CLASS_NOT_IN_TONES_JSON	01|1|2|3|5|7|8
+mcp:寧化石壁	mcpdict	氏	0	sɿ		NO_TONE	1|2|3|6|7
+mcp:寧化石壁	mcpdict	沛	0	pʰe		NO_TONE	1|2|3|6|7
+mcp:寧化石壁	mcpdict	泡	0	pʰau		NO_TONE	1|2|3|6|7
+mcp:寧化石壁	mcpdict	浴	0	i		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	淡	0	tɔ̃ɑ̃		NO_TONE	1|2|3|5|6|7|8
+mcp:石城	mcpdict	淤	0	iu43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:南雄	mcpdict	清	0	tɕʰiaŋ		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	渠	0	tɕy		NO_TONE	1|2|3|5|6|7|8
+mcp:清流江坊	mcpdict	渠	0	kʰu		NO_TONE	1|2|3|5|6|7|8
+mcp:古晉河婆話	mcpdict	澀	0	sep		NO_TONE	1|2|3|5|7|8
+mcp:羅定泗綸	mcpdict	濃	0	ȵiuŋ		NO_TONE	1|2|3|5|7|8
+mcp:寧化石壁	mcpdict	濟	0	tsi		NO_TONE	1|2|3|6|7
+mcp:寧化石壁	mcpdict	瀑	0	pʰu		NO_TONE	1|2|3|6|7
+tw-raoping	taiwan	無	1	mo33	33	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7|8
+mcp:寧化石壁	mcpdict	爆	0	pau		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	爭	0	tsaŋ		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	爺	0	ia		NO_TONE	1|2|3|5|6|7|8
+mcp:石城	mcpdict	珊	0	san43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:寧化石壁	mcpdict	瓣	0	pan		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	生	0	saŋ		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	男	0	nɑŋ		NO_TONE	1|2|3|6|7
+tw-sixian	taiwan	畀	0	pi53	53	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7|8
+mcp:寧化石壁	mcpdict	異	0	i		NO_TONE	1|2|3|6|7
+mcp:南康鏡垻	mcpdict	當	1	tɔ̃43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:寧化石壁	mcpdict	疫	0	i		NO_TONE	1|2|3|6|7
+mcp:寧化石壁	mcpdict	盼	0	pʰan		NO_TONE	1|2|3|6|7
+mcp:清流江坊	mcpdict	看	1	kʰuaŋ		NO_TONE	1|2|3|5|6|7|8
+mcp:古晉河婆話	mcpdict	矢	0	ʃi		NO_TONE	1|2|3|5|7|8
+mcp:浦北張黃	mcpdict	矣	0	i33	33	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7|8
+mcp:石城	mcpdict	知	0	ti43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:商州羅灣	mcpdict	矮	1	ai		NO_TONE	1|2|3|5|7|8
+mcp:寧化石壁	mcpdict	硯	0	ien		NO_TONE	1|2|3|6|7
+mcp:1926綜合	mcpdict	磨	4	mo6	6	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7|8
+mcp:南雄	mcpdict	磨	0	mo		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	示	0	sɿ		NO_TONE	1|2|3|6|7
+mcp:寧化石壁	mcpdict	祀	0	sɿ		NO_TONE	1|2|3|6|7
+mcp:浦北張黃	mcpdict	禹	0	i33	33	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7|8
+mcp:贛縣楊梅	mcpdict	禾	0	fɔ11	11	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|4|5|7|8
+mcp:古晉河婆話	mcpdict	窗	0	tsʰoŋ		NO_TONE	1|2|3|5|7|8
+mcp:雲浮富林	mcpdict	竄	0	tsʰon		NO_TONE	1|2|3|5|7|8
+mcp:平和九峰	mcpdict	竭	0	kʰiat8	8	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|4|5|6|7
+mcp:寧化石壁	mcpdict	粹	0	tsʰue		NO_TONE	1|2|3|6|7
+mcp:寧化石壁	mcpdict	糟	0	tsau		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	系	0	ɕi		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	絆	0	pan		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	結	0	tɕieʔ		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	綻	0	tsan		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	緞	0	tõ		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	織	0	tɕiʔ		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	繞	0	ȵiau		NO_TONE	1|2|3|5|6|7|8
+mcp:清流長校	mcpdict	繫	0	ʃi		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	義	0	ȵi		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	羹	0	keŋ		NO_TONE	1|2|3|6|7
+mcp:浦北張黃	mcpdict	羽	0	i33	33	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7|8
+mcp:南雄	mcpdict	聲	0	saŋ		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	聾	0	ləŋ		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	肆	0	sɿ		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	肇	0	tsau		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	肚	1	tʰu		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	肩	0	kɔ̃ã		NO_TONE	1|2|3|5|6|7|8
+mcp:清流江坊	mcpdict	肩	0	cãi		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	肯	0	hiŋ		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	脂	0	tsɿ		NO_TONE	1|2|3|6|7
+mcp:河源	mcpdict	膀	0	pʰaŋ35	35	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	膳	0	san		NO_TONE	1|2|3|6|7
+mcp:清流江坊	mcpdict	自	0	tsʰi		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	致	0	tsɿ		NO_TONE	1|2|3|6|7
+mcp:武寧畲話	mcpdict	舅	0	tɕʰiəu3b	3b	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|6|7|8|9
+mcp:贛縣蟠龍	mcpdict	色	0	sɛʔ		NO_TONE	1|2|3|5|7
+mcp:清流長校	mcpdict	芽	0	ɡɒ		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	苦	0	fu		NO_TONE	1|2|3|5|6|7|8
+mcp:清流江坊	mcpdict	苦	0	kʰu		NO_TONE	1|2|3|5|6|7|8
+mcp:清流長校	mcpdict	苦	0	kʰu		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	茄	0	tɕio		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	葦	0	ue		NO_TONE	1|2|3|6|7
+mcp:石城	mcpdict	蓑	0	sɔ43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:寧化石壁	mcpdict	薦	0	tsien		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	蘭	0	lɔ̃ɑ̃		NO_TONE	1|2|3|5|6|7|8
+mcp:石城	mcpdict	虚	0	hiu43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:南雄	mcpdict	虱	0	ɕiɤʔ		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	蟻	0	ŋie		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	蠅	0	ȵiʔ		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	行	0	haŋ		NO_TONE	1|2|3|5|6|7|8
+mcp:龍巖大池	mcpdict	行	1	xõ		NO_TONE	1|2|3|5|7|8
+mcp:平遠	mcpdict	裁	3	tsʰoi4	4	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7|8
+mcp:寧化石壁	mcpdict	褒	0	pau		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	規	0	kui		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	視	0	sɿ		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	解	0	kie		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	訃	0	pʰu		NO_TONE	1|2|3|6|7
+mcp:寧化石壁	mcpdict	詔	0	tsau		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	試	0	sɿ		NO_TONE	1|2|3|5|6|7|8
+mcp:武寧畲話	mcpdict	試	1	sɿ3b	3b	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|6|7|8|9
+mcp:清流長校	mcpdict	試	0	ʃɿ		NO_TONE	1|2|3|5|6|7|8
+mcp:浦北張黃	mcpdict	語	1	i33	33	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7|8
+mcp:寧化石壁	mcpdict	諱	0	hue		NO_TONE	1|2|3|6|7
+mcp:1926綜合	mcpdict	議	2	ni35	35	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7|8
+mcp:寧化石壁	mcpdict	譽	0	i		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	讓	0	ȵioŋ		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	貝	0	pe		NO_TONE	1|2|3|6|7
+mcp:寧化石壁	mcpdict	販	0	fan		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	買	0	ku		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	賈	0	ku		NO_TONE	1|2|3|5|6|7|8
+mcp:石城	mcpdict	趨	0	kʰiu43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:1926綜合	mcpdict	車	1	tsʰa		NO_TONE	1|2|3|5|7|8
+mcp:石城	mcpdict	車	1	kiu43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:浦北張黃	mcpdict	輿	0	i33	33	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7|8
+mcp:南雄	mcpdict	轎	0	tɕiau		NO_TONE	1|2|3|5|6|7|8
+mcp:石城	mcpdict	迂	0	iu43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:南雄	mcpdict	近	0	tɕʰiɤ̃		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	造	0	tsʰau		NO_TONE	1|2|3|5|6|7|8
+mcp:清流長校	mcpdict	避	0	pʰi		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	邁	0	mai		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	還	0	vɔ̃ã		NO_TONE	1|2|3|5|6|7|8
+mcp:武寧畲話	mcpdict	鉛	0	tɕʰien3b	3b	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|6|7|8|9
+mcp:寧化石壁	mcpdict	錐	0	tsue		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	錢	0	tsʰãẽ		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	錶	0	piau		NO_TONE	1|2|3|5|6|7|8
+mcp:武寧畲話	mcpdict	鎮	0	tsen3b	3b	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|6|7|8|9
+mcp:賓陽山口羅	mcpdict	鑼	0	lo		NO_TONE	1|2|3|5|7|8
+mcp:南雄	mcpdict	閏	0	iɤ̃		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	阜	0	fu		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	阿	0	a		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	附	0	fu		NO_TONE	1|2|3|6|7
+mcp:寧化石壁	mcpdict	隧	0	sue		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	隨	0	tsʰɤ		NO_TONE	1|2|3|5|6|7|8
+mcp:寧化石壁	mcpdict	雖	0	sue		NO_TONE	1|2|3|6|7
+mcp:浦北張黃	mcpdict	雨	0	i33	33	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7|8
+mcp:清流江坊	mcpdict	需	0	ʃi		NO_TONE	1|2|3|5|6|7|8
+mcp:清流長校	mcpdict	需	0	ʃi		NO_TONE	1|2|3|5|6|7|8
+mcp:武寧畲話	mcpdict	震	0	tsən3b	3b	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|6|7|8|9
+mcp:賓陽山口羅	mcpdict	靴	0	ɬo		NO_TONE	1|2|3|5|7|8
+mcp:南雄	mcpdict	頂	0	tiaŋ		NO_TONE	1|2|3|5|6|7|8
+mcp:武寧畲話	mcpdict	項	1	ɕiᴀŋ3b	3b	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|6|7|8|9
+mcp:清流江坊	mcpdict	須	0	ʃi		NO_TONE	1|2|3|5|6|7|8
+mcp:清流長校	mcpdict	須	0	ʃi		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	領	0	liaŋ		NO_TONE	1|2|3|5|6|7|8
+mcp:武寧畲話	mcpdict	領	1	lin3b	3b	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|6|7|8|9
+mcp:寧化石壁	mcpdict	騷	0	sau		NO_TONE	1|2|3|6|7
+mcp:石城	mcpdict	驅	0	kʰiu43	43	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|5|7
+mcp:寧化石壁	mcpdict	魏	0	ue		NO_TONE	1|2|3|6|7
+mcp:南雄	mcpdict	魚	0	n		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	鮮	0	sãẽ		NO_TONE	1|2|3|5|6|7|8
+mcp:南雄	mcpdict	鳥	0	tiau		NO_TONE	1|2|3|5|6|7|8
+mcp:武寧畲話	mcpdict	鳥	0	tau3b	3b	TONE_CLASS_NOT_IN_TONES_JSON	1|2|3|6|7|8|9

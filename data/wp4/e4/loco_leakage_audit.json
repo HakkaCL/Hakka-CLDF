@@ -1,0 +1,140 @@
+{
+  "n_checks": 12,
+  "max_abs_diff": 3.3306690738754696e-16,
+  "tolerance": 1e-08,
+  "passed": true,
+  "checks": [
+    {
+      "dialect": "mcp_018",
+      "char": "蛤",
+      "slot": "rhyme",
+      "mc_model": 0.676533906766107,
+      "mc_refit": 0.676533906766107,
+      "mc_abs_diff": 0.0,
+      "peer_model": 0.05278883818160367,
+      "peer_refit": 0.05278883818160367,
+      "peer_abs_diff": 0.0
+    },
+    {
+      "dialect": "mcp_096",
+      "char": "校",
+      "slot": "tone",
+      "mc_model": 0.8467775964573448,
+      "mc_refit": 0.8467775964573448,
+      "mc_abs_diff": 0.0,
+      "peer_model": 0.6265324203011431,
+      "peer_refit": 0.626532420301143,
+      "peer_abs_diff": 1.1102230246251565e-16
+    },
+    {
+      "dialect": "mcp_017",
+      "char": "聲",
+      "slot": "onset",
+      "mc_model": 0.9360857251832743,
+      "mc_refit": 0.9360857251832743,
+      "mc_abs_diff": 0.0,
+      "peer_model": 0.8514692442817264,
+      "peer_refit": 0.8514692442817261,
+      "peer_abs_diff": 3.3306690738754696e-16
+    },
+    {
+      "dialect": "mcp_019",
+      "char": "煩",
+      "slot": "tone",
+      "mc_model": 0.929294968460555,
+      "mc_refit": 0.929294968460555,
+      "mc_abs_diff": 0.0,
+      "peer_model": 0.8215416133315179,
+      "peer_refit": 0.8215416133315175,
+      "peer_abs_diff": 3.3306690738754696e-16
+    },
+    {
+      "dialect": "mcp_163",
+      "char": "蔡",
+      "slot": "tone",
+      "mc_model": 0.5169379540947991,
+      "mc_refit": 0.5169379540947991,
+      "mc_abs_diff": 0.0,
+      "peer_model": 0.5900902231701839,
+      "peer_refit": 0.590090223170184,
+      "peer_abs_diff": 1.1102230246251565e-16
+    },
+    {
+      "dialect": "mcp_174",
+      "char": "漿",
+      "slot": "onset",
+      "mc_model": 0.9012640216571133,
+      "mc_refit": 0.9012640216571133,
+      "mc_abs_diff": 0.0,
+      "peer_model": 0.649278373297946,
+      "peer_refit": 0.6492783732979462,
+      "peer_abs_diff": 2.220446049250313e-16
+    },
+    {
+      "dialect": "mcp_186",
+      "char": "橋",
+      "slot": "rhyme",
+      "mc_model": 0.3583288272258567,
+      "mc_refit": 0.3583288272258567,
+      "mc_abs_diff": 0.0,
+      "peer_model": 0.520482630080112,
+      "peer_refit": 0.5204826300801119,
+      "peer_abs_diff": 1.1102230246251565e-16
+    },
+    {
+      "dialect": "mcp_081",
+      "char": "奈",
+      "slot": "tone",
+      "mc_model": 0.7342939991817331,
+      "mc_refit": 0.7342939991817331,
+      "mc_abs_diff": 0.0,
+      "peer_model": 0.41010583742203977,
+      "peer_refit": 0.4101058374220397,
+      "peer_abs_diff": 5.551115123125783e-17
+    },
+    {
+      "dialect": "mcp_173",
+      "char": "筒",
+      "slot": "rhyme",
+      "mc_model": 0.5432960468462159,
+      "mc_refit": 0.5432960468462159,
+      "mc_abs_diff": 0.0,
+      "peer_model": 0.5619825005919364,
+      "peer_refit": 0.5619825005919364,
+      "peer_abs_diff": 0.0
+    },
+    {
+      "dialect": "mcp_183",
+      "char": "父",
+      "slot": "rhyme",
+      "mc_model": 0.914482884189271,
+      "mc_refit": 0.914482884189271,
+      "mc_abs_diff": 0.0,
+      "peer_model": 0.7769485188429106,
+      "peer_refit": 0.7769485188429106,
+      "peer_abs_diff": 0.0
+    },
+    {
+      "dialect": "mcp_099",
+      "char": "尖",
+      "slot": "onset",
+      "mc_model": 0.7165426455834938,
+      "mc_refit": 0.7165426455834938,
+      "mc_abs_diff": 0.0,
+      "peer_model": 0.6592520845159139,
+      "peer_refit": 0.6592520845159139,
+      "peer_abs_diff": 0.0
+    },
+    {
+      "dialect": "mcp_122",
+      "char": "郁",
+      "slot": "onset",
+      "mc_model": 0.8621529036903001,
+      "mc_refit": 0.8621529036903001,
+      "mc_abs_diff": 0.0,
+      "peer_model": 0.8463585083723113,
+      "peer_refit": 0.8463585083723116,
+      "peer_abs_diff": 3.3306690738754696e-16
+    }
+  ]
+}

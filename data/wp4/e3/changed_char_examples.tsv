@@ -1,0 +1,71 @@
+char	axis	variable	old_bipa	new_bipa	hakka_freq	mc_pos
+侯	A2	liu1_raising	h e u	h i u	3.50758604	匣一侯平
+兜	A2	liu1_raising	t e u	t i u	4.392063512	端一侯平
+口	A2	liu1_raising	h e u	h i u	4.813020247	溪一侯上
+事	A2	zhuo_qu_to_3	s ɿ [T5]	s e [T3]	4.864730546	崇開三之去
+代	A2	zhuo_qu_to_3	tʰ o i [T5]	tʰ o i [T3]	4.267382955	定開一咍去
+住	A2	zhuo_qu_to_3	tʃʰ u [T5]	tsʰ u [T3]	4.236486876	澄合三虞去
+久	A3	jian_palatalization	tʃ i ə ɯ	tɕ i ə ɯ	3.787176992	見三C尤上
+九	A3	jian_palatalization	tʃ i ə ɯ	tɕ i ə ɯ	3.793161529	見三C尤上
+件	A3	jian_palatalization	tʃʰ ĩ	tɕʰ i ŋ	3.721315881	羣開三B仙上
+事	A2	zhuo_qu_loss	s ɿ [T5]	s e [T3]	4.864730546	崇開三之去
+代	A2	zhuo_qu_loss	tʰ o i [T5]	tʰ o i [T3]	4.267382955	定開一咍去
+住	A2	zhuo_qu_loss	tʃʰ u [T5]	tsʰ u [T3]	4.236486876	澄合三虞去
+丈	A2	zhi_fronting	tʃʰ o ŋ	tsʰ o ŋ	3.82724	澄開三陽上
+上	A2	zhi_fronting	ʃ o ŋ	s o ŋ	5.374737351	常開三陽上
+世	A2	zhi_fronting	ʃ e	s e	3.929418926	書開三祭去
+十	A2	zhi_fronting	ʃ i p	s i p	4.71023587	常開三侵入
+少	A2	zhi_fronting	ʃ a u	s a u	4.522222465	書開三宵上
+中	A2	zhi_fronting	tʃ u ŋ	ts u ŋ	4.833484978	知三東去
+住	A2	zhi_fronting	tʃʰ u	tsʰ u	4.157335862	澄合三虞去
+傳	A2	zhi_fronting	tʃʰ o n	tsʰ o n	4.372856793	澄合三仙平
+丈	A1	zhi_fronting	tʃʰ o ŋ	tsʰ ɔ ŋ	3.583991799	澄開三陽上
+丑	A1	zhi_fronting	tʃ u	tsʰ u	2.385606274	徹三尤上
+世	A1	zhi_fronting	ʃ e	s ɿ	3.204662512	書開三祭去
+上	A1	zhi_fronting	ʃ o ŋ	s ɔ ŋ	5.05589795	常開三陽上
+串	A3	nasal_n_to_velar	tʃʰ õ	tʃʰ u ŋ	3.438700533	見合二刪去
+亂	A3	nasal_n_to_velar	l õ	l u ŋ	4.064008487	來合一寒去
+件	A3	nasal_n_to_velar	tʃʰ ĩ	tɕʰ i ŋ	3.721315881	羣開三B仙上
+屎	A1	zhi_apicalization	ʃ i	ʃ ɿ	4.401072973	書開三脂上
+市	A1	zhi_apicalization	ʃ i	ʃ ɿ	3.625518229	常開三之上
+恃	A1	zhi_apicalization	ʃ i	ʃ ɿ	2.968949681	常開三之上
+之	A2	zhi_apicalization	tʃ i	ts u	4.932818628	章開三之平
+子	A2	zhi_apicalization	l i	ts u	5.176800028	精開三之上
+姊	A1	zhi_apicalization	ts i	ts ɿ	3.911477217	精開三脂上
+吹	A1	zhi_apicalization	tʃʰ u i	tsʰ ɔ i	3.914713287	昌合三支平
+侍	A1	zhi_apicalization	ʃ i	s ɿ	2.414973348	常開三之去
+四	A1	zhi_apicalization	s i	s ɿ	4.303951634	心開三脂去
+尸	A1	zhi_apicalization	ʃ i	s ɿ	2.376576957	書開三脂平
+剚	A1	zhi_apicalization	tsʰ i	tsʰ ɿ	2.404833717	莊開三之去
+匙	A1	zhi_apicalization	ʃ i	s ɿ	3.310268367	常開三支平
+屍	A1	zhi_apicalization	ʃ i	s ɿ	3.27600199	書開三脂平
+之	A1	zhi_apicalization	tʃ i	ts ɿ	3.306639441	章開三之平
+佔	A3	nasal_m_to_velar	tʃ ĩ	ts ɑ ŋ	3.098297536	端開四添平
+厭	A3	nasal_m_to_velar	ĩ	i ŋ	2.778874472	影開三A鹽去
+嚴	A3	nasal_m_to_velar	n ĩ	n i ŋ	3.285332228	疑開三C嚴平
+晴	A1	nasal_ng_fronting	tsʰ i a ŋ	tsʰ i n	3.313656347	從開三清平
+憑	A1	nasal_ng_fronting	pʰ u ŋ	p ɛ n	3.633367445	並三B蒸平
+星	A1	nasal_ng_fronting	s i a ŋ	s ɛ n	3.621487865	心開四青平
+丈	A1	quanzhuo_shang_to_1	tʃʰ o ŋ [T5]	tsʰ ɔ ŋ [T1]	3.583991799	澄開三陽上
+並	A1	quanzhuo_shang_to_1	p i n [T5]	p i n [T1]	2.5132176	並四青上
+喊	A1	quanzhuo_shang_to_1	h a m [T5]	h ɛ m [T1]	4.337958164	匣開二咸上
+善	A1	quanzhuo_shang_to_1	ʃ a n [T3]	s a n [T5]	3.170555059	常開三仙上
+囤	A1	quanzhuo_shang_to_1	t u n [T3]	tʰ u n [T2]	3.434409208	定合一魂上
+一	A3	ru_tone_open_redistribution	i [T2]	i [T1]	5.266943958	影開三A真入
+削	A3	ru_tone_open_redistribution	s i o [T2]	s i o [T5]	3.451325808	心開三陽入
+力	A3	ru_tone_open_redistribution	t i [T6]	t i [T1]	3.764400323	來開三蒸入
+沒	A3	ru_tone_open_redistribution	m e [T6]	m e [T5]	3.183839037	明一魂入
+滅	A3	ru_tone_open_redistribution	m e [T6]	m e [T5]	3.166726056	明三A仙入
+婢	A1	quanzhuo_shang_to_1	p i [T3]	pʰ i [T1]	3.005609445	並三A支上
+旱	A1	quanzhuo_shang_to_1	h a n [T3]	h ɔ n [T1]	3.818357878	匣開一寒上
+坐	A1	quanzhuo_shang_to_1	tsʰ o [T3]	tsʰ ɔ [T1]	4.374784994	從合一歌上
+垛	A1	quanzhuo_shang_to_1	t o [T3]	t ɔ k [T8]	3.375297738	定合一歌上
+你	A2	medial_i_reduction	ȵ i a	n i	4.898165502	孃開三之上
+跡	A2	medial_i_reduction	ts i a k	ts i t	3.823995591	精開三清入
+今	A1	nasal_m_loss	k i m	k i n	4.586418505	見開三B侵平
+儉	A1	nasal_m_loss	kʰ i a m	kʰ i a ŋ	3.589502796	羣開三B鹽上
+噤	A1	nasal_m_loss	k i m	k i p	2.933993164	羣開三B侵去
+劃	A1	ru_stop_loss	v a k	f a	3.692494408	匣合二耕入
+咯	A1	ru_stop_loss	k o k	k ɔ	3.582744966	疑開二庚入
+哈	A1	ru_stop_loss	h a p	h a	3.526080692	疑開一覃入
+哱	A1	ru_stop_loss	pʰ u t	p a ŋ	3.046495164	滂一魂入

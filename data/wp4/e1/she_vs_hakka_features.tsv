@@ -1,0 +1,97 @@
+feature_id	domain	name_zh	she_n	heartland_n	she_modal_state	she_modal_prop	heartland_modal_state	heartland_modal_prop	shared_modal	n_states	test	chi2	dof	p_value	p_fisher	cramers_v	diagnostic_tag	interpretation	q_value
+TONE_09	tone	去聲全清調類演變	16	167	1	0.8125	0	0.88024	0	4	chi_square	146.152073	3	1.78e-31		0.51596	tone-class merger/split	She-distinctive / contact divergence	1.71e-29
+TONE_10	tone	去聲次清調類演變	16	167	2	0.8125	0	0.88024	0	5	chi_square	146.152073	4	1.36e-30		0.446835	tone-class merger/split	She-distinctive / contact divergence	1.29e-28
+INIT_32	initial	匣母合口 f/v 化	16	167	3	0.75	0	0.634731	0	5	chi_square	84.821478	4	1.66e-17		0.340406	labiodentalisation f/v	quantitative divergence	1.56e-15
+TONE_01	tone	平聲全清調類演變	16	167	1	0.8125	0	1.0	0	2	fisher_exact		1	2.09e-17	2.09e-17		tone-class merger/split	She-distinctive / contact divergence	1.94e-15
+TONE_02	tone	平聲次清調類演變	16	167	1	0.8125	0	1.0	0	2	fisher_exact		1	2.09e-17	2.09e-17		tone-class merger/split	She-distinctive / contact divergence	1.94e-15
+INIT_06	initial	從母仄聲清化送氣	16	167	2	0.625	0	0.934132	0	3	chi_square	56.628961	2	5.05e-13		0.39335	MC voiced-obstruent aspiration	quantitative divergence	4.6e-11
+CODA_11	coda	入聲韻尾丟失率	16	167	1	0.5	0	0.491018	0	4	chi_square	57.778402	3	1.75e-12		0.324412	stop-coda loss	quantitative divergence	1.57e-10
+FIN_17	final	山攝開口一等 an/on/aŋ	16	167	5	0.375	1	0.598802	0	7	chi_square	64.051405	6	6.74e-12		0.241526	rhyme reflex	quantitative divergence	6e-10
+INIT_14	initial	非母（幫三C）輕脣化	16	167	0	0.5	0	0.928144	1	4	chi_square	51.307992	3	4.21e-11		0.305708	labiodentalisation f/v	shared retention	3.7e-09
+INIT_16	initial	奉母（並三C）輕脣化	16	167	1	0.5	1	0.928144	1	6	chi_square	52.561323	5	4.14e-10		0.239675	labiodentalisation f/v	shared retention	3.6e-08
+INIT_02	initial	並母仄聲清化送氣	16	167	1	0.6875	0	0.946108	0	2	fisher_exact		1	4.03e-09	4.03e-09		MC voiced-obstruent aspiration	quantitative divergence	3.47e-07
+INIT_31	initial	曉母合口 f/v 化	16	167	0	0.375	0	0.790419	1	4	chi_square	40.34604	3	9e-09		0.27109	labiodentalisation f/v	shared retention	7.65e-07
+INIT_34	initial	影母合口三等 v/∅/w	15	141	4	0.866667	2	0.801418	0	5	chi_square	40.997969	4	2.69e-08		0.256324	zero/v onset	quantitative divergence	2.26e-06
+FIN_06	final	蟹攝一等合口 oi/ui/ai	16	167	4	0.625	7	0.42515	0	8	chi_square	44.895602	7	1.43e-07		0.187209	rhyme reflex	quantitative divergence	1.19e-05
+INIT_15	initial	敷母（滂三C）輕脣化	16	167	1	0.5625	1	0.946108	1	4	chi_square	34.50156	3	1.55e-07		0.250688	labiodentalisation f/v	shared retention	1.27e-05
+INIT_04	initial	定母仄聲清化送氣	16	167	1	0.625	0	0.934132	0	2	fisher_exact		1	2.18e-07	2.18e-07		MC voiced-obstruent aspiration	quantitative divergence	1.77e-05
+FIN_21	final	撮口呼 y/ø 是否存在	16	167	2	0.6875	0	0.562874	0	3	chi_square	29.362904	2	4.21e-07		0.283243	rounded front vowel y	She-distinctive / contact divergence	3.37e-05
+INIT_13	initial	羣母仄聲清化送氣	16	167	2	0.5625	0	0.904192	0	3	chi_square	28.653894	2	6e-07		0.279802	MC voiced-obstruent aspiration	quantitative divergence	4.74e-05
+CODA_15	coda	入聲喉塞化 vs 塞尾	16	167	0	0.9375	3	0.491018	0	4	chi_square	31.238662	3	7.57e-07		0.238539	glottal coda -ʔ	She-distinctive / contact divergence	5.9e-05
+CODA_07	coda	塞音韻尾庫存	16	167	0	0.375	3	0.335329	0	5	chi_square	32.483689	4	1.52e-06		0.210658	nasal/stop coda retention	quantitative divergence	0.000117
+CODA_09	coda	喉塞韻尾 ʔ 出現率	16	167	0	0.875	3	0.676647	0	3	chi_square	26.71844	2	1.58e-06		0.270187	glottal coda -ʔ	She-distinctive / contact divergence	0.00012
+CODA_06	coda	通/宕/江/梗/曾攝 -k 保留	16	167	0	0.9375	1	0.461078	0	4	chi_square	28.11153	3	3.44e-06		0.226285	nasal/stop coda retention	quantitative divergence	0.000258
+CODA_16	coda	鼻／塞韻尾對稱性	16	167	1	0.375	1	0.479042	1	4	chi_square	25.951152	3	9.76e-06		0.217416	nasal/stop coda retention	shared retention	0.000722
+FIN_09	final	效攝三四等 iau/iɔ/iu	16	167	0	0.75	0	0.628743	1	5	chi_square	27.659284	4	1.46e-05		0.194386	rhyme reflex	shared retention	0.00107
+INIT_26	initial	章組聲母部位	16	167	0	0.5625	0	0.580838	1	4	chi_square	24.50939	3	1.96e-05		0.211291	affricate place	shared retention	0.00141
+INIT_11	initial	船母清化方式	16	167	1	0.875	1	1.0	1	3	chi_square	21.105663	2	2.61e-05		0.240137	MC voiced-obstruent reflex (fricative)	shared retention	0.00185
+INIT_24	initial	知組三等聲母部位	16	167	0	0.5625	0	0.598802	1	5	chi_square	24.265098	4	7.07e-05		0.182069	affricate place	shared retention	0.00495
+FIN_14	final	假攝二三等 a/ia/ua	16	167	4	0.5	0	0.808383	0	6	chi_square	26.062973	5	8.68e-05		0.168772	rhyme reflex	quantitative divergence	0.00599
+FIN_23	final	合口 -u-／圓唇反射保留	16	167	2	1.0	1	0.526946	0	3	chi_square	18.51793	2	9.53e-05		0.224934	medial glide retention	quantitative divergence	0.00648
+INIT_08	initial	澄母仄聲清化送氣	16	165	0	0.5625	0	0.927273	1	2	fisher_exact		1	0.00029	0.00029		MC voiced-obstruent aspiration	shared Hakka–She core innovation	0.0194
+FIN_03	final	止攝開口精組 apical vowel	16	165	0	0.4375	0	0.745455	1	6	chi_square	23.314505	5	0.000294		0.160505	rhyme reflex	shared retention	0.0194
+TONE_07	tone	上聲全濁調類演變	16	167	0	0.9375	3	0.353293	0	6	chi_square	22.394185	5	0.000441		0.156443	tone-class merger/split	She-distinctive / contact divergence	0.0287
+FIN_02	final	遇攝三等（魚虞）u/iu/i/y	16	167	5	0.75	4	0.526946	0	6	chi_square	22.228116	5	0.000474		0.155862	rhyme reflex	quantitative divergence	0.0303
+CODA_04	coda	深/咸攝 -p 保留	16	167	0	0.5625	3	0.365269	0	6	chi_square	21.257727	5	0.000724		0.152422	nasal/stop coda retention	quantitative divergence	0.0456
+FIN_07	final	山攝三四等開口 -i- 介音	16	167	2	0.5625	2	0.628743	1	8	chi_square	24.726947	7	0.000848		0.138935	rhyme reflex	shared retention	0.0526
+FIN_04	final	止攝開口知章組 apical/retroflex	16	167	2	0.625	0	0.640719	0	5	chi_square	18.686835	4	0.000905		0.159776	rhyme reflex	quantitative divergence	0.0552
+CODA_14	coda	入聲韻尾方式（塞/鼻/開）	16	167	0	0.9375	0	0.508982	1	2	fisher_exact		1	0.000954	0.000954		stop-coda loss	shared retention	0.0572
+TONE_12	tone	去聲次濁調類演變	16	167	0	0.9375	0	0.383234	1	5	chi_square	18.362139	4	0.00105		0.158382	tone-class merger/split	shared retention	0.0619
+CODA_12	coda	深/咸 -m > -n/ŋ 合流	16	164	0	0.5	0	0.621951	1	3	chi_square	12.67184	2	0.00177		0.187615	nasal/stop coda retention	shared retention	0.103
+INIT_05	initial	從母平聲清化送氣	16	164	0	0.8125	0	0.95122	1	3	chi_square	12.073171	2	0.00239		0.18313	MC voiced-obstruent aspiration	shared Hakka–She core innovation	0.136
+TONE_11	tone	去聲全濁調類演變	16	167	0	0.9375	0	0.383234	1	6	chi_square	18.362139	5	0.00253		0.141661	tone-class merger/split	shared retention	0.142
+CODA_05	coda	臻/山攝 -t 保留	16	167	3	0.5	3	0.497006	1	5	chi_square	16.097651	4	0.00289		0.148295	nasal/stop coda retention	shared retention	0.159
+INIT_07	initial	澄母平聲清化送氣	16	165	0	0.75	0	0.969697	1	2	fisher_exact		1	0.00401	0.00401		MC voiced-obstruent aspiration	shared Hakka–She core innovation	0.217
+FIN_10	final	流攝一等 eu/iu/ou	16	167	2	0.875	2	0.550898	1	7	chi_square	18.466643	6	0.00517		0.129686	rhyme reflex	shared retention	0.274
+INIT_10	initial	崇母仄聲清化送氣	15	142	3	0.466667	0	0.5	0	4	chi_square	11.027743	3	0.0116		0.153015	MC voiced-obstruent aspiration	quantitative divergence	0.603
+INIT_03	initial	定母平聲清化送氣	16	167	0	0.75	0	0.952096	1	2	fisher_exact		1	0.0128	0.0128		MC voiced-obstruent aspiration	shared Hakka–She core innovation	0.653
+FIN_08	final	效攝一等 au/ou/ɔ	16	166	2	0.5625	2	0.457831	1	7	chi_square	15.80119	6	0.0149		0.120291	rhyme reflex	shared retention	0.745
+FIN_15	final	通攝一三等 uŋ/oŋ/iuŋ	16	166	6	0.5625	6	0.463855	1	7	chi_square	14.650421	6	0.0232		0.115828	rhyme reflex	shared retention	1.0
+INIT_30	initial	羣母細音顎化	16	167	3	0.5625	3	0.556886	1	4	chi_square	9.366432	3	0.0248		0.130617	palatalisation of velars	shared retention	1.0
+TONE_17	tone	調類數目（聲調庫存）	16	167	2	0.8125	2	0.616766	1	5	chi_square	11.133244	4	0.0251		0.123326	tonal inventory / register split	shared Hakka–She core innovation	1.0
+INIT_28	initial	見母細音顎化	16	167	3	0.5625	3	0.562874	1	4	chi_square	9.332847	3	0.0252		0.130383	palatalisation of velars	shared retention	1.0
+FIN_16	final	臻攝開口一等 en/in	16	165	9	0.375	9	0.29697	1	10	chi_square	18.813888	9	0.0268		0.107468	rhyme reflex	shared retention	1.0
+TONE_19	tone	去聲陰陽分立	16	167	2	0.9375	2	0.622754	1	3	chi_square	6.363439	2	0.0415		0.131858	tonal inventory / register split	shared Hakka–She core innovation	1.0
+INIT_29	initial	溪母細音顎化	16	167	4	0.5625	4	0.538922	1	5	chi_square	9.606742	4	0.0476		0.11456	palatalisation of velars	shared retention	1.0
+TONE_20	tone	上聲陰陽分立	16	167	2	1.0	2	0.736527	1	3	chi_square	5.549994	2	0.0623		0.123142	tonal inventory / register split	shared Hakka–She core innovation	1.0
+CODA_13	coda	梗/曾 -ŋ > -n 前移	16	166	1	0.5625	0	0.487952	0	3	chi_square	5.382049	2	0.0678		0.121597	nasal/stop coda retention	quantitative divergence	1.0
+INIT_01	initial	並母平聲清化送氣	16	166	0	0.8125	0	0.945783	1	2	fisher_exact		1	0.0753	0.0753		MC voiced-obstruent aspiration	shared Hakka–She core innovation	1.0
+INIT_35	initial	云母合口三等 v/∅/w	16	166	5	0.9375	5	0.554217	1	6	chi_square	9.642045	5	0.086		0.102935	zero/v onset	shared retention	1.0
+INIT_17	initial	微母（明三C）m/v 演變	16	167	0	0.75	0	0.628743	1	5	chi_square	7.324794	4	0.12		0.100033	sonorant initial reflex (n/l/ŋ/ȵ)	shared retention	1.0
+CODA_08	coda	鼻音韻尾庫存	16	167	0	0.5	0	0.371257	1	3	chi_square	3.924886	2	0.141		0.103555	nasal/stop coda retention	shared retention	1.0
+INIT_12	initial	羣母平聲清化送氣	16	166	0	0.875	0	0.963855	1	2	fisher_exact		1	0.149	0.149		MC voiced-obstruent aspiration	shared Hakka–She core innovation	1.0
+FIN_24	final	蟹攝二等開口 ai/ei/a	16	166	1	1.0	1	0.656627	1	6	chi_square	7.999229	5	0.156		0.093757	rhyme reflex	shared retention	1.0
+INIT_27	initial	精組聲母部位	16	167	0	1.0	0	0.808383	1	3	chi_square	3.715589	2	0.156		0.100757	affricate place	shared retention	1.0
+FIN_13	final	果攝一等 o/ou/ɔ/uo	16	166	1	0.6875	1	0.46988	1	5	chi_square	6.341858	4	0.175		0.093335	rhyme reflex	shared retention	1.0
+FIN_05	final	蟹攝一等開口 ai/oi/a	16	167	5	0.625	5	0.473054	1	7	chi_square	8.65808	6	0.194		0.088799	rhyme reflex	shared retention	1.0
+CODA_10	coda	鼻化元音出現率	16	167	2	0.9375	2	0.772455	1	3	chi_square	3.189752	2	0.203		0.093355	nasalised vowels	shared retention	1.0
+FIN_01	final	遇攝一等（模）u/ou/o/y	16	167	3	0.9375	3	0.892216	1	5	chi_square	5.928808	4	0.205		0.089997	rhyme reflex	shared retention	1.0
+INIT_18	initial	泥母一等 n/l 分立	16	164	1	1.0	1	0.865854	1	2	fisher_exact		1	0.225	0.225		sonorant initial reflex (n/l/ŋ/ȵ)	shared retention	1.0
+TONE_18	tone	入聲陰陽分立	16	167	2	1.0	2	0.844311	1	3	chi_square	2.903543	2	0.234		0.089068	tonal inventory / register split	shared Hakka–She core innovation	1.0
+TONE_14	tone	入聲次清調類演變	16	167	0	0.9375	0	0.952096	1	5	chi_square	4.940584	4	0.293		0.082155	tone-class merger/split	shared retention	1.0
+INIT_23	initial	知組二等聲母部位	16	165	0	0.9375	0	0.981818	1	2	fisher_exact		1	0.312	0.312		affricate place	shared retention	1.0
+FIN_12	final	梗攝二三等 aŋ/iaŋ vs en/in	16	167	5	0.75	5	0.520958	1	7	chi_square	7.033616	6	0.318		0.080037	rhyme reflex	shared retention	1.0
+FIN_22	final	三四等 -i- 介音保留	16	167	1	0.6875	1	0.802395	1	2	fisher_exact		1	0.331	0.331		medial glide retention	shared retention	1.0
+CODA_02	coda	臻/山攝 -n 保留	16	167	1	0.875	1	0.646707	1	6	chi_square	5.551559	5	0.352		0.077893	nasal/stop coda retention	shared retention	1.0
+INIT_36	initial	以母合口三等 v/∅/w	13	158	4	0.923077	4	0.664557	1	5	chi_square	4.021209	4	0.403		0.076674	zero/v onset	shared retention	1.0
+INIT_21	initial	疑母洪音 ŋ/∅	16	166	1	0.9375	1	0.951807	1	3	chi_square	1.795688	2	0.407		0.070237	sonorant initial reflex (n/l/ŋ/ȵ)	shared retention	1.0
+INIT_19	initial	泥/孃母三四等 n/l 分立	16	167	1	1.0	1	0.850299	1	4	chi_square	2.774198	3	0.428		0.071086	sonorant initial reflex (n/l/ŋ/ȵ)	shared retention	1.0
+CODA_01	coda	深/咸攝 -m 保留	16	167	0	0.5	0	0.371257	1	7	chi_square	5.662968	6	0.462		0.071816	nasal/stop coda retention	shared retention	1.0
+TONE_16	tone	入聲次濁調類演變	16	167	0	1.0	0	0.778443	1	6	chi_square	4.443278	5	0.488		0.069685	tone-class merger/split	shared retention	1.0
+TONE_05	tone	上聲全清調類演變	16	167	0	1.0	0	0.874251	1	4	chi_square	2.272788	3	0.518		0.064342	tone-class merger/split	shared retention	1.0
+TONE_06	tone	上聲次清調類演變	16	167	0	1.0	0	0.874251	1	4	chi_square	2.272788	3	0.518		0.064342	tone-class merger/split	shared retention	1.0
+TONE_04	tone	平聲次濁調類演變	16	167	0	0.9375	0	0.928144	1	5	chi_square	3.233038	4	0.52		0.066458	tone-class merger/split	shared retention	1.0
+FIN_19	final	宕攝開口一等 oŋ/aŋ/o	16	167	1	1.0	1	0.88024	1	4	chi_square	2.15128	3	0.542		0.062598	rhyme reflex	shared retention	1.0
+FIN_18	final	咸攝開口一等 am/aŋ/an	16	167	1	0.5	1	0.377246	1	5	chi_square	3.019201	4	0.555		0.064223	rhyme reflex	shared retention	1.0
+TONE_08	tone	上聲次濁調類演變	16	167	4	1.0	4	0.850299	1	5	chi_square	2.774198	4	0.596		0.061562	tone-class merger/split	shared retention	1.0
+TONE_15	tone	入聲全濁調類演變	16	167	0	1.0	0	0.814371	1	6	chi_square	3.575796	5	0.612		0.062514	tone-class merger/split	shared retention	1.0
+INIT_33	initial	日母三四等 Reflex	16	167	2	0.5	2	0.48503	1	6	chi_square	3.159105	5	0.675		0.058759	sonorant initial reflex (n/l/ŋ/ȵ)	shared retention	1.0
+INIT_09	initial	崇母平聲清化送氣	16	160	0	1.0	0	0.9125	1	4	chi_square	1.520988	3	0.677		0.053672	MC voiced-obstruent aspiration	shared Hakka–She core innovation	1.0
+INIT_22	initial	疑母細音 ŋ/ȵ/n/∅	16	167	1	0.5625	1	0.562874	1	5	chi_square	2.226725	4	0.694		0.055154	sonorant initial reflex (n/l/ŋ/ȵ)	shared retention	1.0
+FIN_11	final	流攝三等 iu/u	16	167	1	0.9375	1	0.838323	1	4	chi_square	1.257402	3	0.739		0.047858	rhyme reflex	shared retention	1.0
+CODA_03	coda	通/宕/江/梗/曾攝 -ŋ 保留	16	167	3	1.0	3	0.928144	1	4	chi_square	1.230381	3	0.746		0.047341	nasal/stop coda retention	shared retention	1.0
+TONE_03	tone	平聲全濁調類演變	16	167	0	1.0	0	0.934132	1	4	chi_square	1.121292	3	0.772		0.045193	tone-class merger/split	shared retention	1.0
+TONE_13	tone	入聲全清調類演變	16	167	0	1.0	0	0.958084	1	4	chi_square	0.697333	3	0.874		0.03564	tone-class merger/split	shared retention	1.0
+FIN_20	final	江攝二等 oŋ/ioŋ/aŋ	16	167	1	0.875	1	0.874251	1	3	chi_square	0.222586	2	0.895		0.024661	rhyme reflex	shared retention	1.0
+INIT_20	initial	來母三四等 l/t 演變	16	167	0	1.0	0	0.97006	1	2	fisher_exact		1	1.0	1.0		sonorant initial reflex (n/l/ŋ/ȵ)	shared retention	1.0
+INIT_25	initial	莊組聲母部位	16	167	0	1.0	0	0.994012	1	2	fisher_exact		1	1.0	1.0		affricate place	shared retention	1.0

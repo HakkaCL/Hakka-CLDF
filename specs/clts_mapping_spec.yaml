@@ -1,0 +1,150 @@
+# Canonical IPA -> CLTS/BIPA Normalization & Syllable Decomposition Spec
+# Scope: All 229 dialects in hakka.sqlite3 (705k rows) + 13 dialects in kejia-tongyong-2004
+# Official CLTS catalog path: .cache/clts
+
+version: "1.0"
+clts_catalog_path: ".cache/clts"
+
+# 1. Pre-normalization string rules (applied BEFORE segmentation)
+pre_normalize:
+  unicode_form: "NFD_EXCEPT_CLTS" # Keep combining diacritics consistent; let pyclts bipa canonicalize
+  strip_chars:
+    - "\u2006"   # six-per-em space (dirty artifact in mcp:連城姑田)
+  ascii_aspiration_sources:
+    - "kejia-tongyong-2004" # Uses ph/th/kh/tsh/tʃh/tçh + ç for ɕ
+  tongyong_replacements:
+    # Ordered longest-first BEFORE general IPA parsing
+    - ["tçh", "tɕʰ"]
+    - ["tç", "tɕ"]
+    - ["tʃh", "tʃʰ"]
+    - ["tʂh", "ʈʂʰ"]
+    - ["tsh", "tsʰ"]
+    - ["ph", "pʰ"]
+    - ["th", "tʰ"]
+    - ["kh", "kʰ"]
+    - ["ç", "ɕ"]
+    - ["g", "ɡ"] # ASCII g -> IPA ɡ (U+0261)
+
+# 2. Known dirty/corrupted IPA patterns (MUST be flagged in audit, NEVER silently dropped)
+dirty_patterns:
+  - name: "question_mark_in_ipa"
+    regex: "\\?"
+    action: "flag_dirty_and_preserve_raw"
+    notes: "Seen in mcp:成都龍潭 (p?iʔ7) and mcp:陽春元眼根 (sɐŋ?5 etc.)"
+  - name: "macron_instead_of_nasal_tilde"
+    regex: "[āīēōū]"
+    action: "flag_dirty_with_suggested_fix"
+    suggested_map:
+      "ā": "ã"
+      "ī": "ĩ"
+      "ē": "ẽ"
+      "ō": "õ"
+      "ū": "ũ"
+    notes: "Seen in mcp:興國 / mcp:興國茶園 (fā2, tɕī5, iā2 for nasal rhymes)"
+  - name: "unsplit_tilde_variant"
+    regex: "~"
+    action: "split_variant_and_flag"
+    notes: "Seen in mcp:上杭梨嶺 (ŋ6~əŋ6)"
+  - name: "stray_paren"
+    regex: "[\\(\\)]"
+    action: "flag_dirty_and_strip_for_parse"
+  - name: "multi_syllable_char_entry"
+    regex: "\\s+"
+    action: "flag_multisyllable_char"
+    notes: "Seen in tw-sixian/tw-dabu/tw-hailu (e.g. 畀 -> pun1 ki2)"
+
+# 3. Symbol-to-BIPA canonicalization rules (Strict CLTS/BIPA track: clts_bipa)
+# Every output segment MUST resolve to a valid non-UnknownSound object in clts.bipa
+strict_bipa_map:
+  # Affricate tie-bar removal (BIPA uses untied affricates like ts, tɕ, tʃ, ʈʂ)
+  "t͡s": "ts"
+  "t͡ɕ": "tɕ"
+  "t͡ʃ": "tʃ"
+  "t͡ʂ": "ʈʂ"
+  "d͡z": "dz"
+  "d͡ʑ": "dʑ"
+  "d͡ʒ": "dʒ"
+  "d͡ʐ": "ɖʐ"
+  "tʂ": "ʈʂ"
+  "tʂʰ": "ʈʂʰ"
+  "pᶠ": "pf"
+  "pᶠʰ": "pfʰ"
+  # Sinological vowels -> official BIPA graphemes
+  "ᴇ": "e̞"       # Small-cap E (UnknownSound in pyclts) -> mid front unrounded vowel
+  "ᴀ": "ɑ̟"       # BIPA canonical for small-cap A
+  "ɚ": "ə˞"      # BIPA canonical rhotacized schwa
+  # Apical vowels: official pyclts BIPA natively supports ɿ ʅ ʮ ʯ as Vowel
+  "ɿ": "ɿ"
+  "ʅ": "ʅ"
+  "ʮ": "ʮ"
+  "ʯ": "ʯ"
+  # Syllabic nasals (BIPA canonical: m̩, n̩, ŋ̍)
+  "m̍": "m̩"
+  "n̍": "n̩"
+  "ŋ̩": "ŋ̍"
+  "ŋ̍": "ŋ̍"
+  # Modifier canonicalization
+  "ᵘ": "ʷ"       # superscript u -> labialized
+  "g": "ɡ"       # ASCII g -> IPA voiced velar stop
+  # Combining dot / ring / non-syllabic diacritics: handle per-context in normalizer
+  "̊": "̥"        # voiceless ring above -> below (or keep if BIPA accepts)
+
+# 4. Broad phonological track (clts_broad) — neutralizes pure transcriber-style artifacts
+# Used in RQ1/RQ2/RQ3 ablation alongside raw_ipa and clts_bipa
+broad_bipa_rules:
+  # Unconditional author-style neutralizations
+  map:
+    "ɑ̟": "a"      # Small-cap A vs plain a
+    "e̞": "e"      # Small-cap E vs plain e
+    "ȵ": "ɲ"      # Sinological alveolo-palatal nasal vs palatal nasal
+    "ȶ": "c"      # Sinological alveolo-palatal stop vs palatal stop
+    "p̚": "p"      # Unreleased coda stop = plain voiceless stop in Hakka
+    "t̚": "t"
+    "k̚": "k"
+    "ˑ": "ː"      # Half-long -> long (or drop in broad)
+  # Dialect-conditioned neutralizations (only if target dialect does NOT contrast both!)
+  non_contrastive_mergers:
+    - ["x", "h"]   # Classic Sinologist [x] vs [h] notation difference in Hakka
+    - ["ʋ", "v"]   # Labiodental approximant vs fricative when non-contrastive
+    - ["ɑ", "a"]   # Only merge if dialect lacks phonemic /a/ vs /ɑ/ contrast
+    - ["ɔ", "o"]   # DO NOT merge unconditionally; only report in ablation if non-contrastive
+
+# 5. Structured syllable decomposition (5-slot model)
+# Every valid Hakka syllable decomposes into:
+#   onset  : initial consonant / affricate / cluster, or "" (zero onset; keep ʔ if marked)
+#   medial : glide before nucleus (i/j, u/w, y/ɥ) when followed by another vowel, else ""
+#   nucleus: main vowel, diphthong, or syllabic nasal/apical vowel (m̩/n̩/ŋ̍/ɿ/ʅ/ʮ/ʯ)
+#   coda   : nasal (-m/-n/-ŋ), stop (-p/-t/-k/-ʔ), or offglide (-i/-u) if separated;
+#            SPEC: keep diphthongs as nucleus+offglide? ->
+#            STANDARD SINITIC 4-SLOT:
+#              onset  = C_init
+#              medial = pre-nuclear glide (i, u, y) if nucleus follows
+#              nucleus = main vowel (or syllabic consonant)
+#              coda   = post-nuclear offglide (-i, -u) or nasal (-m, -n, -ŋ) or stop (-p, -t, -k, -ʔ)
+#   tone_class   : historical tone category string ("1".."9", "0", "1a", "1b", "3a", etc.; "" if missing)
+#   tone_contour : Chao 5-level pitch string looked up from dialects.tones_json (e.g., "44", "31", "1", "5"; "" if unavailable)
+syllable_slots:
+  fields:
+    - "onset"
+    - "medial"
+    - "nucleus"
+    - "coda"
+    - "tone_class"
+    - "tone_contour"
+  tone_separation_rule: >
+    Extract trailing tone token matching ([0-9]+[a-z]?) from IPA string.
+    Validate tone_class against dialects.tones_json keys; log mismatches in tone_anomalies.tsv.
+    NEVER mix tone_class numbers with Chao 5-level pitch contours in distance metrics.
+
+# 6. Acceptance thresholds for W2
+acceptance:
+  valid_bipa_coverage_min: 0.995
+  zero_unknown_sound_on_clean_rows: true
+  human_qc_sample_size: 200
+  stratified_qc_buckets:
+    - "core (40)"
+    - "taiwan (20)"
+    - "mcpdict_heartland (60)"
+    - "mcpdict_she (30)"
+    - "mcpdict_island (30)"
+    - "mcpdict_historical (20)"

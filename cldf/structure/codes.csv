@@ -1,0 +1,664 @@
+ID,Parameter_ID,Name,Description
+TONE_01_CANON,TONE_01,canonical voiceless reflex,The cell's dominant tone equals the lect's own 清-anchor for this 調類.
+TONE_01_TO_PING,TONE_01,merged with 平清 anchor,Dominant tone equals the 平·全清 anchor (陰平).
+TONE_01_TO_SHANG,TONE_01,merged with 上清 anchor,Dominant tone equals the 上·全清 anchor (陰上).
+TONE_01_TO_QU,TONE_01,merged with 去清 anchor,Dominant tone equals the 去·全清 anchor (陰去).
+TONE_01_TO_RU,TONE_01,merged with 入清 anchor,Dominant tone equals the 入·全清 anchor (陰入).
+TONE_01_INDEP,TONE_01,independent register tone,Dominant tone is not any of the four 清-anchors; the cell has its own register tone.
+TONE_01_MIXED,TONE_01,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+TONE_02_CANON,TONE_02,canonical voiceless reflex,The cell's dominant tone equals the lect's own 清-anchor for this 調類.
+TONE_02_TO_PING,TONE_02,merged with 平清 anchor,Dominant tone equals the 平·全清 anchor (陰平).
+TONE_02_TO_SHANG,TONE_02,merged with 上清 anchor,Dominant tone equals the 上·全清 anchor (陰上).
+TONE_02_TO_QU,TONE_02,merged with 去清 anchor,Dominant tone equals the 去·全清 anchor (陰去).
+TONE_02_TO_RU,TONE_02,merged with 入清 anchor,Dominant tone equals the 入·全清 anchor (陰入).
+TONE_02_INDEP,TONE_02,independent register tone,Dominant tone is not any of the four 清-anchors; the cell has its own register tone.
+TONE_02_MIXED,TONE_02,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+TONE_03_TO_PING,TONE_03,merged with 平清 anchor,Dominant tone equals the 平·全清 anchor (陰平).
+TONE_03_TO_SHANG,TONE_03,merged with 上清 anchor,Dominant tone equals the 上·全清 anchor (陰上).
+TONE_03_TO_QU,TONE_03,merged with 去清 anchor,Dominant tone equals the 去·全清 anchor (陰去).
+TONE_03_TO_RU,TONE_03,merged with 入清 anchor,Dominant tone equals the 入·全清 anchor (陰入).
+TONE_03_INDEP,TONE_03,independent register tone,Dominant tone is not any of the four 清-anchors; the cell has its own register tone.
+TONE_03_MIXED,TONE_03,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+TONE_04_TO_PING,TONE_04,merged with 平清 anchor,Dominant tone equals the 平·全清 anchor (陰平).
+TONE_04_TO_SHANG,TONE_04,merged with 上清 anchor,Dominant tone equals the 上·全清 anchor (陰上).
+TONE_04_TO_QU,TONE_04,merged with 去清 anchor,Dominant tone equals the 去·全清 anchor (陰去).
+TONE_04_TO_RU,TONE_04,merged with 入清 anchor,Dominant tone equals the 入·全清 anchor (陰入).
+TONE_04_INDEP,TONE_04,independent register tone,Dominant tone is not any of the four 清-anchors; the cell has its own register tone.
+TONE_04_MIXED,TONE_04,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+TONE_05_CANON,TONE_05,canonical voiceless reflex,The cell's dominant tone equals the lect's own 清-anchor for this 調類.
+TONE_05_TO_PING,TONE_05,merged with 平清 anchor,Dominant tone equals the 平·全清 anchor (陰平).
+TONE_05_TO_SHANG,TONE_05,merged with 上清 anchor,Dominant tone equals the 上·全清 anchor (陰上).
+TONE_05_TO_QU,TONE_05,merged with 去清 anchor,Dominant tone equals the 去·全清 anchor (陰去).
+TONE_05_TO_RU,TONE_05,merged with 入清 anchor,Dominant tone equals the 入·全清 anchor (陰入).
+TONE_05_INDEP,TONE_05,independent register tone,Dominant tone is not any of the four 清-anchors; the cell has its own register tone.
+TONE_05_MIXED,TONE_05,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+TONE_06_CANON,TONE_06,canonical voiceless reflex,The cell's dominant tone equals the lect's own 清-anchor for this 調類.
+TONE_06_TO_PING,TONE_06,merged with 平清 anchor,Dominant tone equals the 平·全清 anchor (陰平).
+TONE_06_TO_SHANG,TONE_06,merged with 上清 anchor,Dominant tone equals the 上·全清 anchor (陰上).
+TONE_06_TO_QU,TONE_06,merged with 去清 anchor,Dominant tone equals the 去·全清 anchor (陰去).
+TONE_06_TO_RU,TONE_06,merged with 入清 anchor,Dominant tone equals the 入·全清 anchor (陰入).
+TONE_06_INDEP,TONE_06,independent register tone,Dominant tone is not any of the four 清-anchors; the cell has its own register tone.
+TONE_06_MIXED,TONE_06,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+TONE_07_TO_PING,TONE_07,merged with 平清 anchor,Dominant tone equals the 平·全清 anchor (陰平).
+TONE_07_TO_SHANG,TONE_07,merged with 上清 anchor,Dominant tone equals the 上·全清 anchor (陰上).
+TONE_07_TO_QU,TONE_07,merged with 去清 anchor,Dominant tone equals the 去·全清 anchor (陰去).
+TONE_07_TO_RU,TONE_07,merged with 入清 anchor,Dominant tone equals the 入·全清 anchor (陰入).
+TONE_07_INDEP,TONE_07,independent register tone,Dominant tone is not any of the four 清-anchors; the cell has its own register tone.
+TONE_07_MIXED,TONE_07,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+TONE_08_TO_PING,TONE_08,merged with 平清 anchor,Dominant tone equals the 平·全清 anchor (陰平).
+TONE_08_TO_SHANG,TONE_08,merged with 上清 anchor,Dominant tone equals the 上·全清 anchor (陰上).
+TONE_08_TO_QU,TONE_08,merged with 去清 anchor,Dominant tone equals the 去·全清 anchor (陰去).
+TONE_08_TO_RU,TONE_08,merged with 入清 anchor,Dominant tone equals the 入·全清 anchor (陰入).
+TONE_08_INDEP,TONE_08,independent register tone,Dominant tone is not any of the four 清-anchors; the cell has its own register tone.
+TONE_08_MIXED,TONE_08,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+TONE_09_CANON,TONE_09,canonical voiceless reflex,The cell's dominant tone equals the lect's own 清-anchor for this 調類.
+TONE_09_TO_PING,TONE_09,merged with 平清 anchor,Dominant tone equals the 平·全清 anchor (陰平).
+TONE_09_TO_SHANG,TONE_09,merged with 上清 anchor,Dominant tone equals the 上·全清 anchor (陰上).
+TONE_09_TO_QU,TONE_09,merged with 去清 anchor,Dominant tone equals the 去·全清 anchor (陰去).
+TONE_09_TO_RU,TONE_09,merged with 入清 anchor,Dominant tone equals the 入·全清 anchor (陰入).
+TONE_09_INDEP,TONE_09,independent register tone,Dominant tone is not any of the four 清-anchors; the cell has its own register tone.
+TONE_09_MIXED,TONE_09,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+TONE_10_CANON,TONE_10,canonical voiceless reflex,The cell's dominant tone equals the lect's own 清-anchor for this 調類.
+TONE_10_TO_PING,TONE_10,merged with 平清 anchor,Dominant tone equals the 平·全清 anchor (陰平).
+TONE_10_TO_SHANG,TONE_10,merged with 上清 anchor,Dominant tone equals the 上·全清 anchor (陰上).
+TONE_10_TO_QU,TONE_10,merged with 去清 anchor,Dominant tone equals the 去·全清 anchor (陰去).
+TONE_10_TO_RU,TONE_10,merged with 入清 anchor,Dominant tone equals the 入·全清 anchor (陰入).
+TONE_10_INDEP,TONE_10,independent register tone,Dominant tone is not any of the four 清-anchors; the cell has its own register tone.
+TONE_10_MIXED,TONE_10,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+TONE_11_TO_PING,TONE_11,merged with 平清 anchor,Dominant tone equals the 平·全清 anchor (陰平).
+TONE_11_TO_SHANG,TONE_11,merged with 上清 anchor,Dominant tone equals the 上·全清 anchor (陰上).
+TONE_11_TO_QU,TONE_11,merged with 去清 anchor,Dominant tone equals the 去·全清 anchor (陰去).
+TONE_11_TO_RU,TONE_11,merged with 入清 anchor,Dominant tone equals the 入·全清 anchor (陰入).
+TONE_11_INDEP,TONE_11,independent register tone,Dominant tone is not any of the four 清-anchors; the cell has its own register tone.
+TONE_11_MIXED,TONE_11,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+TONE_12_TO_PING,TONE_12,merged with 平清 anchor,Dominant tone equals the 平·全清 anchor (陰平).
+TONE_12_TO_SHANG,TONE_12,merged with 上清 anchor,Dominant tone equals the 上·全清 anchor (陰上).
+TONE_12_TO_QU,TONE_12,merged with 去清 anchor,Dominant tone equals the 去·全清 anchor (陰去).
+TONE_12_TO_RU,TONE_12,merged with 入清 anchor,Dominant tone equals the 入·全清 anchor (陰入).
+TONE_12_INDEP,TONE_12,independent register tone,Dominant tone is not any of the four 清-anchors; the cell has its own register tone.
+TONE_12_MIXED,TONE_12,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+TONE_13_CANON,TONE_13,canonical voiceless reflex,The cell's dominant tone equals the lect's own 清-anchor for this 調類.
+TONE_13_TO_PING,TONE_13,merged with 平清 anchor,Dominant tone equals the 平·全清 anchor (陰平).
+TONE_13_TO_SHANG,TONE_13,merged with 上清 anchor,Dominant tone equals the 上·全清 anchor (陰上).
+TONE_13_TO_QU,TONE_13,merged with 去清 anchor,Dominant tone equals the 去·全清 anchor (陰去).
+TONE_13_TO_RU,TONE_13,merged with 入清 anchor,Dominant tone equals the 入·全清 anchor (陰入).
+TONE_13_INDEP,TONE_13,independent register tone,Dominant tone is not any of the four 清-anchors; the cell has its own register tone.
+TONE_13_MIXED,TONE_13,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+TONE_14_CANON,TONE_14,canonical voiceless reflex,The cell's dominant tone equals the lect's own 清-anchor for this 調類.
+TONE_14_TO_PING,TONE_14,merged with 平清 anchor,Dominant tone equals the 平·全清 anchor (陰平).
+TONE_14_TO_SHANG,TONE_14,merged with 上清 anchor,Dominant tone equals the 上·全清 anchor (陰上).
+TONE_14_TO_QU,TONE_14,merged with 去清 anchor,Dominant tone equals the 去·全清 anchor (陰去).
+TONE_14_TO_RU,TONE_14,merged with 入清 anchor,Dominant tone equals the 入·全清 anchor (陰入).
+TONE_14_INDEP,TONE_14,independent register tone,Dominant tone is not any of the four 清-anchors; the cell has its own register tone.
+TONE_14_MIXED,TONE_14,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+TONE_15_TO_PING,TONE_15,merged with 平清 anchor,Dominant tone equals the 平·全清 anchor (陰平).
+TONE_15_TO_SHANG,TONE_15,merged with 上清 anchor,Dominant tone equals the 上·全清 anchor (陰上).
+TONE_15_TO_QU,TONE_15,merged with 去清 anchor,Dominant tone equals the 去·全清 anchor (陰去).
+TONE_15_TO_RU,TONE_15,merged with 入清 anchor,Dominant tone equals the 入·全清 anchor (陰入).
+TONE_15_INDEP,TONE_15,independent register tone,Dominant tone is not any of the four 清-anchors; the cell has its own register tone.
+TONE_15_MIXED,TONE_15,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+TONE_16_TO_PING,TONE_16,merged with 平清 anchor,Dominant tone equals the 平·全清 anchor (陰平).
+TONE_16_TO_SHANG,TONE_16,merged with 上清 anchor,Dominant tone equals the 上·全清 anchor (陰上).
+TONE_16_TO_QU,TONE_16,merged with 去清 anchor,Dominant tone equals the 去·全清 anchor (陰去).
+TONE_16_TO_RU,TONE_16,merged with 入清 anchor,Dominant tone equals the 入·全清 anchor (陰入).
+TONE_16_INDEP,TONE_16,independent register tone,Dominant tone is not any of the four 清-anchors; the cell has its own register tone.
+TONE_16_MIXED,TONE_16,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+TONE_17_T3_OR_LESS,TONE_17,≤3 tones,Three or fewer tone categories.
+TONE_17_T4,TONE_17,4 tones,Four tone categories.
+TONE_17_T5,TONE_17,5 tones,Five tone categories (e.g. Tingzhou).
+TONE_17_T6,TONE_17,6 tones,Six tone categories (standard Hakka).
+TONE_17_T7,TONE_17,7 tones,Seven tone categories.
+TONE_17_T8_PLUS,TONE_17,≥8 tones,Eight or more tone categories.
+TONE_18_SPLIT,TONE_18,split 陰入/陽入,入·全清 and 入·全濁 have different dominant tones.
+TONE_18_MERGED,TONE_18,merged,入·全清 and 入·全濁 share one dominant tone.
+TONE_18_MIXED,TONE_18,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+TONE_19_SPLIT,TONE_19,split 陰去/陽去,去·全清 and 去·全濁 have different dominant tones.
+TONE_19_MERGED,TONE_19,merged,去·全清 and 去·全濁 share one dominant tone.
+TONE_19_MIXED,TONE_19,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+TONE_20_SPLIT,TONE_20,split 陰上/陽上,上·全清 and 上·全濁 have different dominant tones.
+TONE_20_MERGED,TONE_20,merged,上·全清 and 上·全濁 share one dominant tone.
+TONE_20_MIXED,TONE_20,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_01_ASP,INIT_01,aspirated obstruent,Dominant reflex is aspirated (pʰ/tʰ/kʰ/tsʰ/tɕʰ/...).
+INIT_01_UNASP,INIT_01,unaspirated obstruent,Dominant reflex is a voiceless unaspirated obstruent.
+INIT_01_VOICED,INIT_01,voiced obstruent retained,Dominant reflex preserves a voiced obstruent (b/d/ɡ/v/z/...).
+INIT_01_FRIC,INIT_01,fricative reflex,Dominant reflex is a fricative (s/ʃ/ɕ/f/h/...).
+INIT_01_OTHER,INIT_01,other reflex,A reflex outside the main obstruent classes.
+INIT_01_MIXED,INIT_01,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_02_ASP,INIT_02,aspirated obstruent,Dominant reflex is aspirated (pʰ/tʰ/kʰ/tsʰ/tɕʰ/...).
+INIT_02_UNASP,INIT_02,unaspirated obstruent,Dominant reflex is a voiceless unaspirated obstruent.
+INIT_02_VOICED,INIT_02,voiced obstruent retained,Dominant reflex preserves a voiced obstruent (b/d/ɡ/v/z/...).
+INIT_02_FRIC,INIT_02,fricative reflex,Dominant reflex is a fricative (s/ʃ/ɕ/f/h/...).
+INIT_02_OTHER,INIT_02,other reflex,A reflex outside the main obstruent classes.
+INIT_02_MIXED,INIT_02,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_03_ASP,INIT_03,aspirated obstruent,Dominant reflex is aspirated (pʰ/tʰ/kʰ/tsʰ/tɕʰ/...).
+INIT_03_UNASP,INIT_03,unaspirated obstruent,Dominant reflex is a voiceless unaspirated obstruent.
+INIT_03_VOICED,INIT_03,voiced obstruent retained,Dominant reflex preserves a voiced obstruent (b/d/ɡ/v/z/...).
+INIT_03_FRIC,INIT_03,fricative reflex,Dominant reflex is a fricative (s/ʃ/ɕ/f/h/...).
+INIT_03_OTHER,INIT_03,other reflex,A reflex outside the main obstruent classes.
+INIT_03_MIXED,INIT_03,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_04_ASP,INIT_04,aspirated obstruent,Dominant reflex is aspirated (pʰ/tʰ/kʰ/tsʰ/tɕʰ/...).
+INIT_04_UNASP,INIT_04,unaspirated obstruent,Dominant reflex is a voiceless unaspirated obstruent.
+INIT_04_VOICED,INIT_04,voiced obstruent retained,Dominant reflex preserves a voiced obstruent (b/d/ɡ/v/z/...).
+INIT_04_FRIC,INIT_04,fricative reflex,Dominant reflex is a fricative (s/ʃ/ɕ/f/h/...).
+INIT_04_OTHER,INIT_04,other reflex,A reflex outside the main obstruent classes.
+INIT_04_MIXED,INIT_04,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_05_ASP,INIT_05,aspirated obstruent,Dominant reflex is aspirated (pʰ/tʰ/kʰ/tsʰ/tɕʰ/...).
+INIT_05_UNASP,INIT_05,unaspirated obstruent,Dominant reflex is a voiceless unaspirated obstruent.
+INIT_05_VOICED,INIT_05,voiced obstruent retained,Dominant reflex preserves a voiced obstruent (b/d/ɡ/v/z/...).
+INIT_05_FRIC,INIT_05,fricative reflex,Dominant reflex is a fricative (s/ʃ/ɕ/f/h/...).
+INIT_05_OTHER,INIT_05,other reflex,A reflex outside the main obstruent classes.
+INIT_05_MIXED,INIT_05,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_06_ASP,INIT_06,aspirated obstruent,Dominant reflex is aspirated (pʰ/tʰ/kʰ/tsʰ/tɕʰ/...).
+INIT_06_UNASP,INIT_06,unaspirated obstruent,Dominant reflex is a voiceless unaspirated obstruent.
+INIT_06_VOICED,INIT_06,voiced obstruent retained,Dominant reflex preserves a voiced obstruent (b/d/ɡ/v/z/...).
+INIT_06_FRIC,INIT_06,fricative reflex,Dominant reflex is a fricative (s/ʃ/ɕ/f/h/...).
+INIT_06_OTHER,INIT_06,other reflex,A reflex outside the main obstruent classes.
+INIT_06_MIXED,INIT_06,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_07_ASP,INIT_07,aspirated obstruent,Dominant reflex is aspirated (pʰ/tʰ/kʰ/tsʰ/tɕʰ/...).
+INIT_07_UNASP,INIT_07,unaspirated obstruent,Dominant reflex is a voiceless unaspirated obstruent.
+INIT_07_VOICED,INIT_07,voiced obstruent retained,Dominant reflex preserves a voiced obstruent (b/d/ɡ/v/z/...).
+INIT_07_FRIC,INIT_07,fricative reflex,Dominant reflex is a fricative (s/ʃ/ɕ/f/h/...).
+INIT_07_OTHER,INIT_07,other reflex,A reflex outside the main obstruent classes.
+INIT_07_MIXED,INIT_07,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_08_ASP,INIT_08,aspirated obstruent,Dominant reflex is aspirated (pʰ/tʰ/kʰ/tsʰ/tɕʰ/...).
+INIT_08_UNASP,INIT_08,unaspirated obstruent,Dominant reflex is a voiceless unaspirated obstruent.
+INIT_08_VOICED,INIT_08,voiced obstruent retained,Dominant reflex preserves a voiced obstruent (b/d/ɡ/v/z/...).
+INIT_08_FRIC,INIT_08,fricative reflex,Dominant reflex is a fricative (s/ʃ/ɕ/f/h/...).
+INIT_08_OTHER,INIT_08,other reflex,A reflex outside the main obstruent classes.
+INIT_08_MIXED,INIT_08,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_09_ASP,INIT_09,aspirated obstruent,Dominant reflex is aspirated (pʰ/tʰ/kʰ/tsʰ/tɕʰ/...).
+INIT_09_UNASP,INIT_09,unaspirated obstruent,Dominant reflex is a voiceless unaspirated obstruent.
+INIT_09_VOICED,INIT_09,voiced obstruent retained,Dominant reflex preserves a voiced obstruent (b/d/ɡ/v/z/...).
+INIT_09_FRIC,INIT_09,fricative reflex,Dominant reflex is a fricative (s/ʃ/ɕ/f/h/...).
+INIT_09_OTHER,INIT_09,other reflex,A reflex outside the main obstruent classes.
+INIT_09_MIXED,INIT_09,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_10_ASP,INIT_10,aspirated obstruent,Dominant reflex is aspirated (pʰ/tʰ/kʰ/tsʰ/tɕʰ/...).
+INIT_10_UNASP,INIT_10,unaspirated obstruent,Dominant reflex is a voiceless unaspirated obstruent.
+INIT_10_VOICED,INIT_10,voiced obstruent retained,Dominant reflex preserves a voiced obstruent (b/d/ɡ/v/z/...).
+INIT_10_FRIC,INIT_10,fricative reflex,Dominant reflex is a fricative (s/ʃ/ɕ/f/h/...).
+INIT_10_OTHER,INIT_10,other reflex,A reflex outside the main obstruent classes.
+INIT_10_MIXED,INIT_10,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_11_ASP,INIT_11,aspirated obstruent,Dominant reflex is aspirated (pʰ/tʰ/kʰ/tsʰ/tɕʰ/...).
+INIT_11_UNASP,INIT_11,unaspirated obstruent,Dominant reflex is a voiceless unaspirated obstruent.
+INIT_11_VOICED,INIT_11,voiced obstruent retained,Dominant reflex preserves a voiced obstruent (b/d/ɡ/v/z/...).
+INIT_11_FRIC,INIT_11,fricative reflex,Dominant reflex is a fricative (s/ʃ/ɕ/f/h/...).
+INIT_11_OTHER,INIT_11,other reflex,A reflex outside the main obstruent classes.
+INIT_11_MIXED,INIT_11,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_12_ASP,INIT_12,aspirated obstruent,Dominant reflex is aspirated (pʰ/tʰ/kʰ/tsʰ/tɕʰ/...).
+INIT_12_UNASP,INIT_12,unaspirated obstruent,Dominant reflex is a voiceless unaspirated obstruent.
+INIT_12_VOICED,INIT_12,voiced obstruent retained,Dominant reflex preserves a voiced obstruent (b/d/ɡ/v/z/...).
+INIT_12_FRIC,INIT_12,fricative reflex,Dominant reflex is a fricative (s/ʃ/ɕ/f/h/...).
+INIT_12_OTHER,INIT_12,other reflex,A reflex outside the main obstruent classes.
+INIT_12_MIXED,INIT_12,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_13_ASP,INIT_13,aspirated obstruent,Dominant reflex is aspirated (pʰ/tʰ/kʰ/tsʰ/tɕʰ/...).
+INIT_13_UNASP,INIT_13,unaspirated obstruent,Dominant reflex is a voiceless unaspirated obstruent.
+INIT_13_VOICED,INIT_13,voiced obstruent retained,Dominant reflex preserves a voiced obstruent (b/d/ɡ/v/z/...).
+INIT_13_FRIC,INIT_13,fricative reflex,Dominant reflex is a fricative (s/ʃ/ɕ/f/h/...).
+INIT_13_OTHER,INIT_13,other reflex,A reflex outside the main obstruent classes.
+INIT_13_MIXED,INIT_13,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_14_F,INIT_14,labiodental f,Reflex is labiodental [f].
+INIT_14_V,INIT_14,labiodental v/ʋ,Reflex is labiodental [v] or [ʋ].
+INIT_14_P,INIT_14,bilabial stop,Reflex remains bilabial [p]/[pʰ]/[b].
+INIT_14_M,INIT_14,bilabial nasal,Reflex remains bilabial nasal [m].
+INIT_14_ASP,INIT_14,aspirated bilabial,Reflex is aspirated bilabial [pʰ].
+INIT_14_OTHER,INIT_14,other reflex,A reflex outside the labial classes.
+INIT_14_MIXED,INIT_14,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_15_F,INIT_15,labiodental f,Reflex is labiodental [f].
+INIT_15_V,INIT_15,labiodental v/ʋ,Reflex is labiodental [v] or [ʋ].
+INIT_15_P,INIT_15,bilabial stop,Reflex remains bilabial [p]/[pʰ]/[b].
+INIT_15_M,INIT_15,bilabial nasal,Reflex remains bilabial nasal [m].
+INIT_15_ASP,INIT_15,aspirated bilabial,Reflex is aspirated bilabial [pʰ].
+INIT_15_OTHER,INIT_15,other reflex,A reflex outside the labial classes.
+INIT_15_MIXED,INIT_15,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_16_F,INIT_16,labiodental f,Reflex is labiodental [f].
+INIT_16_V,INIT_16,labiodental v/ʋ,Reflex is labiodental [v] or [ʋ].
+INIT_16_P,INIT_16,bilabial stop,Reflex remains bilabial [p]/[pʰ]/[b].
+INIT_16_M,INIT_16,bilabial nasal,Reflex remains bilabial nasal [m].
+INIT_16_ASP,INIT_16,aspirated bilabial,Reflex is aspirated bilabial [pʰ].
+INIT_16_OTHER,INIT_16,other reflex,A reflex outside the labial classes.
+INIT_16_MIXED,INIT_16,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_17_F,INIT_17,labiodental f,Reflex is labiodental [f].
+INIT_17_V,INIT_17,labiodental v/ʋ,Reflex is labiodental [v] or [ʋ].
+INIT_17_P,INIT_17,bilabial stop,Reflex remains bilabial [p]/[pʰ]/[b].
+INIT_17_M,INIT_17,bilabial nasal,Reflex remains bilabial nasal [m].
+INIT_17_ASP,INIT_17,aspirated bilabial,Reflex is aspirated bilabial [pʰ].
+INIT_17_OTHER,INIT_17,other reflex,A reflex outside the labial classes.
+INIT_17_MIXED,INIT_17,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_18_N,INIT_18,alveolar/palatal nasal,Reflex is [n]/[ɲ]/[ȵ].
+INIT_18_L,INIT_18,lateral l,Reflex is [l].
+INIT_18_NG,INIT_18,velar nasal,Reflex is [ŋ].
+INIT_18_M,INIT_18,bilabial nasal,Reflex is [m].
+INIT_18_ZERO,INIT_18,zero / approximant,Reflex is zero or a glide.
+INIT_18_OTHER,INIT_18,other reflex,A reflex outside the nasal/lateral classes.
+INIT_18_MIXED,INIT_18,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_19_N,INIT_19,alveolar/palatal nasal,Reflex is [n]/[ɲ]/[ȵ].
+INIT_19_L,INIT_19,lateral l,Reflex is [l].
+INIT_19_NG,INIT_19,velar nasal,Reflex is [ŋ].
+INIT_19_M,INIT_19,bilabial nasal,Reflex is [m].
+INIT_19_ZERO,INIT_19,zero / approximant,Reflex is zero or a glide.
+INIT_19_OTHER,INIT_19,other reflex,A reflex outside the nasal/lateral classes.
+INIT_19_MIXED,INIT_19,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_20_N,INIT_20,alveolar/palatal nasal,Reflex is [n]/[ɲ]/[ȵ].
+INIT_20_L,INIT_20,lateral l,Reflex is [l].
+INIT_20_NG,INIT_20,velar nasal,Reflex is [ŋ].
+INIT_20_M,INIT_20,bilabial nasal,Reflex is [m].
+INIT_20_ZERO,INIT_20,zero / approximant,Reflex is zero or a glide.
+INIT_20_OTHER,INIT_20,other reflex,A reflex outside the nasal/lateral classes.
+INIT_20_MIXED,INIT_20,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_21_N,INIT_21,alveolar/palatal nasal,Reflex is [n]/[ɲ]/[ȵ].
+INIT_21_L,INIT_21,lateral l,Reflex is [l].
+INIT_21_NG,INIT_21,velar nasal,Reflex is [ŋ].
+INIT_21_M,INIT_21,bilabial nasal,Reflex is [m].
+INIT_21_ZERO,INIT_21,zero / approximant,Reflex is zero or a glide.
+INIT_21_OTHER,INIT_21,other reflex,A reflex outside the nasal/lateral classes.
+INIT_21_MIXED,INIT_21,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_22_N,INIT_22,alveolar/palatal nasal,Reflex is [n]/[ɲ]/[ȵ].
+INIT_22_L,INIT_22,lateral l,Reflex is [l].
+INIT_22_NG,INIT_22,velar nasal,Reflex is [ŋ].
+INIT_22_M,INIT_22,bilabial nasal,Reflex is [m].
+INIT_22_ZERO,INIT_22,zero / approximant,Reflex is zero or a glide.
+INIT_22_OTHER,INIT_22,other reflex,A reflex outside the nasal/lateral classes.
+INIT_22_MIXED,INIT_22,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_23_LABIAL,INIT_23,labial,Labial place (p/pʰ/b/m/f/v).
+INIT_23_DENTAL,INIT_23,dental,Dental place.
+INIT_23_ALVEOLAR,INIT_23,alveolar,Alveolar place (ts/s/t/n/l).
+INIT_23_RETROFLEX,INIT_23,retroflex,Retroflex place (ʈʂ/ʂ/ʐ/ɻ).
+INIT_23_POSTALVEOLAR,INIT_23,postalveolar,Postalveolar place (tʃ/ʃ/ʒ).
+INIT_23_PALATAL,INIT_23,alveolo-palatal / palatal,Palatal place (tɕ/ɕ/c/ȶ).
+INIT_23_VELAR,INIT_23,velar,Velar place (k/kʰ/ŋ/x).
+INIT_23_GLOTTAL,INIT_23,glottal,Glottal place (h/ɦ/ʔ).
+INIT_23_ZERO,INIT_23,zero onset,No consonantal onset.
+INIT_23_OTHER,INIT_23,other reflex,A reflex outside the place inventory.
+INIT_23_MIXED,INIT_23,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_24_LABIAL,INIT_24,labial,Labial place (p/pʰ/b/m/f/v).
+INIT_24_DENTAL,INIT_24,dental,Dental place.
+INIT_24_ALVEOLAR,INIT_24,alveolar,Alveolar place (ts/s/t/n/l).
+INIT_24_RETROFLEX,INIT_24,retroflex,Retroflex place (ʈʂ/ʂ/ʐ/ɻ).
+INIT_24_POSTALVEOLAR,INIT_24,postalveolar,Postalveolar place (tʃ/ʃ/ʒ).
+INIT_24_PALATAL,INIT_24,alveolo-palatal / palatal,Palatal place (tɕ/ɕ/c/ȶ).
+INIT_24_VELAR,INIT_24,velar,Velar place (k/kʰ/ŋ/x).
+INIT_24_GLOTTAL,INIT_24,glottal,Glottal place (h/ɦ/ʔ).
+INIT_24_ZERO,INIT_24,zero onset,No consonantal onset.
+INIT_24_OTHER,INIT_24,other reflex,A reflex outside the place inventory.
+INIT_24_MIXED,INIT_24,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_25_LABIAL,INIT_25,labial,Labial place (p/pʰ/b/m/f/v).
+INIT_25_DENTAL,INIT_25,dental,Dental place.
+INIT_25_ALVEOLAR,INIT_25,alveolar,Alveolar place (ts/s/t/n/l).
+INIT_25_RETROFLEX,INIT_25,retroflex,Retroflex place (ʈʂ/ʂ/ʐ/ɻ).
+INIT_25_POSTALVEOLAR,INIT_25,postalveolar,Postalveolar place (tʃ/ʃ/ʒ).
+INIT_25_PALATAL,INIT_25,alveolo-palatal / palatal,Palatal place (tɕ/ɕ/c/ȶ).
+INIT_25_VELAR,INIT_25,velar,Velar place (k/kʰ/ŋ/x).
+INIT_25_GLOTTAL,INIT_25,glottal,Glottal place (h/ɦ/ʔ).
+INIT_25_ZERO,INIT_25,zero onset,No consonantal onset.
+INIT_25_OTHER,INIT_25,other reflex,A reflex outside the place inventory.
+INIT_25_MIXED,INIT_25,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_26_LABIAL,INIT_26,labial,Labial place (p/pʰ/b/m/f/v).
+INIT_26_DENTAL,INIT_26,dental,Dental place.
+INIT_26_ALVEOLAR,INIT_26,alveolar,Alveolar place (ts/s/t/n/l).
+INIT_26_RETROFLEX,INIT_26,retroflex,Retroflex place (ʈʂ/ʂ/ʐ/ɻ).
+INIT_26_POSTALVEOLAR,INIT_26,postalveolar,Postalveolar place (tʃ/ʃ/ʒ).
+INIT_26_PALATAL,INIT_26,alveolo-palatal / palatal,Palatal place (tɕ/ɕ/c/ȶ).
+INIT_26_VELAR,INIT_26,velar,Velar place (k/kʰ/ŋ/x).
+INIT_26_GLOTTAL,INIT_26,glottal,Glottal place (h/ɦ/ʔ).
+INIT_26_ZERO,INIT_26,zero onset,No consonantal onset.
+INIT_26_OTHER,INIT_26,other reflex,A reflex outside the place inventory.
+INIT_26_MIXED,INIT_26,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_27_LABIAL,INIT_27,labial,Labial place (p/pʰ/b/m/f/v).
+INIT_27_DENTAL,INIT_27,dental,Dental place.
+INIT_27_ALVEOLAR,INIT_27,alveolar,Alveolar place (ts/s/t/n/l).
+INIT_27_RETROFLEX,INIT_27,retroflex,Retroflex place (ʈʂ/ʂ/ʐ/ɻ).
+INIT_27_POSTALVEOLAR,INIT_27,postalveolar,Postalveolar place (tʃ/ʃ/ʒ).
+INIT_27_PALATAL,INIT_27,alveolo-palatal / palatal,Palatal place (tɕ/ɕ/c/ȶ).
+INIT_27_VELAR,INIT_27,velar,Velar place (k/kʰ/ŋ/x).
+INIT_27_GLOTTAL,INIT_27,glottal,Glottal place (h/ɦ/ʔ).
+INIT_27_ZERO,INIT_27,zero onset,No consonantal onset.
+INIT_27_OTHER,INIT_27,other reflex,A reflex outside the place inventory.
+INIT_27_MIXED,INIT_27,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_28_VELAR,INIT_28,velar stop retained,Reflex remains velar (k/kʰ/ɡ).
+INIT_28_PALATAL,INIT_28,palatalised,Reflex is alveolo-palatal/palatal (tɕ/tɕʰ/ɕ/c).
+INIT_28_POSTALVEOLAR,INIT_28,postalveolar,Reflex is postalveolar (tʃ/tʃʰ/ʃ).
+INIT_28_FRIC,INIT_28,fricative,Reflex is a fricative (h/x/f/s).
+INIT_28_OTHER,INIT_28,other reflex,A reflex outside the velar/palatal classes.
+INIT_28_MIXED,INIT_28,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_29_VELAR,INIT_29,velar stop retained,Reflex remains velar (k/kʰ/ɡ).
+INIT_29_PALATAL,INIT_29,palatalised,Reflex is alveolo-palatal/palatal (tɕ/tɕʰ/ɕ/c).
+INIT_29_POSTALVEOLAR,INIT_29,postalveolar,Reflex is postalveolar (tʃ/tʃʰ/ʃ).
+INIT_29_FRIC,INIT_29,fricative,Reflex is a fricative (h/x/f/s).
+INIT_29_OTHER,INIT_29,other reflex,A reflex outside the velar/palatal classes.
+INIT_29_MIXED,INIT_29,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_30_VELAR,INIT_30,velar stop retained,Reflex remains velar (k/kʰ/ɡ).
+INIT_30_PALATAL,INIT_30,palatalised,Reflex is alveolo-palatal/palatal (tɕ/tɕʰ/ɕ/c).
+INIT_30_POSTALVEOLAR,INIT_30,postalveolar,Reflex is postalveolar (tʃ/tʃʰ/ʃ).
+INIT_30_FRIC,INIT_30,fricative,Reflex is a fricative (h/x/f/s).
+INIT_30_OTHER,INIT_30,other reflex,A reflex outside the velar/palatal classes.
+INIT_30_MIXED,INIT_30,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_31_F,INIT_31,labiodental f,Reflex is [f].
+INIT_31_V,INIT_31,labiodental v/ʋ,Reflex is [v]/[ʋ].
+INIT_31_H,INIT_31,laryngeal fricative,Reflex is [h]/[x]/[ɦ].
+INIT_31_K,INIT_31,velar stop,Reflex is velar [k]/[kʰ]/[ɡ].
+INIT_31_OTHER,INIT_31,other reflex,A reflex outside the expected classes.
+INIT_31_MIXED,INIT_31,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_32_F,INIT_32,labiodental f,Reflex is [f].
+INIT_32_V,INIT_32,labiodental v/ʋ,Reflex is [v]/[ʋ].
+INIT_32_H,INIT_32,laryngeal fricative,Reflex is [h]/[x]/[ɦ].
+INIT_32_K,INIT_32,velar stop,Reflex is velar [k]/[kʰ]/[ɡ].
+INIT_32_OTHER,INIT_32,other reflex,A reflex outside the expected classes.
+INIT_32_MIXED,INIT_32,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_33_NG,INIT_33,velar nasal,Reflex is [ŋ].
+INIT_33_N,INIT_33,alveolar/palatal nasal,Reflex is [n]/[ɲ].
+INIT_33_ZERO,INIT_33,zero / glide,Reflex is zero or a glide.
+INIT_33_FRIC,INIT_33,fricative/affricate,Reflex is [ʐ]/[ʒ]/[z]/[s] or similar.
+INIT_33_OTHER,INIT_33,other reflex,A reflex outside the main 日母 classes.
+INIT_33_MIXED,INIT_33,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_34_V,INIT_34,labiodental v/ʋ,Reflex is [v]/[ʋ].
+INIT_34_ZERO,INIT_34,zero onset,Reflex has no consonantal onset.
+INIT_34_W,INIT_34,labial glide w,Reflex is [w].
+INIT_34_J,INIT_34,palatal glide j,Reflex is [j].
+INIT_34_OTHER,INIT_34,other reflex,A reflex outside the glide classes.
+INIT_34_MIXED,INIT_34,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_35_V,INIT_35,labiodental v/ʋ,Reflex is [v]/[ʋ].
+INIT_35_ZERO,INIT_35,zero onset,Reflex has no consonantal onset.
+INIT_35_W,INIT_35,labial glide w,Reflex is [w].
+INIT_35_J,INIT_35,palatal glide j,Reflex is [j].
+INIT_35_OTHER,INIT_35,other reflex,A reflex outside the glide classes.
+INIT_35_MIXED,INIT_35,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+INIT_36_V,INIT_36,labiodental v/ʋ,Reflex is [v]/[ʋ].
+INIT_36_ZERO,INIT_36,zero onset,Reflex has no consonantal onset.
+INIT_36_W,INIT_36,labial glide w,Reflex is [w].
+INIT_36_J,INIT_36,palatal glide j,Reflex is [j].
+INIT_36_OTHER,INIT_36,other reflex,A reflex outside the glide classes.
+INIT_36_MIXED,INIT_36,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+FIN_01_U,FIN_01,u,Rhyme is [u].
+FIN_01_OU,FIN_01,ou/eu,Rhyme is a mid-back diphthong.
+FIN_01_O,FIN_01,o/ɔ,Rhyme is mid/open back [o]/[ɔ].
+FIN_01_Y,FIN_01,y/ø,Rhyme is front rounded.
+FIN_01_I,FIN_01,i/ɿ,Rhyme is a front/apical vowel.
+FIN_01_SYL,FIN_01,syllabic nasal,Rhyme is a syllabic nasal (e.g. 五 ŋ̍).
+FIN_01_OTHER,FIN_01,other,Other reflex.
+FIN_01_MIXED,FIN_01,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+FIN_02_U,FIN_02,u,Rhyme is [u].
+FIN_02_IU,FIN_02,iu,Rhyme is [iu].
+FIN_02_I,FIN_02,i/ɿ,Rhyme is [i]/[ɿ].
+FIN_02_Y,FIN_02,y/ø,Rhyme is front rounded.
+FIN_02_OU,FIN_02,ou/eu,Rhyme is a mid-back diphthong.
+FIN_02_SYL,FIN_02,syllabic nasal,Rhyme is a syllabic nasal.
+FIN_02_OTHER,FIN_02,other,Other reflex.
+FIN_02_MIXED,FIN_02,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+FIN_03_APICAL,FIN_03,apical ɿ/ʅ,Rhyme is an apical vowel.
+FIN_03_I,FIN_03,i,Rhyme is [i].
+FIN_03_EI,FIN_03,ei/e,Rhyme is a mid front vowel/diphthong.
+FIN_03_AI,FIN_03,ai,Rhyme is [ai].
+FIN_03_U,FIN_03,u,Rhyme is [u].
+FIN_03_OTHER,FIN_03,other,Other reflex.
+FIN_03_MIXED,FIN_03,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+FIN_04_APICAL,FIN_04,apical ɿ/ʅ,Rhyme is an apical vowel.
+FIN_04_I,FIN_04,i,Rhyme is [i].
+FIN_04_EI,FIN_04,ei/e,Rhyme is a mid front vowel/diphthong.
+FIN_04_AI,FIN_04,ai,Rhyme is [ai].
+FIN_04_U,FIN_04,u,Rhyme is [u].
+FIN_04_OTHER,FIN_04,other,Other reflex.
+FIN_04_MIXED,FIN_04,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+FIN_05_AI,FIN_05,ai,Rhyme is [ai].
+FIN_05_OI,FIN_05,oi/ɔi,Rhyme is [oi]/[ɔi].
+FIN_05_A,FIN_05,a,Rhyme is [a].
+FIN_05_EI,FIN_05,ei,Rhyme is [ei].
+FIN_05_E,FIN_05,e/ɛ,Rhyme is [e]/[ɛ].
+FIN_05_OTHER,FIN_05,other,Other reflex.
+FIN_05_MIXED,FIN_05,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+FIN_06_OI,FIN_06,oi/ɔi,Rhyme is [oi]/[ɔi].
+FIN_06_UI,FIN_06,ui/uei,Rhyme is [ui]/[uei].
+FIN_06_AI,FIN_06,ai/uai,Rhyme is [ai]/[uai].
+FIN_06_EI,FIN_06,ei/e,Rhyme is [ei]/[e].
+FIN_06_UE,FIN_06,ue/ua,Rhyme is [ue]/[ua].
+FIN_06_I,FIN_06,i,Rhyme is [i].
+FIN_06_OTHER,FIN_06,other,Other reflex.
+FIN_06_MIXED,FIN_06,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+FIN_07_IEN,FIN_07,ien,Rhyme is [ien]/[iɛn].
+FIN_07_IAN,FIN_07,ian,Rhyme is [ian].
+FIN_07_EN,FIN_07,en,Rhyme is [en] (medial lost).
+FIN_07_AN,FIN_07,an,Rhyme is [an].
+FIN_07_IN,FIN_07,in,Rhyme is [in].
+FIN_07_YEN,FIN_07,yen,Rhyme is front rounded.
+FIN_07_ING,FIN_07,iŋ,Rhyme is [iŋ] (Tingzhou -n > -ŋ).
+FIN_07_IENG,FIN_07,ieŋ,Rhyme is [ieŋ].
+FIN_07_ANG,FIN_07,aŋ,Rhyme is [aŋ].
+FIN_07_OTHER,FIN_07,other,Other reflex.
+FIN_07_MIXED,FIN_07,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+FIN_08_AU,FIN_08,au,Rhyme is [au].
+FIN_08_OU,FIN_08,ou/eu,Rhyme is [ou]/[eu].
+FIN_08_O,FIN_08,o,Rhyme is [o].
+FIN_08_1652850a,FIN_08,ɔ,Rhyme is [ɔ].
+FIN_08_A,FIN_08,a,Rhyme is [a].
+FIN_08_OTHER,FIN_08,other,Other reflex.
+FIN_08_MIXED,FIN_08,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+FIN_09_IAU,FIN_09,iau,Rhyme is [iau].
+FIN_09_IO,FIN_09,io/iɔ,Rhyme is [io]/[iɔ].
+FIN_09_IU,FIN_09,iu,Rhyme is [iu].
+FIN_09_AU,FIN_09,au,Rhyme is [au].
+FIN_09_OU,FIN_09,ou,Rhyme is [ou].
+FIN_09_OTHER,FIN_09,other,Other reflex.
+FIN_09_MIXED,FIN_09,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+FIN_10_EU,FIN_10,eu/ɛu/ieu,Rhyme is a mid front/central diphthong.
+FIN_10_IU,FIN_10,iu,Rhyme is [iu].
+FIN_10_OU,FIN_10,ou,Rhyme is [ou].
+FIN_10_AU,FIN_10,au,Rhyme is [au].
+FIN_10_U,FIN_10,u,Rhyme is [u].
+FIN_10_E,FIN_10,e/ɛ,Rhyme is [e]/[ɛ].
+FIN_10_OTHER,FIN_10,other,Other reflex.
+FIN_10_MIXED,FIN_10,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+FIN_11_IU,FIN_11,iu,Rhyme is [iu].
+FIN_11_U,FIN_11,u,Rhyme is [u].
+FIN_11_EU,FIN_11,eu,Rhyme is [eu].
+FIN_11_OU,FIN_11,ou,Rhyme is [ou].
+FIN_11_OTHER,FIN_11,other,Other reflex.
+FIN_11_MIXED,FIN_11,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+FIN_12_ANG,FIN_12,aŋ,Colloquial [aŋ].
+FIN_12_IANG,FIN_12,iaŋ,Colloquial [iaŋ].
+FIN_12_EN,FIN_12,en,Literary [en].
+FIN_12_IN,FIN_12,in,Literary [in].
+FIN_12_A,FIN_12,a/ia,Open [a]/[ia].
+FIN_12_OTHER,FIN_12,other,Other reflex.
+FIN_12_MIXED,FIN_12,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+FIN_13_O,FIN_13,o,Rhyme is [o].
+FIN_13_OU,FIN_13,ou/eu,Rhyme is [ou]/[eu].
+FIN_13_a0f53aba,FIN_13,ɔ,Rhyme is [ɔ].
+FIN_13_UO,FIN_13,uo,Rhyme is [uo].
+FIN_13_A,FIN_13,a,Rhyme is [a].
+FIN_13_OTHER,FIN_13,other,Other reflex.
+FIN_13_MIXED,FIN_13,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+FIN_14_A,FIN_14,a,Rhyme is [a].
+FIN_14_IA,FIN_14,ia,Rhyme is [ia].
+FIN_14_UA,FIN_14,ua,Rhyme is [ua].
+FIN_14_E,FIN_14,e/ɛ,Rhyme is [e]/[ɛ].
+FIN_14_O,FIN_14,o,Rhyme is [o].
+FIN_14_OTHER,FIN_14,other,Other reflex.
+FIN_14_MIXED,FIN_14,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+FIN_15_UNG,FIN_15,uŋ,Rhyme is [uŋ].
+FIN_15_ONG,FIN_15,oŋ/ɔŋ,Rhyme is [oŋ]/[ɔŋ].
+FIN_15_IUNG,FIN_15,iuŋ/ioŋ,Rhyme is [iuŋ]/[ioŋ].
+FIN_15_UN,FIN_15,un,Rhyme is [un].
+FIN_15_U,FIN_15,u,Rhyme is [u].
+FIN_15_ENG,FIN_15,eŋ,Rhyme is [eŋ].
+FIN_15_IENG,FIN_15,ieŋ,Rhyme is [ieŋ].
+FIN_15_OTHER,FIN_15,other,Other reflex.
+FIN_15_MIXED,FIN_15,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+FIN_16_EN,FIN_16,en,Rhyme is [en].
+FIN_16_IN,FIN_16,in,Rhyme is [in].
+FIN_16_IEN,FIN_16,ien,Rhyme is [ien].
+FIN_16_ANG,FIN_16,aŋ,Rhyme is [aŋ].
+FIN_16_E,FIN_16,e,Rhyme is [e].
+FIN_16_UN,FIN_16,un/uen,Rhyme is [un]/[uen].
+FIN_16_ENG,FIN_16,eŋ,Rhyme is [eŋ].
+FIN_16_E_NASAL,FIN_16,e~,Rhyme is nasalised [e~].
+FIN_16_AN,FIN_16,an,Rhyme is [an].
+FIN_16_OTHER,FIN_16,other,Other reflex.
+FIN_16_MIXED,FIN_16,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+FIN_17_AN,FIN_17,an,Rhyme is [an].
+FIN_17_ON,FIN_17,on/ɔn,Rhyme is [on]/[ɔn].
+FIN_17_ANG,FIN_17,aŋ,Rhyme is [aŋ].
+FIN_17_A,FIN_17,a,Rhyme is [a].
+FIN_17_A_NASAL,FIN_17,a~,Rhyme is nasalised [a~].
+FIN_17_OTHER,FIN_17,other,Other reflex.
+FIN_17_MIXED,FIN_17,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+FIN_18_AM,FIN_18,am/em/ɔm,Rhyme is a bilabial nasal-coda rhyme.
+FIN_18_ANG,FIN_18,aŋ/ɔŋ,Rhyme is [aŋ]/[ɔŋ].
+FIN_18_AN,FIN_18,an/en,Rhyme is [an]/[en].
+FIN_18_A,FIN_18,a/a~,Rhyme is [a] or nasalised [a~].
+FIN_18_OTHER,FIN_18,other,Other reflex.
+FIN_18_MIXED,FIN_18,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+FIN_19_ONG,FIN_19,oŋ/ɔŋ,Rhyme is [oŋ]/[ɔŋ].
+FIN_19_ANG,FIN_19,aŋ,Rhyme is [aŋ].
+FIN_19_O,FIN_19,o/ɔ,Rhyme is [o]/[ɔ].
+FIN_19_UO,FIN_19,uo,Rhyme is [uo].
+FIN_19_O_NASAL,FIN_19,ɔ~/o~,Rhyme is a nasalised back vowel.
+FIN_19_OTHER,FIN_19,other,Other reflex.
+FIN_19_MIXED,FIN_19,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+FIN_20_ONG,FIN_20,oŋ/ɔŋ,Rhyme is [oŋ]/[ɔŋ].
+FIN_20_IONG,FIN_20,ioŋ,Rhyme is [ioŋ].
+FIN_20_ANG,FIN_20,aŋ,Rhyme is [aŋ].
+FIN_20_O,FIN_20,o/ɔ,Rhyme is [o]/[ɔ].
+FIN_20_OTHER,FIN_20,other,Other reflex.
+FIN_20_MIXED,FIN_20,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+FIN_21_Y_PRESENT,FIN_21,present,Front rounded vowels occur in ≥5% of readings.
+FIN_21_Y_MARGINAL,FIN_21,marginal,Front rounded vowels occur in 0.5–5% of readings.
+FIN_21_Y_ABSENT,FIN_21,absent,Front rounded vowels occur in <0.5% of readings.
+FIN_22_PRESERVED,FIN_22,preserved,-i- medial occurs in ≥70% of 三四等開口 readings.
+FIN_22_PARTIAL,FIN_22,partial,-i- medial occurs in 30–70%.
+FIN_22_LOST,FIN_22,lost,-i- medial occurs in <30%.
+FIN_23_PRESERVED,FIN_23,preserved,u-medial or rounded nucleus occurs in ≥60% of 合口 readings.
+FIN_23_PARTIAL,FIN_23,partial,u-medial or rounded nucleus occurs in 30–60%.
+FIN_23_LOST,FIN_23,lost,u-medial or rounded nucleus occurs in <30%.
+FIN_24_AI,FIN_24,ai,Rhyme is [ai].
+FIN_24_EI,FIN_24,ei,Rhyme is [ei].
+FIN_24_A,FIN_24,a,Rhyme is [a].
+FIN_24_IE,FIN_24,ie,Rhyme is [ie].
+FIN_24_IAI,FIN_24,iai,Rhyme is [iai].
+FIN_24_IA,FIN_24,ia,Rhyme is [ia].
+FIN_24_E,FIN_24,e/ɛ,Rhyme is [e]/[ɛ].
+FIN_24_OTHER,FIN_24,other,Other reflex.
+FIN_24_MIXED,FIN_24,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+CODA_01_M,CODA_01,-m retained,Dominant coda is bilabial nasal [m].
+CODA_01_N,CODA_01,-m > -n,Dominant coda is alveolar [n].
+CODA_01_NG,CODA_01,-m > -ŋ,Dominant coda is velar [ŋ].
+CODA_01_NASAL_V,CODA_01,nasalised vowel,The nasal coda is realised as vowel nasalisation.
+CODA_01_ZERO,CODA_01,coda lost,The nasal coda is lost.
+CODA_01_OTHER,CODA_01,other coda,A coda outside the nasal inventory.
+CODA_01_MIXED,CODA_01,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+CODA_02_N,CODA_02,-n retained,Dominant coda is alveolar [n].
+CODA_02_NG,CODA_02,-n > -ŋ,Dominant coda is velar [ŋ].
+CODA_02_M,CODA_02,-n > -m,Dominant coda is bilabial [m].
+CODA_02_NASAL_V,CODA_02,nasalised vowel,The nasal coda is realised as vowel nasalisation.
+CODA_02_ZERO,CODA_02,coda lost,The nasal coda is lost.
+CODA_02_OTHER,CODA_02,other coda,A coda outside the nasal inventory.
+CODA_02_MIXED,CODA_02,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+CODA_03_NG,CODA_03,-ŋ retained,Dominant coda is velar [ŋ].
+CODA_03_N,CODA_03,-ŋ > -n,Dominant coda is alveolar [n] (fronting).
+CODA_03_M,CODA_03,-ŋ > -m,Dominant coda is bilabial [m].
+CODA_03_NASAL_V,CODA_03,nasalised vowel,The nasal coda is realised as vowel nasalisation.
+CODA_03_ZERO,CODA_03,coda lost,The nasal coda is lost.
+CODA_03_OTHER,CODA_03,other coda,A coda outside the nasal inventory.
+CODA_03_MIXED,CODA_03,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+CODA_04_P,CODA_04,-p retained,Dominant coda is [p].
+CODA_04_T,CODA_04,-p > -t,Dominant coda is [t].
+CODA_04_K,CODA_04,-p > -k,Dominant coda is [k].
+CODA_04_GLOTTAL,CODA_04,-p > -ʔ,Dominant coda is glottal stop.
+CODA_04_ZERO,CODA_04,stop coda lost,No stop coda remains.
+CODA_04_OTHER,CODA_04,other coda,A coda outside the stop inventory.
+CODA_04_MIXED,CODA_04,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+CODA_05_T,CODA_05,-t retained,Dominant coda is [t].
+CODA_05_P,CODA_05,-t > -p,Dominant coda is [p].
+CODA_05_K,CODA_05,-t > -k,Dominant coda is [k].
+CODA_05_GLOTTAL,CODA_05,-t > -ʔ,Dominant coda is glottal stop.
+CODA_05_ZERO,CODA_05,stop coda lost,No stop coda remains.
+CODA_05_OTHER,CODA_05,other coda,A coda outside the stop inventory.
+CODA_05_MIXED,CODA_05,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+CODA_06_K,CODA_06,-k retained,Dominant coda is [k].
+CODA_06_T,CODA_06,-k > -t,Dominant coda is [t].
+CODA_06_P,CODA_06,-k > -p,Dominant coda is [p].
+CODA_06_GLOTTAL,CODA_06,-k > -ʔ,Dominant coda is glottal stop.
+CODA_06_ZERO,CODA_06,stop coda lost,No stop coda remains.
+CODA_06_OTHER,CODA_06,other coda,A coda outside the stop inventory.
+CODA_06_MIXED,CODA_06,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+CODA_07_PTK,CODA_07,three stop codas,At least three stop coda types are productively retained.
+CODA_07_TWO_TYPES,CODA_07,two stop codas,Exactly two stop coda types are productively retained.
+CODA_07_ONE_TYPE,CODA_07,one stop coda,Only one stop coda type is productively retained.
+CODA_07_GLOTTAL_ONLY,CODA_07,glottal only,Only a glottal stop coda remains.
+CODA_07_NONE,CODA_07,no stop codas,No stop codas remain.
+CODA_07_MIXED,CODA_07,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+CODA_08_M_N_NG,CODA_08,three nasal codas,At least three nasal coda types are productively retained.
+CODA_08_TWO_TYPES,CODA_08,two nasal codas,Exactly two nasal coda types are productively retained.
+CODA_08_ONE_TYPE,CODA_08,one nasal coda,Only one nasal coda type is productively retained.
+CODA_08_NONE,CODA_08,no nasal codas,No nasal codas remain.
+CODA_08_MIXED,CODA_08,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+CODA_09_NONE,CODA_09,absent,Glottal stop is absent or below 1% of tokens.
+CODA_09_MINOR,CODA_09,minor,Glottal stop occurs in 1–10% of tokens.
+CODA_09_MAJOR,CODA_09,major,Glottal stop occurs in 10–50% of tokens.
+CODA_09_DOMINANT,CODA_09,dominant,Glottal stop occurs in ≥50% of tokens.
+CODA_10_NONE,CODA_10,absent,Nasalised vowels are absent or below 1% of tokens.
+CODA_10_MINOR,CODA_10,minor,Nasalised vowels occur in 1–10% of tokens.
+CODA_10_MAJOR,CODA_10,major,Nasalised vowels occur in 10–50% of tokens.
+CODA_10_DOMINANT,CODA_10,dominant,Nasalised vowels occur in ≥50% of tokens.
+CODA_11_RETAINED,CODA_11,retained,Fewer than 10% of 入聲 syllables lose their stop coda.
+CODA_11_PARTIAL_LOSS,CODA_11,partial loss,10–40% of 入聲 syllables lose their stop coda.
+CODA_11_MAJOR_LOSS,CODA_11,major loss,40–80% of 入聲 syllables lose their stop coda.
+CODA_11_COMPLETE_LOSS,CODA_11,complete loss,≥80% of 入聲 syllables lose their stop coda.
+CODA_12_M_STABLE,CODA_12,-m stable,-m is retained in ≥90% of 深/咸 tokens.
+CODA_12_PARTIAL_MERGER,CODA_12,partial -m merger,-m is retained in 50–90% of tokens.
+CODA_12_MERGED,CODA_12,-m merged,-m is retained in <50% of tokens.
+CODA_12_NO_M,CODA_12,no -m tokens,No -m tokens are available.
+CODA_13_NG_STABLE,CODA_13,-ŋ stable,-ŋ is fronted to -n in <10% of 梗/曾 tokens.
+CODA_13_PARTIAL_FRONTING,CODA_13,partial fronting,-ŋ is fronted in 10–50% of tokens.
+CODA_13_FRONTED,CODA_13,fronted,-ŋ is fronted to -n in ≥50% of tokens.
+CODA_13_NO_NG,CODA_13,no -ŋ tokens,No -ŋ tokens are available.
+CODA_14_STOP_DOMINANT,CODA_14,stop coda dominant,≥50% of 入聲 tokens have a stop coda.
+CODA_14_NASAL_DOMINANT,CODA_14,nasal coda dominant,≥50% of 入聲 tokens have a nasal coda.
+CODA_14_OPEN_DOMINANT,CODA_14,open syllable dominant,≥50% of 入聲 tokens have no consonantal coda.
+CODA_14_MIXED,CODA_14,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+CODA_15_STOP,CODA_15,stop coda,≥50% of 入聲 tokens end in p/t/k.
+CODA_15_GLOTTAL,CODA_15,glottal coda,≥50% of 入聲 tokens end in ʔ.
+CODA_15_OPEN,CODA_15,open syllable,≥50% of 入聲 tokens have no coda.
+CODA_15_MIXED,CODA_15,mixed / no dominant reflex,No single reflex reaches the 40% threshold; top two variants are retained as a mixed state.
+CODA_16_SYMMETRIC,CODA_16,symmetric m/p n/t ŋ/k,All three nasal/stop place pairs are present.
+CODA_16_PARTIAL,CODA_16,partially symmetric,Two of the three place pairs are present.
+CODA_16_ASYMMETRIC,CODA_16,asymmetric,Only one place pair is present.
+CODA_16_NO_STOPS,CODA_16,no stop codas,No stop coda is present.
+ISO_01_FULL,ISO_01,full Hakka core bundle,All four core Hakka diagnostics are present.
+ISO_01_STRONG,ISO_01,strong Hakka core bundle,Three of four diagnostics are present.
+ISO_01_PARTIAL,ISO_01,partial Hakka core bundle,Two of four diagnostics are present.
+ISO_01_WEAK,ISO_01,weak Hakka core bundle,One of four diagnostics is present.
+ISO_01_NONE,ISO_01,no Hakka core bundle,None of the four diagnostics is present.
+ISO_02_FULL,ISO_02,full Tingzhou bundle,"Entering loss, 陰/陽去 split and nasalised vowels all present."
+ISO_02_PARTIAL,ISO_02,partial Tingzhou bundle,Two of the three Tingzhou diagnostics are present.
+ISO_02_WEAK,ISO_02,weak Tingzhou bundle,One Tingzhou diagnostic is present.
+ISO_02_NONE,ISO_02,no Tingzhou bundle,No Tingzhou diagnostic is present.
+ISO_03_HIGH,ISO_03,high She-contact profile,All four She/contact indicators are present.
+ISO_03_MODERATE,ISO_03,moderate She-contact profile,Two or three indicators are present.
+ISO_03_LOW,ISO_03,low She-contact profile,One indicator is present.
+ISO_03_NONE,ISO_03,no She-contact profile,No indicator is present.
+ISO_04_YUE_LIKE,ISO_04,Yue-like,Voiced-仄 unaspirated leak plus stop-coda retention.
+ISO_04_MANDARIN_LIKE,ISO_04,Mandarin-like,Voiced-仄 unaspirated leak plus stop-coda loss.
+ISO_04_HAKKA_LIKE,ISO_04,Hakka-like,Voiced-仄 aspiration plus stop-coda retention.
+ISO_04_MIXED_LOSS,ISO_04,mixed / reduced,Voiced-仄 aspiration plus stop-coda loss.
+ISO_05_ALL_ASP,ISO_05,all seven aspirated,All seven voiced-obstruent initials are aspirated in 仄聲.
+ISO_05_MOSTLY_ASP,ISO_05,mostly aspirated,Five or six of the seven initials are aspirated.
+ISO_05_MIXED,ISO_05,mixed,Three or four of the seven initials are aspirated.
+ISO_05_MOSTLY_UNASP,ISO_05,mostly unaspirated,Two or fewer of the seven initials are aspirated.
+ISO_06_DISTINCT_NL,ISO_06,n/l distinct,泥 is predominantly n and 來 is predominantly l.
+ISO_06_MERGED_L,ISO_06,n/l merged to l,"泥 is predominantly l, merging with 來."
+ISO_06_MERGED_N,ISO_06,n/l merged to n,"來 is predominantly n, merging with 泥."
+ISO_06_PARTIAL,ISO_06,partial merger,One of the 泥 cells has merged but the other has not.
+ISO_06_OTHER,ISO_06,other,The n/l pattern does not fit the canonical types.
+ISO_07_CONSERVATIVE_6,ISO_07,six codas retained,All of -p -t -k -m -n -ŋ are retained.
+ISO_07_MOSTLY_5,ISO_07,five codas retained,Five of the six codas are retained.
+ISO_07_MODERATE_4,ISO_07,four codas retained,Four of the six codas are retained.
+ISO_07_REDUCED_3,ISO_07,three codas retained,Three of the six codas are retained.
+ISO_07_HEAVILY_REDUCED,ISO_07,two or fewer codas,Two or fewer of the six codas are retained.
+ISO_08_SIX_STANDARD,ISO_08,six-tone standard Hakka,Six tones with 入聲 split but 去聲 merged.
+ISO_08_SIX_SPLIT_QU,ISO_08,six tones with 去聲 split,Six tones with an independent or re-assigned 陽去.
+ISO_08_SEVEN_SPLIT_QU,ISO_08,seven or more tones with 去聲 split,≥7 tones and an independent 陽去.
+ISO_08_FIVE_TINGZHOU,ISO_08,five-tone Tingzhou type,"Five tones, 陰/陽去 split and entering-coda loss."
+ISO_08_REDUCED,ISO_08,reduced inventory,Four or fewer tones.
+ISO_08_OTHER,ISO_08,other tone system,A tone system outside the canonical types.
+ISO_09_LOW,ISO_09,low heterogeneity,Mean tone-cell entropy < 0.5 bit.
+ISO_09_MODERATE,ISO_09,moderate heterogeneity,Mean tone-cell entropy 0.5–1.2 bit.
+ISO_09_HIGH,ISO_09,high heterogeneity,Mean tone-cell entropy > 1.2 bit.

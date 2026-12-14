@@ -1,0 +1,90 @@
+# Master Contract for CLDF-Hakka Release (WP1 Deliverable)
+# Standard: CLDF 1.2 (Wordlist + StructureDataset), validated by `cldf validate`
+
+version: "0.1.0"
+dataset_id: "hakka-cldf"
+title: "Hakka-CLDF: Cross-Linguistic Phonological, Lexical, and Historical Dataset of 229+ Hakka and She Varieties (1860-2024)"
+
+# 1. Language / Lect Inventory Rules
+languages:
+  base_source: "../hakka/python/src/pyhakka/data/hakka.sqlite3"
+  additional_diachronic_slices:
+    # Split merged `meixian` cleanly via char_readings.source for RQ4 diachronic tracking!
+    - id: "meixian-1995"
+      parent_slug: "meixian"
+      source_filter_contains: "梅縣詞典"
+      year: 1995
+      reference: "黃雪貞《梅縣方言詞典》（江蘇教育出版社，1995）"
+      tier: "diachronic_core"
+    - id: "meixian-2020"
+      parent_slug: "meixian"
+      source_filter_contains: "標準音詞典"
+      year: 2020
+      reference: "張維耿《客家方言標準音詞典》（廣東人民出版社，2020）"
+      tier: "diachronic_core"
+  subgroup_normalization:
+    # Fix simplified 粤 / 臺 inconsistencies in dialects.subgroup
+    "客家話－粤臺片－梅惠小片": "客家話－粵臺片－梅惠小片"
+    "客家話－粤臺片－龍華小片": "客家話－粵臺片－龍華小片"
+    "客家話－粤北片": "客家話－粵北片"
+    "客家話－粤西片": "客家話－粵西片"
+  island_fields:
+    - "Is_Strict_Island"  # subgroup == '客家話－方言島' (42)
+    - "Is_Dispersed"      # original dialects.is_island flag (96)
+  she_flag_rule: "subgroup == '客家話－畲話' (16 true She varieties; exclude 清流林畲 which is Tingzhou Hakka)"
+  required_columns:
+    - "ID"
+    - "Name"
+    - "Name_Trad"
+    - "Glottocode"        # Default 'hakk1236' for Hakka, 'shee1238' for She (verify in W5)
+    - "ISO639P3code"      # 'hak' / 'shx' (or blank where not exact)
+    - "Latitude"
+    - "Longitude"
+    - "Tier"
+    - "Subgroup"
+    - "Location"
+    - "Is_Strict_Island"
+    - "Is_Dispersed"
+    - "Is_Historical"
+    - "Is_She"
+    - "Year"
+    - "Tones_JSON"
+    - "Source_License"
+    - "Reference"
+
+# 2. Dual CLDF Modules
+modules:
+  wordlist:
+    path: "cldf/wordlist/"
+    metadata: "cldf/wordlist/Wordlist-metadata.json"
+    tables:
+      - "languages.csv"       # 229 base + 2 Meixian diachronic slices + 13 Tongyong points (or linked)
+      - "parameters.csv"      # Part A: CJK characters aligned to Guangyun MC; Part B: TY0001..TY1347 concepts
+      - "forms.csv"           # Value (raw_ipa), Form (clean_ipa), Segments (space-separated clts_bipa), Broad_Segments (clts_broad), Onset, Medial, Nucleus, Coda, Tone_Class, Tone_Contour, Reading_Mark, Provenance_License
+      - "cognates.csv"        # Tongyong-1347 cognate sets + char-level cognate/MC-position alignment
+      - "sources.bib"
+  structure:
+    path: "cldf/structure/"
+    metadata: "cldf/structure/StructureDataset-metadata.json"
+    tables:
+      - "languages.csv"
+      - "parameters.csv"      # ~80-120 discrete historical phonological innovation features (MC -> Modern Hakka)
+      - "codes.csv"           # Multistate value definitions for each feature (e.g., aspirate vs unaspirated)
+      - "values.csv"          # 229+ lects x ~100 features with empirical support counts & dominant-reflex ratio
+      - "sources.bib"
+
+# 3. Three Controlled Diachronic Axes (verified exported cleanly)
+diachronic_axes:
+  meixian_axis: ["mcp:1900梅惠", "mcp:1926綜合", "meixian-1995", "meixian-2020"]
+  xinan_east_prd_axis: ["mcp:1860新安", "shenzhen-baoan", "hongkong-newterritories", "huiyang-1987", "huiyang-danshui"]
+  tingzhou_axis: ["mcp:1919汀州", "changting"]
+
+# 4. Automated Verification Gates (tests/test_cldf_integrity.py)
+gates:
+  - "cldf validate cldf/wordlist/Wordlist-metadata.json exits 0 with 0 errors"
+  - "cldf validate cldf/structure/StructureDataset-metadata.json exits 0 with 0 errors"
+  - "All 229 base dialects have non-null Latitude/Longitude and unified Traditional Subgroup"
+  - "CLTS/BIPA valid segment rate >= 99.5% on non-dirty char_readings"
+  - "Core phylogenetic matrix (>=180 dialects) contains >= 1,000 characters"
+  - "All 3 diachronic axes present with non-empty overlapping character sets"
+  - "Copyright firewall test: 0 dictionary glosses, 0 '～' example markers, 0 '《广韵》' prose strings, max parameter/form length <= threshold"

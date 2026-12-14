@@ -1,0 +1,319 @@
+[
+  {
+    "id": "TONE_01",
+    "name": "MC 全濁平聲調類",
+    "domain": "tone",
+    "description": "Middle Chinese voiced-level tone reflex class.",
+    "mc_condition": "MC 全濁平聲",
+    "target_slot": "tone_class",
+    "min_sample_size": 5,
+    "codes": [
+      {
+        "code_id": "A",
+        "label": "陽平",
+        "description": "voiced level merges with yang-level"
+      },
+      {
+        "code_id": "B",
+        "label": "陰平",
+        "description": "voiced level merges with yin-level"
+      },
+      {
+        "code_id": "C",
+        "label": "其他",
+        "description": "other reflex"
+      }
+    ]
+  },
+  {
+    "id": "TONE_02",
+    "name": "MC 全濁上聲調類",
+    "domain": "tone",
+    "description": "Middle Chinese voiced-rising tone reflex class.",
+    "mc_condition": "MC 全濁上聲",
+    "target_slot": "tone_class",
+    "min_sample_size": 5,
+    "codes": [
+      {
+        "code_id": "A",
+        "label": "歸陰平",
+        "description": "voiced rising merges with yin-level"
+      },
+      {
+        "code_id": "B",
+        "label": "歸上聲",
+        "description": "voiced rising stays in rising"
+      },
+      {
+        "code_id": "C",
+        "label": "獨立陽上",
+        "description": "independent yang-rising"
+      },
+      {
+        "code_id": "D",
+        "label": "歸去聲",
+        "description": "voiced rising merges with departing"
+      }
+    ]
+  },
+  {
+    "id": "TONE_03",
+    "name": "MC 全濁去聲調類",
+    "domain": "tone",
+    "description": "Middle Chinese voiced-departing tone reflex class.",
+    "mc_condition": "MC 全濁去聲",
+    "target_slot": "tone_class",
+    "min_sample_size": 5,
+    "codes": [
+      {
+        "code_id": "A",
+        "label": "歸去聲",
+        "description": "voiced departing merges with departing"
+      },
+      {
+        "code_id": "B",
+        "label": "歸上聲",
+        "description": "voiced departing merges with rising"
+      },
+      {
+        "code_id": "C",
+        "label": "獨立陽去",
+        "description": "independent yang-departing"
+      }
+    ]
+  },
+  {
+    "id": "TONE_04",
+    "name": "入聲韻尾保留",
+    "domain": "tone",
+    "description": "Retention of Middle Chinese stop codas.",
+    "mc_condition": "MC 入聲",
+    "target_slot": "coda",
+    "min_sample_size": 5,
+    "codes": [
+      {
+        "code_id": "A",
+        "label": "完整 -p/-t/-k",
+        "description": "all three stop codas retained"
+      },
+      {
+        "code_id": "B",
+        "label": "部分弱化",
+        "description": "partial reduction"
+      },
+      {
+        "code_id": "C",
+        "label": "完全失落",
+        "description": "stop codas lost"
+      }
+    ]
+  },
+  {
+    "id": "INIT_01",
+    "name": "MC 全濁並母平聲送氣",
+    "domain": "initial",
+    "description": "Aspiration of Middle Chinese voiced bilabial stop.",
+    "mc_condition": "MC 並母平聲",
+    "target_slot": "onset",
+    "min_sample_size": 5,
+    "codes": [
+      {
+        "code_id": "A",
+        "label": "送氣 pʰ",
+        "description": "aspirated voiceless reflex"
+      },
+      {
+        "code_id": "B",
+        "label": "不送氣 p",
+        "description": "unaspirated voiceless reflex"
+      },
+      {
+        "code_id": "C",
+        "label": "濁音保留 b",
+        "description": "voiced stop retained"
+      }
+    ]
+  },
+  {
+    "id": "INIT_02",
+    "name": "MC 泥來母分合",
+    "domain": "initial",
+    "description": "Merger or split of Middle Chinese n and l initials.",
+    "mc_condition": "MC 泥母 or 來母",
+    "target_slot": "onset",
+    "min_sample_size": 5,
+    "codes": [
+      {
+        "code_id": "A",
+        "label": "分立 n/l",
+        "description": "n and l remain distinct"
+      },
+      {
+        "code_id": "B",
+        "label": "合流 l",
+        "description": "both merge to l"
+      },
+      {
+        "code_id": "C",
+        "label": "合流 n",
+        "description": "both merge to n"
+      }
+    ]
+  },
+  {
+    "id": "INIT_03",
+    "name": "MC 曉匣合口唇齒化",
+    "domain": "initial",
+    "description": "Labiodentalization of Middle Chinese x/ɣ before rounded finals.",
+    "mc_condition": "MC 曉匣合口",
+    "target_slot": "onset",
+    "min_sample_size": 5,
+    "codes": [
+      {
+        "code_id": "A",
+        "label": "f/v",
+        "description": "labiodental reflexes"
+      },
+      {
+        "code_id": "B",
+        "label": "h/x",
+        "description": "velar or glottal reflexes"
+      },
+      {
+        "code_id": "C",
+        "label": "混合",
+        "description": "mixed reflexes"
+      }
+    ]
+  },
+  {
+    "id": "FIN_01",
+    "name": "MC 深咸攝 -m 韻尾",
+    "domain": "coda",
+    "description": "Retention of Middle Chinese bilabial nasal coda.",
+    "mc_condition": "MC 深攝 or 咸攝",
+    "target_slot": "coda",
+    "min_sample_size": 5,
+    "codes": [
+      {
+        "code_id": "A",
+        "label": "保留 -m",
+        "description": "bilabial nasal retained"
+      },
+      {
+        "code_id": "B",
+        "label": "併入 -n",
+        "description": "merged into alveolar nasal"
+      },
+      {
+        "code_id": "C",
+        "label": "鼻化",
+        "description": "nasalized vowel"
+      }
+    ]
+  },
+  {
+    "id": "FIN_02",
+    "name": "MC 臻山攝 -n 韻尾",
+    "domain": "coda",
+    "description": "Retention of Middle Chinese alveolar nasal coda.",
+    "mc_condition": "MC 臻攝 or 山攝",
+    "target_slot": "coda",
+    "min_sample_size": 5,
+    "codes": [
+      {
+        "code_id": "A",
+        "label": "保留 -n",
+        "description": "alveolar nasal retained"
+      },
+      {
+        "code_id": "B",
+        "label": "併入 -ŋ",
+        "description": "merged into velar nasal"
+      },
+      {
+        "code_id": "C",
+        "label": "鼻化",
+        "description": "nasalized vowel"
+      }
+    ]
+  },
+  {
+    "id": "FIN_03",
+    "name": "MC 通宕梗曾攝 -ŋ 韻尾",
+    "domain": "coda",
+    "description": "Retention of Middle Chinese velar nasal coda.",
+    "mc_condition": "MC 通/宕/梗/曾攝",
+    "target_slot": "coda",
+    "min_sample_size": 5,
+    "codes": [
+      {
+        "code_id": "A",
+        "label": "保留 -ŋ",
+        "description": "velar nasal retained"
+      },
+      {
+        "code_id": "B",
+        "label": "前化 -n",
+        "description": "fronted to alveolar nasal"
+      },
+      {
+        "code_id": "C",
+        "label": "鼻化/失落",
+        "description": "nasalized or lost"
+      }
+    ]
+  },
+  {
+    "id": "ISO_01",
+    "name": "古典客家核心特徵束",
+    "domain": "isogloss",
+    "description": "Composite classical Hakka core bundle score.",
+    "mc_condition": "composite",
+    "target_slot": "isogloss",
+    "min_sample_size": 5,
+    "codes": [
+      {
+        "code_id": "A",
+        "label": "強",
+        "description": "strong core bundle"
+      },
+      {
+        "code_id": "B",
+        "label": "中",
+        "description": "partial core bundle"
+      },
+      {
+        "code_id": "C",
+        "label": "弱",
+        "description": "weak core bundle"
+      }
+    ]
+  },
+  {
+    "id": "FIN_04",
+    "name": "MC 遇攝一等模韻",
+    "domain": "final",
+    "description": "Middle Chinese mu-rhyme vowel reflex class.",
+    "mc_condition": "MC 遇攝一等模韻",
+    "target_slot": "rhyme",
+    "min_sample_size": 5,
+    "codes": [
+      {
+        "code_id": "A",
+        "label": "u",
+        "description": "high back rounded vowel"
+      },
+      {
+        "code_id": "B",
+        "label": "ou",
+        "description": "diphthongal reflex"
+      },
+      {
+        "code_id": "C",
+        "label": "o",
+        "description": "mid back rounded vowel"
+      }
+    ]
+  }
+]

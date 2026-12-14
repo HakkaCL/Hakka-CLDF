@@ -1,0 +1,127 @@
+# Interface Contract between W4 (Middle Chinese EM Alignment & Innovation Matrix)
+# and W5 (CLDF Wordlist + StructureDataset Builder)
+
+version: "1.0"
+
+# 1. Exact Lect Universe (231 lects = 229 base + 2 Meixian diachronic slices)
+lects:
+  base_count: 229
+  diachronic_slices:
+    - slug: "meixian-1995"
+      parent_slug: "meixian"
+      source_contains: "梅縣詞典"
+      year: 1995
+    - slug: "meixian-2020"
+      parent_slug: "meixian"
+      source_contains: "標準音詞典"
+      year: 2020
+  total_count: 231
+
+# 2. Input Frozen Data
+inputs:
+  normalized_chars: "data/normalized_chars.tsv.gz"
+  subgroup_fix_map: "data/subgroup_fix_map.json"
+  guangyun_csv: "../sinitic-lexicon-skills/shared/cache/廣韻.csv"
+  phon_utils_dir: "../sinitic-lexicon-skills/shared"
+  hakka_db: "../hakka/python/src/pyhakka/data/hakka.sqlite3"
+  filter_rules:
+    exclude_dirty_empty_bipa: true   # excludes quarantined lpa & empty_ipa rows
+    exclude_multisyllable: true      # excludes pun1 ki2 etc.
+    exclude_simplified_only_forms: true # for core/standard/taiwan where form=='簡', keep '繁'/'通'/NULL to avoid double-counting MC chars
+
+# 3. W4 Output File Schemas (written to work/w4_mc/, promoted to data/mc/ on freeze)
+outputs:
+  mc_aligned_tsv_gz:
+    filename: "mc_aligned_231.tsv.gz"
+    columns:
+      - "dialect_slug"
+      - "char"
+      - "seq"
+      - "clts_bipa"
+      - "clts_broad"
+      - "onset"
+      - "medial"
+      - "nucleus"
+      - "coda"
+      - "tone_class"
+      - "tone_contour"
+      - "mc_pos"            # Guangyun 音韻地位 (e.g., 端一東平)
+      - "mc_initial"        # 幫/滂/並/...
+      - "mc_voicing"        # 全清/次清/全濁/次濁
+      - "mc_she"            # 十六攝
+      - "mc_division"       # 一/二/三/四
+      - "mc_kaihe"          # 開/合/''
+      - "mc_tone"           # 平/上/去/入
+      - "em_posterior"      # float [0, 1]
+      - "via_variant"       # 0 or 1 (matched via yitizi/ST bridge)
+      - "is_strict_1to1"    # 1 if char has single MC position and single reading in dialect
+
+  mc_feature_catalog_json:
+    filename: "mc_feature_catalog.json"
+    description: >
+      Ordered list of ~90-110 discrete historical phonological innovation features
+      (CLDF StructureDataset parameters + codes). Each feature defines:
+      id (e.g. "TONE_01", "INIT_01", "FIN_01", "ISO_01"),
+      name, domain ("tone" | "initial" | "final" | "coda" | "isogloss"),
+      description, mc_condition, target_slot,
+      min_sample_size (default 5; below threshold emit state_code="?" missing),
+      codes: list of {code_id, label, description}.
+
+  mc_innovations_tsv:
+    filename: "mc_innovations_231.tsv"
+    columns:
+      - "dialect_slug"
+      - "feature_id"
+      - "state_code"        # Discrete multistate code matching mc_feature_catalog.json (or '?' if total_count < min_sample_size)
+      - "dominant_reflex"   # Top observed phonetic/tonal reflex string
+      - "support_count"     # Number of aligned char readings supporting dominant/assigned state
+      - "total_count"       # Total aligned char readings matching feature's MC condition in this dialect
+      - "dominant_ratio"    # float [0, 1]
+      - "secondary_reflex"  # Runner-up reflex (tracks 文白 / mixed strata!)
+      - "secondary_ratio"   # float [0, 1]
+      - "entropy_bits"      # Shannon entropy H(reflex | MC condition, dialect)
+
+# 4. Required Diagnostic Feature Domains (minimum ~90 features total)
+feature_domains:
+  tone:
+    min_features: 18
+    must_include:
+      - "16 Middle Chinese Tone x Voicing cells (平/上/去/入 x 全清/次清/全濁/次濁) mapped to canonical structural states (e.g., 濁上歸陰平 vs 歸去聲 vs 歸上聲 vs 獨立陽上; 濁去歸去 vs 歸上 vs 獨立陽去; 入聲留存 vs 派入舒聲)"
+      - "Tone inventory size class (5-tone no-entering, 6-tone standard Hakka, 7-tone split-qu/Hailu, 8+-tone)"
+      - "Entering tone split (陰入/陽入 contrast vs merged vs lost)"
+  initial:
+    min_features: 30
+    must_include:
+      - "Voiced obstruent devoicing aspiration across 並/定/從/澄/崇/船/羣 (both 平 and 仄! Critical Hakka/Gan/She diagnostic)"
+      - "Labiodentalization of 幫組三等 (非/敷/奉/微 — specifically 微母 m vs v)"
+      - "泥 vs 來 merger (一等 and 三四等 separately)"
+      - "疑母洪音 (ŋ vs ∅) and 細音 (ŋ/ȵ/ɲ vs n vs ∅)"
+      - "知二 vs 知三 vs 莊 vs 章 vs 精 distinctions (alveolar ts vs retroflex/postalveolar tʃ/ʈʂ vs alveolo-palatal tɕ)"
+      - "見/溪/羣細音 palatalization (k/kʰ vs tɕ/tɕʰ vs c/cʰ)"
+      - "曉/匣合口 labiodentalization (f/v vs h/x)"
+      - "日母三四等 reflex (ŋ/ȵ/ɲ vs ∅/j vs ʒ/ʐ/z)"
+      - "影/云/以合口三等 (v vs ∅/w)"
+  final_and_coda:
+    min_features: 35
+    must_include:
+      - "Nasal codas: 深/咸攝 -m retention vs -n/-ŋ merger vs nasalized vowel"
+      - "Nasal codas: 臻/山攝 -n retention vs -ŋ merger vs nasalized vowel"
+      - "Nasal codas: 通/宕/梗/曾攝 -ŋ retention vs -n fronting (Meixian/Sixian 梗曾 front -n!)"
+      - "Stop codas: 深/咸 -p, 臻/山 -t, 通/宕/江/梗/曾 -k retention vs glottal -ʔ vs complete loss (Tingzhou!)"
+      - "遇攝一等(模) & 三等(魚/虞 知章組 u vs iu vs y/i)"
+      - "止攝開口精組 & 知章組 apical vowel ɿ/ʅ vs i"
+      - "蟹攝一等開(ai vs oi) & 合(oi/ui/ai)"
+      - "山攝三四等開 -i- medial preservation (ien/ian vs en/an)"
+      - "效攝一等(au vs ou vs ɔ) & 三四等(iau vs iɔ)"
+      - "流攝一等(eu vs iu vs əu) & 三等(iu vs u)"
+      - "梗攝二三等 colloquial -aŋ/-iaŋ vs literary -in/-en"
+      - "果攝一等(o vs ɔ vs uo) & 假攝二三等(a vs ia)"
+      - "通攝一三等(uŋ vs oŋ)"
+      - "Presence of front rounded vowel y (撮口呼 — key island/Mandarin/Cantonese/Wu contact marker!)"
+  isogloss:
+    min_features: 8
+    must_include:
+      - "Classical Hakka core bundle score (full voiced stops aspirated + 濁上歸陰平/次濁上分化 + 曉匣合口 f/v + 古鼻塞尾)"
+      - "Tingzhou signature bundle (entering loss + split 陰/陽去 + 鼻化韻)"
+      - "She / Min-Wu contact indicators (y vowel, ʔ coda, nasalized vowels, voiced stops/fricative retention)"
+      - "Yue/Mandarin island contact indicators (all-voiced仄 unaspirated leak, -m/-p/-t/-k preservation vs loss)"

@@ -1,0 +1,63 @@
+dialect_slug	tier	char	seq	raw_ipa	clts_bipa	is_multisyllable	unknown_segments	dirty_reasons
+mcp:宜章新田	mcpdict	五	0	ṅ3	n̩	0		combining_dot_above
+mcp:肇慶大旺	mcpdict	仆	0	ukpiuk8	u k p i u k	0		vowel_after_coda_consonant
+mcp:肇慶大旺	mcpdict	仆	1	ukpiuk8	u k p i u k	0		vowel_after_coda_consonant
+mcp:宜章新田	mcpdict	伍	0	ṅ3	n̩	0		combining_dot_above
+mcp:汝城延壽	mcpdict	佛	0	̊fo5	f o	0		leading_combining_mark
+mcp:陽春元眼根	mcpdict	傘	0	sɐŋ?5	s ɐ ŋ	0		question_mark_in_ipa
+mcp:鉛山太源	mcpdict	兵	0	pɛnɛn1	p ɛ n ɛ n	0		vowel_after_coda_consonant
+mcp:興國茶園	mcpdict	凡	0	fā2	f ã	0		macron_instead_of_nasal_tilde
+mcp:成都龍潭	mcpdict	别	0	p?iʔ7	p i ʔ	0		question_mark_in_ipa
+mcp:興國	mcpdict	勁	0	tɕī5	tɕ ĩ	0		macron_instead_of_nasal_tilde
+mcp:武平武東	mcpdict	去	0	ʰi5	h i	0		stranded_diacritic
+mcp:縉雲廷坑	mcpdict	发	0	ɛʔpyᴀʔ7	ɛ ʔ p y ɑ̟ ʔ	0		vowel_after_coda_consonant
+mcp:汝城延壽	mcpdict	否	0	̊fou3	f o u	0		leading_combining_mark
+mcp:宜章新田	mcpdict	唔	0	ṅ5	n̩	0		combining_dot_above
+mcp:儋州南豐	mcpdict	嚇	0	ʰak8	h a k	0		stranded_diacritic
+mcp:成都龍潭	mcpdict	壁	0	p?iʔ7	p i ʔ	0		question_mark_in_ipa
+mcp:鉛山太源	mcpdict	奔	0	pɛnɛn1	p ɛ n ɛ n	0		vowel_after_coda_consonant
+mcp:1860新安	mcpdict	字	0	lpa		0		non_ipa_placeholder
+mcp:平遠	mcpdict	字	0	lpa		0		non_ipa_placeholder
+mcp:儋州南豐	mcpdict	客	0	ʰak7	h a k	0		stranded_diacritic
+mcp:鉛山太源	mcpdict	崩	0	pɛnɛn1	p ɛ n ɛ n	0		vowel_after_coda_consonant
+mcp:興國茶園	mcpdict	帆	0	fā2	f ã	0		macron_instead_of_nasal_tilde
+mcp:陽春元眼根	mcpdict	弟	0	tʰəi?3	tʰ ə i	0		question_mark_in_ipa
+mcp:成都龍潭	mcpdict	必	0	p?iʔ7	p i ʔ	0		question_mark_in_ipa
+mcp:陽春元眼根	mcpdict	抱	0	lai?1	l a i	0		question_mark_in_ipa
+mcp:龍門路溪	mcpdict	換	0	ᵘɔn6	w ɔ n	0		stranded_diacritic
+mcp:興國	mcpdict	政	0	tɕī5	tɕ ĩ	0		macron_instead_of_nasal_tilde
+mcp:興國	mcpdict	敬	0	tɕī5	tɕ ĩ	0		macron_instead_of_nasal_tilde
+tw-hailu	taiwan	暖	0	non3 non1	n o n n o n	1		multi_syllable_char_entry
+mcp:陽春元眼根	mcpdict	杉	0	sam?1	s a m	0		question_mark_in_ipa
+mcp:1900梅惠	mcpdict	檥	0	ŋi5ŋi3	ŋ i ŋ i	0		internal_tone_digit;vowel_after_coda_consonant
+mcp:興國	mcpdict	正	0	tɕī5	tɕ ĩ	0		macron_instead_of_nasal_tilde
+mcp:連城姑田	mcpdict	母	0	ma 5	m a	0		six_per_em_space
+mcp:興國	mcpdict	浸	0	tɕī5	tɕ ĩ	0		macron_instead_of_nasal_tilde
+mcp:汝城延壽	mcpdict	火	0	̊fo3	f o	0		leading_combining_mark
+mcp:上杭梨嶺	mcpdict	無	0	ŋ6~əŋ6	ŋ	0		unsplit_tilde_variant:əŋ6
+mcp:興國茶園	mcpdict	煩	0	fā2	f ã	0		macron_instead_of_nasal_tilde
+mcp:興國茶園	mcpdict	營	0	iā2	i ã	0		macron_instead_of_nasal_tilde
+mcp:成都龍潭	mcpdict	璧	0	p?iʔ7	p i ʔ	0		question_mark_in_ipa
+mcp:興國茶園	mcpdict	環	0	fā2	f ã	0		macron_instead_of_nasal_tilde
+tw-sixian	taiwan	畀	1	pun1 ki2	p u n k i	1		multi_syllable_char_entry
+tw-dabu	taiwan	畀	1	pun1 ki2	p u n k i	1		multi_syllable_char_entry
+mcp:成都龍潭	mcpdict	畢	0	p?iʔ7	p i ʔ	0		question_mark_in_ipa
+mcp:興國	mcpdict	症	0	tɕī5	tɕ ĩ	0		macron_instead_of_nasal_tilde
+mcp:龍門路溪	mcpdict	瘓	0	ᵘɔn6	w ɔ n	0		stranded_diacritic
+mcp:南雄	mcpdict	盆	0	pɤ̃)2	p ɤ̃	0		stray_paren
+mcp:龍門路溪	mcpdict	碗	0	ᵘɔn3	w ɔ n	0		stranded_diacritic
+mcp:成都龍潭	mcpdict	碧	0	p?iʔ8	p i ʔ	0		question_mark_in_ipa
+mcp:興國	mcpdict	竟	0	tɕī5	tɕ ĩ	0		macron_instead_of_nasal_tilde
+mcp:成都龍潭	mcpdict	筆	0	p?iʔ7	p i ʔ	0		question_mark_in_ipa
+mcp:興國茶園	mcpdict	繁	0	fā2	f ã	0		macron_instead_of_nasal_tilde
+mcp:古晉河婆話	mcpdict	荒	0	̊foŋ1	f o ŋ	0		leading_combining_mark
+mcp:興國茶園	mcpdict	螢	1	iā2	i ã	0		macron_instead_of_nasal_tilde
+mcp:陽春元眼根	mcpdict	蠅	0	sɐŋ?2	s ɐ ŋ	0		question_mark_in_ipa
+mcp:興國	mcpdict	證	0	tɕī5	tɕ ĩ	0		macron_instead_of_nasal_tilde
+mcp:興國	mcpdict	販	0	fā5	f ã	0		macron_instead_of_nasal_tilde
+mcp:興國茶園	mcpdict	迎	0	iā2	i ã	0		macron_instead_of_nasal_tilde
+mcp:鉛山太源	mcpdict	迸	0	pɛnɛn6	p ɛ n ɛ n	0		vowel_after_coda_consonant
+mcp:成都龍潭	mcpdict	逼	0	p?iʔ7	p i ʔ	0		question_mark_in_ipa
+mcp:興國茶園	mcpdict	還	0	fā2	f ã	0		macron_instead_of_nasal_tilde
+mcp:興國	mcpdict	鏡	0	tɕī5	tɕ ĩ	0		macron_instead_of_nasal_tilde
+mcp:景寧東坑	mcpdict	鑊	0	uoʔioʔ8	u o ʔ i o ʔ	0		vowel_after_coda_consonant

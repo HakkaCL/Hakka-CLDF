@@ -1,0 +1,6530 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "work/w4_mc/align_mc_231.py",
+  "lect_count": 231,
+  "lects": {
+    "base_count": 229,
+    "diachronic_slices": [
+      {
+        "slug": "meixian-1995",
+        "parent_slug": "meixian",
+        "source_contains": "梅縣詞典",
+        "year": 1995
+      },
+      {
+        "slug": "meixian-2020",
+        "parent_slug": "meixian",
+        "source_contains": "標準音詞典",
+        "year": 2020
+      }
+    ],
+    "total_count": 231
+  },
+  "inputs": {
+    "normalized_chars": "data/normalized_chars.tsv.gz",
+    "guangyun_csv": "../sinitic-lexicon-skills/shared/cache/廣韻.csv",
+    "hakka_db": "../hakka/python/src/pyhakka/data/hakka.sqlite3",
+    "subgroup_fix_map": "data/subgroup_fix_map.json"
+  },
+  "feature_count": 105,
+  "domain_counts": {
+    "tone": 20,
+    "initial": 36,
+    "final": 24,
+    "coda": 16,
+    "isogloss": 9
+  },
+  "domain_group_counts": {
+    "tone": 20,
+    "initial": 36,
+    "final_and_coda": 40,
+    "isogloss": 9
+  },
+  "min_sample_size_default": 5,
+  "missing_value": "?",
+  "features": [
+    {
+      "id": "TONE_01",
+      "name": "平聲全清調類演變",
+      "domain": "tone",
+      "domain_group": "tone",
+      "description": "中古平聲全清字在該點的主導調類，按該點自身的平/上/去/入清聲錨點編碼，可區分「濁上歸陰平／歸去／歸上／獨立陽上」與「濁去歸去／歸上／獨立陽去」等結構類型。",
+      "mc_condition": "調∈{平} & 清濁∈{全清}",
+      "target_slot": "tone",
+      "reflex_metric": "tone_cell",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Compare the cell's dominant tone with the lect's 平/上/去/入 全清 anchors; CANON for voiceless cells matching their own anchor, TO_* for merger with another anchor, INDEP for an independent register tone, MIXED when the top state is <40%.",
+      "codes": [
+        {
+          "code_id": "CANON",
+          "label": "canonical voiceless reflex",
+          "description": "The cell's dominant tone equals the lect's own 清-anchor for this 調類."
+        },
+        {
+          "code_id": "TO_PING",
+          "label": "merged with 平清 anchor",
+          "description": "Dominant tone equals the 平·全清 anchor (陰平)."
+        },
+        {
+          "code_id": "TO_SHANG",
+          "label": "merged with 上清 anchor",
+          "description": "Dominant tone equals the 上·全清 anchor (陰上)."
+        },
+        {
+          "code_id": "TO_QU",
+          "label": "merged with 去清 anchor",
+          "description": "Dominant tone equals the 去·全清 anchor (陰去)."
+        },
+        {
+          "code_id": "TO_RU",
+          "label": "merged with 入清 anchor",
+          "description": "Dominant tone equals the 入·全清 anchor (陰入)."
+        },
+        {
+          "code_id": "INDEP",
+          "label": "independent register tone",
+          "description": "Dominant tone is not any of the four 清-anchors; the cell has its own register tone."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "tone",
+        "diao_in": [
+          "平"
+        ],
+        "qz_in": [
+          "全清"
+        ]
+      }
+    },
+    {
+      "id": "TONE_02",
+      "name": "平聲次清調類演變",
+      "domain": "tone",
+      "domain_group": "tone",
+      "description": "中古平聲次清字在該點的主導調類，按該點自身的平/上/去/入清聲錨點編碼，可區分「濁上歸陰平／歸去／歸上／獨立陽上」與「濁去歸去／歸上／獨立陽去」等結構類型。",
+      "mc_condition": "調∈{平} & 清濁∈{次清}",
+      "target_slot": "tone",
+      "reflex_metric": "tone_cell",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Compare the cell's dominant tone with the lect's 平/上/去/入 全清 anchors; CANON for voiceless cells matching their own anchor, TO_* for merger with another anchor, INDEP for an independent register tone, MIXED when the top state is <40%.",
+      "codes": [
+        {
+          "code_id": "CANON",
+          "label": "canonical voiceless reflex",
+          "description": "The cell's dominant tone equals the lect's own 清-anchor for this 調類."
+        },
+        {
+          "code_id": "TO_PING",
+          "label": "merged with 平清 anchor",
+          "description": "Dominant tone equals the 平·全清 anchor (陰平)."
+        },
+        {
+          "code_id": "TO_SHANG",
+          "label": "merged with 上清 anchor",
+          "description": "Dominant tone equals the 上·全清 anchor (陰上)."
+        },
+        {
+          "code_id": "TO_QU",
+          "label": "merged with 去清 anchor",
+          "description": "Dominant tone equals the 去·全清 anchor (陰去)."
+        },
+        {
+          "code_id": "TO_RU",
+          "label": "merged with 入清 anchor",
+          "description": "Dominant tone equals the 入·全清 anchor (陰入)."
+        },
+        {
+          "code_id": "INDEP",
+          "label": "independent register tone",
+          "description": "Dominant tone is not any of the four 清-anchors; the cell has its own register tone."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "tone",
+        "diao_in": [
+          "平"
+        ],
+        "qz_in": [
+          "次清"
+        ]
+      }
+    },
+    {
+      "id": "TONE_03",
+      "name": "平聲全濁調類演變",
+      "domain": "tone",
+      "domain_group": "tone",
+      "description": "中古平聲全濁字在該點的主導調類，按該點自身的平/上/去/入清聲錨點編碼，可區分「濁上歸陰平／歸去／歸上／獨立陽上」與「濁去歸去／歸上／獨立陽去」等結構類型。",
+      "mc_condition": "調∈{平} & 清濁∈{全濁}",
+      "target_slot": "tone",
+      "reflex_metric": "tone_cell",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Compare the cell's dominant tone with the lect's 平/上/去/入 全清 anchors; CANON for voiceless cells matching their own anchor, TO_* for merger with another anchor, INDEP for an independent register tone, MIXED when the top state is <40%.",
+      "codes": [
+        {
+          "code_id": "TO_PING",
+          "label": "merged with 平清 anchor",
+          "description": "Dominant tone equals the 平·全清 anchor (陰平)."
+        },
+        {
+          "code_id": "TO_SHANG",
+          "label": "merged with 上清 anchor",
+          "description": "Dominant tone equals the 上·全清 anchor (陰上)."
+        },
+        {
+          "code_id": "TO_QU",
+          "label": "merged with 去清 anchor",
+          "description": "Dominant tone equals the 去·全清 anchor (陰去)."
+        },
+        {
+          "code_id": "TO_RU",
+          "label": "merged with 入清 anchor",
+          "description": "Dominant tone equals the 入·全清 anchor (陰入)."
+        },
+        {
+          "code_id": "INDEP",
+          "label": "independent register tone",
+          "description": "Dominant tone is not any of the four 清-anchors; the cell has its own register tone."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "tone",
+        "diao_in": [
+          "平"
+        ],
+        "qz_in": [
+          "全濁"
+        ]
+      }
+    },
+    {
+      "id": "TONE_04",
+      "name": "平聲次濁調類演變",
+      "domain": "tone",
+      "domain_group": "tone",
+      "description": "中古平聲次濁字在該點的主導調類，按該點自身的平/上/去/入清聲錨點編碼，可區分「濁上歸陰平／歸去／歸上／獨立陽上」與「濁去歸去／歸上／獨立陽去」等結構類型。",
+      "mc_condition": "調∈{平} & 清濁∈{次濁}",
+      "target_slot": "tone",
+      "reflex_metric": "tone_cell",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Compare the cell's dominant tone with the lect's 平/上/去/入 全清 anchors; CANON for voiceless cells matching their own anchor, TO_* for merger with another anchor, INDEP for an independent register tone, MIXED when the top state is <40%.",
+      "codes": [
+        {
+          "code_id": "TO_PING",
+          "label": "merged with 平清 anchor",
+          "description": "Dominant tone equals the 平·全清 anchor (陰平)."
+        },
+        {
+          "code_id": "TO_SHANG",
+          "label": "merged with 上清 anchor",
+          "description": "Dominant tone equals the 上·全清 anchor (陰上)."
+        },
+        {
+          "code_id": "TO_QU",
+          "label": "merged with 去清 anchor",
+          "description": "Dominant tone equals the 去·全清 anchor (陰去)."
+        },
+        {
+          "code_id": "TO_RU",
+          "label": "merged with 入清 anchor",
+          "description": "Dominant tone equals the 入·全清 anchor (陰入)."
+        },
+        {
+          "code_id": "INDEP",
+          "label": "independent register tone",
+          "description": "Dominant tone is not any of the four 清-anchors; the cell has its own register tone."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "tone",
+        "diao_in": [
+          "平"
+        ],
+        "qz_in": [
+          "次濁"
+        ]
+      }
+    },
+    {
+      "id": "TONE_05",
+      "name": "上聲全清調類演變",
+      "domain": "tone",
+      "domain_group": "tone",
+      "description": "中古上聲全清字在該點的主導調類，按該點自身的平/上/去/入清聲錨點編碼，可區分「濁上歸陰平／歸去／歸上／獨立陽上」與「濁去歸去／歸上／獨立陽去」等結構類型。",
+      "mc_condition": "調∈{上} & 清濁∈{全清}",
+      "target_slot": "tone",
+      "reflex_metric": "tone_cell",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Compare the cell's dominant tone with the lect's 平/上/去/入 全清 anchors; CANON for voiceless cells matching their own anchor, TO_* for merger with another anchor, INDEP for an independent register tone, MIXED when the top state is <40%.",
+      "codes": [
+        {
+          "code_id": "CANON",
+          "label": "canonical voiceless reflex",
+          "description": "The cell's dominant tone equals the lect's own 清-anchor for this 調類."
+        },
+        {
+          "code_id": "TO_PING",
+          "label": "merged with 平清 anchor",
+          "description": "Dominant tone equals the 平·全清 anchor (陰平)."
+        },
+        {
+          "code_id": "TO_SHANG",
+          "label": "merged with 上清 anchor",
+          "description": "Dominant tone equals the 上·全清 anchor (陰上)."
+        },
+        {
+          "code_id": "TO_QU",
+          "label": "merged with 去清 anchor",
+          "description": "Dominant tone equals the 去·全清 anchor (陰去)."
+        },
+        {
+          "code_id": "TO_RU",
+          "label": "merged with 入清 anchor",
+          "description": "Dominant tone equals the 入·全清 anchor (陰入)."
+        },
+        {
+          "code_id": "INDEP",
+          "label": "independent register tone",
+          "description": "Dominant tone is not any of the four 清-anchors; the cell has its own register tone."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "tone",
+        "diao_in": [
+          "上"
+        ],
+        "qz_in": [
+          "全清"
+        ]
+      }
+    },
+    {
+      "id": "TONE_06",
+      "name": "上聲次清調類演變",
+      "domain": "tone",
+      "domain_group": "tone",
+      "description": "中古上聲次清字在該點的主導調類，按該點自身的平/上/去/入清聲錨點編碼，可區分「濁上歸陰平／歸去／歸上／獨立陽上」與「濁去歸去／歸上／獨立陽去」等結構類型。",
+      "mc_condition": "調∈{上} & 清濁∈{次清}",
+      "target_slot": "tone",
+      "reflex_metric": "tone_cell",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Compare the cell's dominant tone with the lect's 平/上/去/入 全清 anchors; CANON for voiceless cells matching their own anchor, TO_* for merger with another anchor, INDEP for an independent register tone, MIXED when the top state is <40%.",
+      "codes": [
+        {
+          "code_id": "CANON",
+          "label": "canonical voiceless reflex",
+          "description": "The cell's dominant tone equals the lect's own 清-anchor for this 調類."
+        },
+        {
+          "code_id": "TO_PING",
+          "label": "merged with 平清 anchor",
+          "description": "Dominant tone equals the 平·全清 anchor (陰平)."
+        },
+        {
+          "code_id": "TO_SHANG",
+          "label": "merged with 上清 anchor",
+          "description": "Dominant tone equals the 上·全清 anchor (陰上)."
+        },
+        {
+          "code_id": "TO_QU",
+          "label": "merged with 去清 anchor",
+          "description": "Dominant tone equals the 去·全清 anchor (陰去)."
+        },
+        {
+          "code_id": "TO_RU",
+          "label": "merged with 入清 anchor",
+          "description": "Dominant tone equals the 入·全清 anchor (陰入)."
+        },
+        {
+          "code_id": "INDEP",
+          "label": "independent register tone",
+          "description": "Dominant tone is not any of the four 清-anchors; the cell has its own register tone."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "tone",
+        "diao_in": [
+          "上"
+        ],
+        "qz_in": [
+          "次清"
+        ]
+      }
+    },
+    {
+      "id": "TONE_07",
+      "name": "上聲全濁調類演變",
+      "domain": "tone",
+      "domain_group": "tone",
+      "description": "中古上聲全濁字在該點的主導調類，按該點自身的平/上/去/入清聲錨點編碼，可區分「濁上歸陰平／歸去／歸上／獨立陽上」與「濁去歸去／歸上／獨立陽去」等結構類型。",
+      "mc_condition": "調∈{上} & 清濁∈{全濁}",
+      "target_slot": "tone",
+      "reflex_metric": "tone_cell",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Compare the cell's dominant tone with the lect's 平/上/去/入 全清 anchors; CANON for voiceless cells matching their own anchor, TO_* for merger with another anchor, INDEP for an independent register tone, MIXED when the top state is <40%.",
+      "codes": [
+        {
+          "code_id": "TO_PING",
+          "label": "merged with 平清 anchor",
+          "description": "Dominant tone equals the 平·全清 anchor (陰平)."
+        },
+        {
+          "code_id": "TO_SHANG",
+          "label": "merged with 上清 anchor",
+          "description": "Dominant tone equals the 上·全清 anchor (陰上)."
+        },
+        {
+          "code_id": "TO_QU",
+          "label": "merged with 去清 anchor",
+          "description": "Dominant tone equals the 去·全清 anchor (陰去)."
+        },
+        {
+          "code_id": "TO_RU",
+          "label": "merged with 入清 anchor",
+          "description": "Dominant tone equals the 入·全清 anchor (陰入)."
+        },
+        {
+          "code_id": "INDEP",
+          "label": "independent register tone",
+          "description": "Dominant tone is not any of the four 清-anchors; the cell has its own register tone."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "tone",
+        "diao_in": [
+          "上"
+        ],
+        "qz_in": [
+          "全濁"
+        ]
+      }
+    },
+    {
+      "id": "TONE_08",
+      "name": "上聲次濁調類演變",
+      "domain": "tone",
+      "domain_group": "tone",
+      "description": "中古上聲次濁字在該點的主導調類，按該點自身的平/上/去/入清聲錨點編碼，可區分「濁上歸陰平／歸去／歸上／獨立陽上」與「濁去歸去／歸上／獨立陽去」等結構類型。",
+      "mc_condition": "調∈{上} & 清濁∈{次濁}",
+      "target_slot": "tone",
+      "reflex_metric": "tone_cell",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Compare the cell's dominant tone with the lect's 平/上/去/入 全清 anchors; CANON for voiceless cells matching their own anchor, TO_* for merger with another anchor, INDEP for an independent register tone, MIXED when the top state is <40%.",
+      "codes": [
+        {
+          "code_id": "TO_PING",
+          "label": "merged with 平清 anchor",
+          "description": "Dominant tone equals the 平·全清 anchor (陰平)."
+        },
+        {
+          "code_id": "TO_SHANG",
+          "label": "merged with 上清 anchor",
+          "description": "Dominant tone equals the 上·全清 anchor (陰上)."
+        },
+        {
+          "code_id": "TO_QU",
+          "label": "merged with 去清 anchor",
+          "description": "Dominant tone equals the 去·全清 anchor (陰去)."
+        },
+        {
+          "code_id": "TO_RU",
+          "label": "merged with 入清 anchor",
+          "description": "Dominant tone equals the 入·全清 anchor (陰入)."
+        },
+        {
+          "code_id": "INDEP",
+          "label": "independent register tone",
+          "description": "Dominant tone is not any of the four 清-anchors; the cell has its own register tone."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "tone",
+        "diao_in": [
+          "上"
+        ],
+        "qz_in": [
+          "次濁"
+        ]
+      }
+    },
+    {
+      "id": "TONE_09",
+      "name": "去聲全清調類演變",
+      "domain": "tone",
+      "domain_group": "tone",
+      "description": "中古去聲全清字在該點的主導調類，按該點自身的平/上/去/入清聲錨點編碼，可區分「濁上歸陰平／歸去／歸上／獨立陽上」與「濁去歸去／歸上／獨立陽去」等結構類型。",
+      "mc_condition": "調∈{去} & 清濁∈{全清}",
+      "target_slot": "tone",
+      "reflex_metric": "tone_cell",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Compare the cell's dominant tone with the lect's 平/上/去/入 全清 anchors; CANON for voiceless cells matching their own anchor, TO_* for merger with another anchor, INDEP for an independent register tone, MIXED when the top state is <40%.",
+      "codes": [
+        {
+          "code_id": "CANON",
+          "label": "canonical voiceless reflex",
+          "description": "The cell's dominant tone equals the lect's own 清-anchor for this 調類."
+        },
+        {
+          "code_id": "TO_PING",
+          "label": "merged with 平清 anchor",
+          "description": "Dominant tone equals the 平·全清 anchor (陰平)."
+        },
+        {
+          "code_id": "TO_SHANG",
+          "label": "merged with 上清 anchor",
+          "description": "Dominant tone equals the 上·全清 anchor (陰上)."
+        },
+        {
+          "code_id": "TO_QU",
+          "label": "merged with 去清 anchor",
+          "description": "Dominant tone equals the 去·全清 anchor (陰去)."
+        },
+        {
+          "code_id": "TO_RU",
+          "label": "merged with 入清 anchor",
+          "description": "Dominant tone equals the 入·全清 anchor (陰入)."
+        },
+        {
+          "code_id": "INDEP",
+          "label": "independent register tone",
+          "description": "Dominant tone is not any of the four 清-anchors; the cell has its own register tone."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "tone",
+        "diao_in": [
+          "去"
+        ],
+        "qz_in": [
+          "全清"
+        ]
+      }
+    },
+    {
+      "id": "TONE_10",
+      "name": "去聲次清調類演變",
+      "domain": "tone",
+      "domain_group": "tone",
+      "description": "中古去聲次清字在該點的主導調類，按該點自身的平/上/去/入清聲錨點編碼，可區分「濁上歸陰平／歸去／歸上／獨立陽上」與「濁去歸去／歸上／獨立陽去」等結構類型。",
+      "mc_condition": "調∈{去} & 清濁∈{次清}",
+      "target_slot": "tone",
+      "reflex_metric": "tone_cell",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Compare the cell's dominant tone with the lect's 平/上/去/入 全清 anchors; CANON for voiceless cells matching their own anchor, TO_* for merger with another anchor, INDEP for an independent register tone, MIXED when the top state is <40%.",
+      "codes": [
+        {
+          "code_id": "CANON",
+          "label": "canonical voiceless reflex",
+          "description": "The cell's dominant tone equals the lect's own 清-anchor for this 調類."
+        },
+        {
+          "code_id": "TO_PING",
+          "label": "merged with 平清 anchor",
+          "description": "Dominant tone equals the 平·全清 anchor (陰平)."
+        },
+        {
+          "code_id": "TO_SHANG",
+          "label": "merged with 上清 anchor",
+          "description": "Dominant tone equals the 上·全清 anchor (陰上)."
+        },
+        {
+          "code_id": "TO_QU",
+          "label": "merged with 去清 anchor",
+          "description": "Dominant tone equals the 去·全清 anchor (陰去)."
+        },
+        {
+          "code_id": "TO_RU",
+          "label": "merged with 入清 anchor",
+          "description": "Dominant tone equals the 入·全清 anchor (陰入)."
+        },
+        {
+          "code_id": "INDEP",
+          "label": "independent register tone",
+          "description": "Dominant tone is not any of the four 清-anchors; the cell has its own register tone."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "tone",
+        "diao_in": [
+          "去"
+        ],
+        "qz_in": [
+          "次清"
+        ]
+      }
+    },
+    {
+      "id": "TONE_11",
+      "name": "去聲全濁調類演變",
+      "domain": "tone",
+      "domain_group": "tone",
+      "description": "中古去聲全濁字在該點的主導調類，按該點自身的平/上/去/入清聲錨點編碼，可區分「濁上歸陰平／歸去／歸上／獨立陽上」與「濁去歸去／歸上／獨立陽去」等結構類型。",
+      "mc_condition": "調∈{去} & 清濁∈{全濁}",
+      "target_slot": "tone",
+      "reflex_metric": "tone_cell",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Compare the cell's dominant tone with the lect's 平/上/去/入 全清 anchors; CANON for voiceless cells matching their own anchor, TO_* for merger with another anchor, INDEP for an independent register tone, MIXED when the top state is <40%.",
+      "codes": [
+        {
+          "code_id": "TO_PING",
+          "label": "merged with 平清 anchor",
+          "description": "Dominant tone equals the 平·全清 anchor (陰平)."
+        },
+        {
+          "code_id": "TO_SHANG",
+          "label": "merged with 上清 anchor",
+          "description": "Dominant tone equals the 上·全清 anchor (陰上)."
+        },
+        {
+          "code_id": "TO_QU",
+          "label": "merged with 去清 anchor",
+          "description": "Dominant tone equals the 去·全清 anchor (陰去)."
+        },
+        {
+          "code_id": "TO_RU",
+          "label": "merged with 入清 anchor",
+          "description": "Dominant tone equals the 入·全清 anchor (陰入)."
+        },
+        {
+          "code_id": "INDEP",
+          "label": "independent register tone",
+          "description": "Dominant tone is not any of the four 清-anchors; the cell has its own register tone."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "tone",
+        "diao_in": [
+          "去"
+        ],
+        "qz_in": [
+          "全濁"
+        ]
+      }
+    },
+    {
+      "id": "TONE_12",
+      "name": "去聲次濁調類演變",
+      "domain": "tone",
+      "domain_group": "tone",
+      "description": "中古去聲次濁字在該點的主導調類，按該點自身的平/上/去/入清聲錨點編碼，可區分「濁上歸陰平／歸去／歸上／獨立陽上」與「濁去歸去／歸上／獨立陽去」等結構類型。",
+      "mc_condition": "調∈{去} & 清濁∈{次濁}",
+      "target_slot": "tone",
+      "reflex_metric": "tone_cell",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Compare the cell's dominant tone with the lect's 平/上/去/入 全清 anchors; CANON for voiceless cells matching their own anchor, TO_* for merger with another anchor, INDEP for an independent register tone, MIXED when the top state is <40%.",
+      "codes": [
+        {
+          "code_id": "TO_PING",
+          "label": "merged with 平清 anchor",
+          "description": "Dominant tone equals the 平·全清 anchor (陰平)."
+        },
+        {
+          "code_id": "TO_SHANG",
+          "label": "merged with 上清 anchor",
+          "description": "Dominant tone equals the 上·全清 anchor (陰上)."
+        },
+        {
+          "code_id": "TO_QU",
+          "label": "merged with 去清 anchor",
+          "description": "Dominant tone equals the 去·全清 anchor (陰去)."
+        },
+        {
+          "code_id": "TO_RU",
+          "label": "merged with 入清 anchor",
+          "description": "Dominant tone equals the 入·全清 anchor (陰入)."
+        },
+        {
+          "code_id": "INDEP",
+          "label": "independent register tone",
+          "description": "Dominant tone is not any of the four 清-anchors; the cell has its own register tone."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "tone",
+        "diao_in": [
+          "去"
+        ],
+        "qz_in": [
+          "次濁"
+        ]
+      }
+    },
+    {
+      "id": "TONE_13",
+      "name": "入聲全清調類演變",
+      "domain": "tone",
+      "domain_group": "tone",
+      "description": "中古入聲全清字在該點的主導調類，按該點自身的平/上/去/入清聲錨點編碼，可區分「濁上歸陰平／歸去／歸上／獨立陽上」與「濁去歸去／歸上／獨立陽去」等結構類型。",
+      "mc_condition": "調∈{入} & 清濁∈{全清}",
+      "target_slot": "tone",
+      "reflex_metric": "tone_cell",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Compare the cell's dominant tone with the lect's 平/上/去/入 全清 anchors; CANON for voiceless cells matching their own anchor, TO_* for merger with another anchor, INDEP for an independent register tone, MIXED when the top state is <40%.",
+      "codes": [
+        {
+          "code_id": "CANON",
+          "label": "canonical voiceless reflex",
+          "description": "The cell's dominant tone equals the lect's own 清-anchor for this 調類."
+        },
+        {
+          "code_id": "TO_PING",
+          "label": "merged with 平清 anchor",
+          "description": "Dominant tone equals the 平·全清 anchor (陰平)."
+        },
+        {
+          "code_id": "TO_SHANG",
+          "label": "merged with 上清 anchor",
+          "description": "Dominant tone equals the 上·全清 anchor (陰上)."
+        },
+        {
+          "code_id": "TO_QU",
+          "label": "merged with 去清 anchor",
+          "description": "Dominant tone equals the 去·全清 anchor (陰去)."
+        },
+        {
+          "code_id": "TO_RU",
+          "label": "merged with 入清 anchor",
+          "description": "Dominant tone equals the 入·全清 anchor (陰入)."
+        },
+        {
+          "code_id": "INDEP",
+          "label": "independent register tone",
+          "description": "Dominant tone is not any of the four 清-anchors; the cell has its own register tone."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "tone",
+        "diao_in": [
+          "入"
+        ],
+        "qz_in": [
+          "全清"
+        ]
+      }
+    },
+    {
+      "id": "TONE_14",
+      "name": "入聲次清調類演變",
+      "domain": "tone",
+      "domain_group": "tone",
+      "description": "中古入聲次清字在該點的主導調類，按該點自身的平/上/去/入清聲錨點編碼，可區分「濁上歸陰平／歸去／歸上／獨立陽上」與「濁去歸去／歸上／獨立陽去」等結構類型。",
+      "mc_condition": "調∈{入} & 清濁∈{次清}",
+      "target_slot": "tone",
+      "reflex_metric": "tone_cell",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Compare the cell's dominant tone with the lect's 平/上/去/入 全清 anchors; CANON for voiceless cells matching their own anchor, TO_* for merger with another anchor, INDEP for an independent register tone, MIXED when the top state is <40%.",
+      "codes": [
+        {
+          "code_id": "CANON",
+          "label": "canonical voiceless reflex",
+          "description": "The cell's dominant tone equals the lect's own 清-anchor for this 調類."
+        },
+        {
+          "code_id": "TO_PING",
+          "label": "merged with 平清 anchor",
+          "description": "Dominant tone equals the 平·全清 anchor (陰平)."
+        },
+        {
+          "code_id": "TO_SHANG",
+          "label": "merged with 上清 anchor",
+          "description": "Dominant tone equals the 上·全清 anchor (陰上)."
+        },
+        {
+          "code_id": "TO_QU",
+          "label": "merged with 去清 anchor",
+          "description": "Dominant tone equals the 去·全清 anchor (陰去)."
+        },
+        {
+          "code_id": "TO_RU",
+          "label": "merged with 入清 anchor",
+          "description": "Dominant tone equals the 入·全清 anchor (陰入)."
+        },
+        {
+          "code_id": "INDEP",
+          "label": "independent register tone",
+          "description": "Dominant tone is not any of the four 清-anchors; the cell has its own register tone."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "tone",
+        "diao_in": [
+          "入"
+        ],
+        "qz_in": [
+          "次清"
+        ]
+      }
+    },
+    {
+      "id": "TONE_15",
+      "name": "入聲全濁調類演變",
+      "domain": "tone",
+      "domain_group": "tone",
+      "description": "中古入聲全濁字在該點的主導調類，按該點自身的平/上/去/入清聲錨點編碼，可區分「濁上歸陰平／歸去／歸上／獨立陽上」與「濁去歸去／歸上／獨立陽去」等結構類型。",
+      "mc_condition": "調∈{入} & 清濁∈{全濁}",
+      "target_slot": "tone",
+      "reflex_metric": "tone_cell",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Compare the cell's dominant tone with the lect's 平/上/去/入 全清 anchors; CANON for voiceless cells matching their own anchor, TO_* for merger with another anchor, INDEP for an independent register tone, MIXED when the top state is <40%.",
+      "codes": [
+        {
+          "code_id": "TO_PING",
+          "label": "merged with 平清 anchor",
+          "description": "Dominant tone equals the 平·全清 anchor (陰平)."
+        },
+        {
+          "code_id": "TO_SHANG",
+          "label": "merged with 上清 anchor",
+          "description": "Dominant tone equals the 上·全清 anchor (陰上)."
+        },
+        {
+          "code_id": "TO_QU",
+          "label": "merged with 去清 anchor",
+          "description": "Dominant tone equals the 去·全清 anchor (陰去)."
+        },
+        {
+          "code_id": "TO_RU",
+          "label": "merged with 入清 anchor",
+          "description": "Dominant tone equals the 入·全清 anchor (陰入)."
+        },
+        {
+          "code_id": "INDEP",
+          "label": "independent register tone",
+          "description": "Dominant tone is not any of the four 清-anchors; the cell has its own register tone."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "tone",
+        "diao_in": [
+          "入"
+        ],
+        "qz_in": [
+          "全濁"
+        ]
+      }
+    },
+    {
+      "id": "TONE_16",
+      "name": "入聲次濁調類演變",
+      "domain": "tone",
+      "domain_group": "tone",
+      "description": "中古入聲次濁字在該點的主導調類，按該點自身的平/上/去/入清聲錨點編碼，可區分「濁上歸陰平／歸去／歸上／獨立陽上」與「濁去歸去／歸上／獨立陽去」等結構類型。",
+      "mc_condition": "調∈{入} & 清濁∈{次濁}",
+      "target_slot": "tone",
+      "reflex_metric": "tone_cell",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Compare the cell's dominant tone with the lect's 平/上/去/入 全清 anchors; CANON for voiceless cells matching their own anchor, TO_* for merger with another anchor, INDEP for an independent register tone, MIXED when the top state is <40%.",
+      "codes": [
+        {
+          "code_id": "TO_PING",
+          "label": "merged with 平清 anchor",
+          "description": "Dominant tone equals the 平·全清 anchor (陰平)."
+        },
+        {
+          "code_id": "TO_SHANG",
+          "label": "merged with 上清 anchor",
+          "description": "Dominant tone equals the 上·全清 anchor (陰上)."
+        },
+        {
+          "code_id": "TO_QU",
+          "label": "merged with 去清 anchor",
+          "description": "Dominant tone equals the 去·全清 anchor (陰去)."
+        },
+        {
+          "code_id": "TO_RU",
+          "label": "merged with 入清 anchor",
+          "description": "Dominant tone equals the 入·全清 anchor (陰入)."
+        },
+        {
+          "code_id": "INDEP",
+          "label": "independent register tone",
+          "description": "Dominant tone is not any of the four 清-anchors; the cell has its own register tone."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "tone",
+        "diao_in": [
+          "入"
+        ],
+        "qz_in": [
+          "次濁"
+        ]
+      }
+    },
+    {
+      "id": "TONE_17",
+      "name": "調類數目（聲調庫存）",
+      "domain": "tone",
+      "domain_group": "tone",
+      "description": "該點對立調類的數目（以出現≥3次且≥0.5%的調類標籤計），區分四調、五調、六調標準客家、七調及八調以上系統。",
+      "mc_condition": "全部對齊字音",
+      "target_slot": "tone",
+      "reflex_metric": "tone_inventory",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Count tone labels with n≥max(3, 0.5% of tokens).",
+      "codes": [
+        {
+          "code_id": "T3_OR_LESS",
+          "label": "≤3 tones",
+          "description": "Three or fewer tone categories."
+        },
+        {
+          "code_id": "T4",
+          "label": "4 tones",
+          "description": "Four tone categories."
+        },
+        {
+          "code_id": "T5",
+          "label": "5 tones",
+          "description": "Five tone categories (e.g. Tingzhou)."
+        },
+        {
+          "code_id": "T6",
+          "label": "6 tones",
+          "description": "Six tone categories (standard Hakka)."
+        },
+        {
+          "code_id": "T7",
+          "label": "7 tones",
+          "description": "Seven tone categories."
+        },
+        {
+          "code_id": "T8_PLUS",
+          "label": "≥8 tones",
+          "description": "Eight or more tone categories."
+        }
+      ],
+      "selector": {
+        "table": "tone"
+      }
+    },
+    {
+      "id": "TONE_18",
+      "name": "入聲陰陽分立",
+      "domain": "tone",
+      "domain_group": "tone",
+      "description": "中古入聲全清與全濁的主導調類是否分立，區分陰入/陽入對立、合併及混合。",
+      "mc_condition": "調∈{入}",
+      "target_slot": "tone",
+      "reflex_metric": "tone_split",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Compare the dominant tones of the 全清 and 全濁 cells; SPLIT if different, MERGED if the same, MIXED if either dominant share is <40%.",
+      "codes": [
+        {
+          "code_id": "SPLIT",
+          "label": "split 陰入/陽入",
+          "description": "入·全清 and 入·全濁 have different dominant tones."
+        },
+        {
+          "code_id": "MERGED",
+          "label": "merged",
+          "description": "入·全清 and 入·全濁 share one dominant tone."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "tone",
+        "diao_in": [
+          "入"
+        ]
+      }
+    },
+    {
+      "id": "TONE_19",
+      "name": "去聲陰陽分立",
+      "domain": "tone",
+      "domain_group": "tone",
+      "description": "中古去聲全清與全濁的主導調類是否分立，區分濁去歸去（合併）、獨立陽去及混合。",
+      "mc_condition": "調∈{去}",
+      "target_slot": "tone",
+      "reflex_metric": "tone_split",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Compare the dominant tones of the 全清 and 全濁 cells; SPLIT if different, MERGED if the same, MIXED if either dominant share is <40%.",
+      "codes": [
+        {
+          "code_id": "SPLIT",
+          "label": "split 陰去/陽去",
+          "description": "去·全清 and 去·全濁 have different dominant tones."
+        },
+        {
+          "code_id": "MERGED",
+          "label": "merged",
+          "description": "去·全清 and 去·全濁 share one dominant tone."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "tone",
+        "diao_in": [
+          "去"
+        ]
+      }
+    },
+    {
+      "id": "TONE_20",
+      "name": "上聲陰陽分立",
+      "domain": "tone",
+      "domain_group": "tone",
+      "description": "中古上聲全清與全濁的主導調類是否分立，區分濁上歸陰平/歸去/歸上及獨立陽上。",
+      "mc_condition": "調∈{上}",
+      "target_slot": "tone",
+      "reflex_metric": "tone_split",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Compare the dominant tones of the 全清 and 全濁 cells; SPLIT if different, MERGED if the same, MIXED if either dominant share is <40%.",
+      "codes": [
+        {
+          "code_id": "SPLIT",
+          "label": "split 陰上/陽上",
+          "description": "上·全清 and 上·全濁 have different dominant tones."
+        },
+        {
+          "code_id": "MERGED",
+          "label": "merged",
+          "description": "上·全清 and 上·全濁 share one dominant tone."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "tone",
+        "diao_in": [
+          "上"
+        ]
+      }
+    },
+    {
+      "id": "INIT_01",
+      "name": "並母平聲清化送氣",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古並母（全濁）在平聲的現代反射：送氣清化、不送氣清化、保留濁音或擦化。這是客家話／贛語／畲話最關鍵的全濁清化診斷。",
+      "mc_condition": "聲母∈{並} & 調∈{平} & 非C類",
+      "target_slot": "onset",
+      "reflex_metric": "aspiration",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "ASP",
+          "label": "aspirated obstruent",
+          "description": "Dominant reflex is aspirated (pʰ/tʰ/kʰ/tsʰ/tɕʰ/...)."
+        },
+        {
+          "code_id": "UNASP",
+          "label": "unaspirated obstruent",
+          "description": "Dominant reflex is a voiceless unaspirated obstruent."
+        },
+        {
+          "code_id": "VOICED",
+          "label": "voiced obstruent retained",
+          "description": "Dominant reflex preserves a voiced obstruent (b/d/ɡ/v/z/...)."
+        },
+        {
+          "code_id": "FRIC",
+          "label": "fricative reflex",
+          "description": "Dominant reflex is a fricative (s/ʃ/ɕ/f/h/...)."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the main obstruent classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "並"
+        ],
+        "diao_in": [
+          "平"
+        ],
+        "lei": "nonC"
+      }
+    },
+    {
+      "id": "INIT_02",
+      "name": "並母仄聲清化送氣",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古並母（全濁）在仄聲的現代反射：送氣清化、不送氣清化、保留濁音或擦化。這是客家話／贛語／畲話最關鍵的全濁清化診斷。",
+      "mc_condition": "聲母∈{並} & 調∈{上,去,入} & 非C類",
+      "target_slot": "onset",
+      "reflex_metric": "aspiration",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "ASP",
+          "label": "aspirated obstruent",
+          "description": "Dominant reflex is aspirated (pʰ/tʰ/kʰ/tsʰ/tɕʰ/...)."
+        },
+        {
+          "code_id": "UNASP",
+          "label": "unaspirated obstruent",
+          "description": "Dominant reflex is a voiceless unaspirated obstruent."
+        },
+        {
+          "code_id": "VOICED",
+          "label": "voiced obstruent retained",
+          "description": "Dominant reflex preserves a voiced obstruent (b/d/ɡ/v/z/...)."
+        },
+        {
+          "code_id": "FRIC",
+          "label": "fricative reflex",
+          "description": "Dominant reflex is a fricative (s/ʃ/ɕ/f/h/...)."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the main obstruent classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "並"
+        ],
+        "diao_in": [
+          "上",
+          "去",
+          "入"
+        ],
+        "lei": "nonC"
+      }
+    },
+    {
+      "id": "INIT_03",
+      "name": "定母平聲清化送氣",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古定母（全濁）在平聲的現代反射：送氣清化、不送氣清化、保留濁音或擦化。這是客家話／贛語／畲話最關鍵的全濁清化診斷。",
+      "mc_condition": "聲母∈{定} & 調∈{平}",
+      "target_slot": "onset",
+      "reflex_metric": "aspiration",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "ASP",
+          "label": "aspirated obstruent",
+          "description": "Dominant reflex is aspirated (pʰ/tʰ/kʰ/tsʰ/tɕʰ/...)."
+        },
+        {
+          "code_id": "UNASP",
+          "label": "unaspirated obstruent",
+          "description": "Dominant reflex is a voiceless unaspirated obstruent."
+        },
+        {
+          "code_id": "VOICED",
+          "label": "voiced obstruent retained",
+          "description": "Dominant reflex preserves a voiced obstruent (b/d/ɡ/v/z/...)."
+        },
+        {
+          "code_id": "FRIC",
+          "label": "fricative reflex",
+          "description": "Dominant reflex is a fricative (s/ʃ/ɕ/f/h/...)."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the main obstruent classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "定"
+        ],
+        "diao_in": [
+          "平"
+        ]
+      }
+    },
+    {
+      "id": "INIT_04",
+      "name": "定母仄聲清化送氣",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古定母（全濁）在仄聲的現代反射：送氣清化、不送氣清化、保留濁音或擦化。這是客家話／贛語／畲話最關鍵的全濁清化診斷。",
+      "mc_condition": "聲母∈{定} & 調∈{上,去,入}",
+      "target_slot": "onset",
+      "reflex_metric": "aspiration",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "ASP",
+          "label": "aspirated obstruent",
+          "description": "Dominant reflex is aspirated (pʰ/tʰ/kʰ/tsʰ/tɕʰ/...)."
+        },
+        {
+          "code_id": "UNASP",
+          "label": "unaspirated obstruent",
+          "description": "Dominant reflex is a voiceless unaspirated obstruent."
+        },
+        {
+          "code_id": "VOICED",
+          "label": "voiced obstruent retained",
+          "description": "Dominant reflex preserves a voiced obstruent (b/d/ɡ/v/z/...)."
+        },
+        {
+          "code_id": "FRIC",
+          "label": "fricative reflex",
+          "description": "Dominant reflex is a fricative (s/ʃ/ɕ/f/h/...)."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the main obstruent classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "定"
+        ],
+        "diao_in": [
+          "上",
+          "去",
+          "入"
+        ]
+      }
+    },
+    {
+      "id": "INIT_05",
+      "name": "從母平聲清化送氣",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古從母（全濁）在平聲的現代反射：送氣清化、不送氣清化、保留濁音或擦化。這是客家話／贛語／畲話最關鍵的全濁清化診斷。",
+      "mc_condition": "聲母∈{從} & 調∈{平}",
+      "target_slot": "onset",
+      "reflex_metric": "aspiration",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "ASP",
+          "label": "aspirated obstruent",
+          "description": "Dominant reflex is aspirated (pʰ/tʰ/kʰ/tsʰ/tɕʰ/...)."
+        },
+        {
+          "code_id": "UNASP",
+          "label": "unaspirated obstruent",
+          "description": "Dominant reflex is a voiceless unaspirated obstruent."
+        },
+        {
+          "code_id": "VOICED",
+          "label": "voiced obstruent retained",
+          "description": "Dominant reflex preserves a voiced obstruent (b/d/ɡ/v/z/...)."
+        },
+        {
+          "code_id": "FRIC",
+          "label": "fricative reflex",
+          "description": "Dominant reflex is a fricative (s/ʃ/ɕ/f/h/...)."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the main obstruent classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "從"
+        ],
+        "diao_in": [
+          "平"
+        ]
+      }
+    },
+    {
+      "id": "INIT_06",
+      "name": "從母仄聲清化送氣",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古從母（全濁）在仄聲的現代反射：送氣清化、不送氣清化、保留濁音或擦化。這是客家話／贛語／畲話最關鍵的全濁清化診斷。",
+      "mc_condition": "聲母∈{從} & 調∈{上,去,入}",
+      "target_slot": "onset",
+      "reflex_metric": "aspiration",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "ASP",
+          "label": "aspirated obstruent",
+          "description": "Dominant reflex is aspirated (pʰ/tʰ/kʰ/tsʰ/tɕʰ/...)."
+        },
+        {
+          "code_id": "UNASP",
+          "label": "unaspirated obstruent",
+          "description": "Dominant reflex is a voiceless unaspirated obstruent."
+        },
+        {
+          "code_id": "VOICED",
+          "label": "voiced obstruent retained",
+          "description": "Dominant reflex preserves a voiced obstruent (b/d/ɡ/v/z/...)."
+        },
+        {
+          "code_id": "FRIC",
+          "label": "fricative reflex",
+          "description": "Dominant reflex is a fricative (s/ʃ/ɕ/f/h/...)."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the main obstruent classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "從"
+        ],
+        "diao_in": [
+          "上",
+          "去",
+          "入"
+        ]
+      }
+    },
+    {
+      "id": "INIT_07",
+      "name": "澄母平聲清化送氣",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古澄母（全濁）在平聲的現代反射：送氣清化、不送氣清化、保留濁音或擦化。這是客家話／贛語／畲話最關鍵的全濁清化診斷。",
+      "mc_condition": "聲母∈{澄} & 調∈{平}",
+      "target_slot": "onset",
+      "reflex_metric": "aspiration",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "ASP",
+          "label": "aspirated obstruent",
+          "description": "Dominant reflex is aspirated (pʰ/tʰ/kʰ/tsʰ/tɕʰ/...)."
+        },
+        {
+          "code_id": "UNASP",
+          "label": "unaspirated obstruent",
+          "description": "Dominant reflex is a voiceless unaspirated obstruent."
+        },
+        {
+          "code_id": "VOICED",
+          "label": "voiced obstruent retained",
+          "description": "Dominant reflex preserves a voiced obstruent (b/d/ɡ/v/z/...)."
+        },
+        {
+          "code_id": "FRIC",
+          "label": "fricative reflex",
+          "description": "Dominant reflex is a fricative (s/ʃ/ɕ/f/h/...)."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the main obstruent classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "澄"
+        ],
+        "diao_in": [
+          "平"
+        ]
+      }
+    },
+    {
+      "id": "INIT_08",
+      "name": "澄母仄聲清化送氣",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古澄母（全濁）在仄聲的現代反射：送氣清化、不送氣清化、保留濁音或擦化。這是客家話／贛語／畲話最關鍵的全濁清化診斷。",
+      "mc_condition": "聲母∈{澄} & 調∈{上,去,入}",
+      "target_slot": "onset",
+      "reflex_metric": "aspiration",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "ASP",
+          "label": "aspirated obstruent",
+          "description": "Dominant reflex is aspirated (pʰ/tʰ/kʰ/tsʰ/tɕʰ/...)."
+        },
+        {
+          "code_id": "UNASP",
+          "label": "unaspirated obstruent",
+          "description": "Dominant reflex is a voiceless unaspirated obstruent."
+        },
+        {
+          "code_id": "VOICED",
+          "label": "voiced obstruent retained",
+          "description": "Dominant reflex preserves a voiced obstruent (b/d/ɡ/v/z/...)."
+        },
+        {
+          "code_id": "FRIC",
+          "label": "fricative reflex",
+          "description": "Dominant reflex is a fricative (s/ʃ/ɕ/f/h/...)."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the main obstruent classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "澄"
+        ],
+        "diao_in": [
+          "上",
+          "去",
+          "入"
+        ]
+      }
+    },
+    {
+      "id": "INIT_09",
+      "name": "崇母平聲清化送氣",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古崇母（全濁）在平聲的現代反射：送氣清化、不送氣清化、保留濁音或擦化。這是客家話／贛語／畲話最關鍵的全濁清化診斷。",
+      "mc_condition": "聲母∈{崇} & 調∈{平}",
+      "target_slot": "onset",
+      "reflex_metric": "aspiration",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "ASP",
+          "label": "aspirated obstruent",
+          "description": "Dominant reflex is aspirated (pʰ/tʰ/kʰ/tsʰ/tɕʰ/...)."
+        },
+        {
+          "code_id": "UNASP",
+          "label": "unaspirated obstruent",
+          "description": "Dominant reflex is a voiceless unaspirated obstruent."
+        },
+        {
+          "code_id": "VOICED",
+          "label": "voiced obstruent retained",
+          "description": "Dominant reflex preserves a voiced obstruent (b/d/ɡ/v/z/...)."
+        },
+        {
+          "code_id": "FRIC",
+          "label": "fricative reflex",
+          "description": "Dominant reflex is a fricative (s/ʃ/ɕ/f/h/...)."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the main obstruent classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "崇"
+        ],
+        "diao_in": [
+          "平"
+        ]
+      }
+    },
+    {
+      "id": "INIT_10",
+      "name": "崇母仄聲清化送氣",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古崇母（全濁）在仄聲的現代反射：送氣清化、不送氣清化、保留濁音或擦化。這是客家話／贛語／畲話最關鍵的全濁清化診斷。",
+      "mc_condition": "聲母∈{崇} & 調∈{上,去,入}",
+      "target_slot": "onset",
+      "reflex_metric": "aspiration",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "ASP",
+          "label": "aspirated obstruent",
+          "description": "Dominant reflex is aspirated (pʰ/tʰ/kʰ/tsʰ/tɕʰ/...)."
+        },
+        {
+          "code_id": "UNASP",
+          "label": "unaspirated obstruent",
+          "description": "Dominant reflex is a voiceless unaspirated obstruent."
+        },
+        {
+          "code_id": "VOICED",
+          "label": "voiced obstruent retained",
+          "description": "Dominant reflex preserves a voiced obstruent (b/d/ɡ/v/z/...)."
+        },
+        {
+          "code_id": "FRIC",
+          "label": "fricative reflex",
+          "description": "Dominant reflex is a fricative (s/ʃ/ɕ/f/h/...)."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the main obstruent classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "崇"
+        ],
+        "diao_in": [
+          "上",
+          "去",
+          "入"
+        ]
+      }
+    },
+    {
+      "id": "INIT_11",
+      "name": "船母清化方式",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古船母（全濁齒齦／齶擦音）的現代反射：擦音 s/ʃ、送氣塞擦音、不送氣塞音或保留濁音。",
+      "mc_condition": "聲母∈{船}",
+      "target_slot": "onset",
+      "reflex_metric": "aspiration",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "ASP",
+          "label": "aspirated obstruent",
+          "description": "Dominant reflex is aspirated (pʰ/tʰ/kʰ/tsʰ/tɕʰ/...)."
+        },
+        {
+          "code_id": "UNASP",
+          "label": "unaspirated obstruent",
+          "description": "Dominant reflex is a voiceless unaspirated obstruent."
+        },
+        {
+          "code_id": "VOICED",
+          "label": "voiced obstruent retained",
+          "description": "Dominant reflex preserves a voiced obstruent (b/d/ɡ/v/z/...)."
+        },
+        {
+          "code_id": "FRIC",
+          "label": "fricative reflex",
+          "description": "Dominant reflex is a fricative (s/ʃ/ɕ/f/h/...)."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the main obstruent classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "船"
+        ]
+      }
+    },
+    {
+      "id": "INIT_12",
+      "name": "羣母平聲清化送氣",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古羣母（全濁）在平聲的現代反射：送氣清化、不送氣清化、擦化或保留濁音。",
+      "mc_condition": "聲母∈{羣} & 調∈{平}",
+      "target_slot": "onset",
+      "reflex_metric": "aspiration",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "ASP",
+          "label": "aspirated obstruent",
+          "description": "Dominant reflex is aspirated (pʰ/tʰ/kʰ/tsʰ/tɕʰ/...)."
+        },
+        {
+          "code_id": "UNASP",
+          "label": "unaspirated obstruent",
+          "description": "Dominant reflex is a voiceless unaspirated obstruent."
+        },
+        {
+          "code_id": "VOICED",
+          "label": "voiced obstruent retained",
+          "description": "Dominant reflex preserves a voiced obstruent (b/d/ɡ/v/z/...)."
+        },
+        {
+          "code_id": "FRIC",
+          "label": "fricative reflex",
+          "description": "Dominant reflex is a fricative (s/ʃ/ɕ/f/h/...)."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the main obstruent classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "羣"
+        ],
+        "diao_in": [
+          "平"
+        ]
+      }
+    },
+    {
+      "id": "INIT_13",
+      "name": "羣母仄聲清化送氣",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古羣母（全濁）在仄聲的現代反射：送氣清化、不送氣清化、擦化或保留濁音。",
+      "mc_condition": "聲母∈{羣} & 調∈{上,去,入}",
+      "target_slot": "onset",
+      "reflex_metric": "aspiration",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "ASP",
+          "label": "aspirated obstruent",
+          "description": "Dominant reflex is aspirated (pʰ/tʰ/kʰ/tsʰ/tɕʰ/...)."
+        },
+        {
+          "code_id": "UNASP",
+          "label": "unaspirated obstruent",
+          "description": "Dominant reflex is a voiceless unaspirated obstruent."
+        },
+        {
+          "code_id": "VOICED",
+          "label": "voiced obstruent retained",
+          "description": "Dominant reflex preserves a voiced obstruent (b/d/ɡ/v/z/...)."
+        },
+        {
+          "code_id": "FRIC",
+          "label": "fricative reflex",
+          "description": "Dominant reflex is a fricative (s/ʃ/ɕ/f/h/...)."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the main obstruent classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "羣"
+        ],
+        "diao_in": [
+          "上",
+          "去",
+          "入"
+        ]
+      }
+    },
+    {
+      "id": "INIT_14",
+      "name": "非母（幫三C）輕脣化",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古幫母三等C類（非母）的現代反射：唇齒 f、雙脣 p/pʰ 或擦化。",
+      "mc_condition": "聲母∈{幫} & C類",
+      "target_slot": "onset",
+      "reflex_metric": "labial",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "F",
+          "label": "labiodental f",
+          "description": "Reflex is labiodental [f]."
+        },
+        {
+          "code_id": "V",
+          "label": "labiodental v/ʋ",
+          "description": "Reflex is labiodental [v] or [ʋ]."
+        },
+        {
+          "code_id": "P",
+          "label": "bilabial stop",
+          "description": "Reflex remains bilabial [p]/[pʰ]/[b]."
+        },
+        {
+          "code_id": "M",
+          "label": "bilabial nasal",
+          "description": "Reflex remains bilabial nasal [m]."
+        },
+        {
+          "code_id": "ASP",
+          "label": "aspirated bilabial",
+          "description": "Reflex is aspirated bilabial [pʰ]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the labial classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "幫"
+        ],
+        "lei": "C"
+      }
+    },
+    {
+      "id": "INIT_15",
+      "name": "敷母（滂三C）輕脣化",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古滂母三等C類（敷母）的現代反射：唇齒 f、送氣雙脣 pʰ 或擦化。",
+      "mc_condition": "聲母∈{滂} & C類",
+      "target_slot": "onset",
+      "reflex_metric": "labial",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "F",
+          "label": "labiodental f",
+          "description": "Reflex is labiodental [f]."
+        },
+        {
+          "code_id": "V",
+          "label": "labiodental v/ʋ",
+          "description": "Reflex is labiodental [v] or [ʋ]."
+        },
+        {
+          "code_id": "P",
+          "label": "bilabial stop",
+          "description": "Reflex remains bilabial [p]/[pʰ]/[b]."
+        },
+        {
+          "code_id": "M",
+          "label": "bilabial nasal",
+          "description": "Reflex remains bilabial nasal [m]."
+        },
+        {
+          "code_id": "ASP",
+          "label": "aspirated bilabial",
+          "description": "Reflex is aspirated bilabial [pʰ]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the labial classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "滂"
+        ],
+        "lei": "C"
+      }
+    },
+    {
+      "id": "INIT_16",
+      "name": "奉母（並三C）輕脣化",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古並母三等C類（奉母）的現代反射：唇齒 f/v、送氣雙脣 pʰ 或保留濁音。",
+      "mc_condition": "聲母∈{並} & C類",
+      "target_slot": "onset",
+      "reflex_metric": "labial",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "F",
+          "label": "labiodental f",
+          "description": "Reflex is labiodental [f]."
+        },
+        {
+          "code_id": "V",
+          "label": "labiodental v/ʋ",
+          "description": "Reflex is labiodental [v] or [ʋ]."
+        },
+        {
+          "code_id": "P",
+          "label": "bilabial stop",
+          "description": "Reflex remains bilabial [p]/[pʰ]/[b]."
+        },
+        {
+          "code_id": "M",
+          "label": "bilabial nasal",
+          "description": "Reflex remains bilabial nasal [m]."
+        },
+        {
+          "code_id": "ASP",
+          "label": "aspirated bilabial",
+          "description": "Reflex is aspirated bilabial [pʰ]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the labial classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "並"
+        ],
+        "lei": "C"
+      }
+    },
+    {
+      "id": "INIT_17",
+      "name": "微母（明三C）m/v 演變",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古明母三等C類（微母）的現代反射：雙脣鼻音 m、唇齒 v/ʋ、w 或零聲母。",
+      "mc_condition": "聲母∈{明} & C類",
+      "target_slot": "onset",
+      "reflex_metric": "labial",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "F",
+          "label": "labiodental f",
+          "description": "Reflex is labiodental [f]."
+        },
+        {
+          "code_id": "V",
+          "label": "labiodental v/ʋ",
+          "description": "Reflex is labiodental [v] or [ʋ]."
+        },
+        {
+          "code_id": "P",
+          "label": "bilabial stop",
+          "description": "Reflex remains bilabial [p]/[pʰ]/[b]."
+        },
+        {
+          "code_id": "M",
+          "label": "bilabial nasal",
+          "description": "Reflex remains bilabial nasal [m]."
+        },
+        {
+          "code_id": "ASP",
+          "label": "aspirated bilabial",
+          "description": "Reflex is aspirated bilabial [pʰ]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the labial classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "明"
+        ],
+        "lei": "C"
+      }
+    },
+    {
+      "id": "INIT_18",
+      "name": "泥母一等 n/l 分立",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古泥母一等字的現代聲母：n（與來母分立）、l（泥來合流）或 ŋ。",
+      "mc_condition": "聲母∈{泥} & 等∈{一}",
+      "target_slot": "onset",
+      "reflex_metric": "sonorant",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "N",
+          "label": "alveolar/palatal nasal",
+          "description": "Reflex is [n]/[ɲ]/[ȵ]."
+        },
+        {
+          "code_id": "L",
+          "label": "lateral l",
+          "description": "Reflex is [l]."
+        },
+        {
+          "code_id": "NG",
+          "label": "velar nasal",
+          "description": "Reflex is [ŋ]."
+        },
+        {
+          "code_id": "M",
+          "label": "bilabial nasal",
+          "description": "Reflex is [m]."
+        },
+        {
+          "code_id": "ZERO",
+          "label": "zero / approximant",
+          "description": "Reflex is zero or a glide."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the nasal/lateral classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "泥"
+        ],
+        "deng_in": [
+          "一"
+        ]
+      }
+    },
+    {
+      "id": "INIT_19",
+      "name": "泥/孃母三四等 n/l 分立",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古泥母、孃母三四等字的現代聲母：n/ɲ、l、ŋ 或零聲母。",
+      "mc_condition": "聲母∈{泥,孃} & 等∈{三,四}",
+      "target_slot": "onset",
+      "reflex_metric": "sonorant",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "N",
+          "label": "alveolar/palatal nasal",
+          "description": "Reflex is [n]/[ɲ]/[ȵ]."
+        },
+        {
+          "code_id": "L",
+          "label": "lateral l",
+          "description": "Reflex is [l]."
+        },
+        {
+          "code_id": "NG",
+          "label": "velar nasal",
+          "description": "Reflex is [ŋ]."
+        },
+        {
+          "code_id": "M",
+          "label": "bilabial nasal",
+          "description": "Reflex is [m]."
+        },
+        {
+          "code_id": "ZERO",
+          "label": "zero / approximant",
+          "description": "Reflex is zero or a glide."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the nasal/lateral classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "泥",
+          "孃"
+        ],
+        "deng_in": [
+          "三",
+          "四"
+        ]
+      }
+    },
+    {
+      "id": "INIT_20",
+      "name": "來母三四等 l/t 演變",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古來母三四等字的現代聲母：l、塞音化 t、n 或其他。長汀等汀州片有來母細音塞化。",
+      "mc_condition": "聲母∈{來} & 等∈{三,四}",
+      "target_slot": "onset",
+      "reflex_metric": "sonorant",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "N",
+          "label": "alveolar/palatal nasal",
+          "description": "Reflex is [n]/[ɲ]/[ȵ]."
+        },
+        {
+          "code_id": "L",
+          "label": "lateral l",
+          "description": "Reflex is [l]."
+        },
+        {
+          "code_id": "NG",
+          "label": "velar nasal",
+          "description": "Reflex is [ŋ]."
+        },
+        {
+          "code_id": "M",
+          "label": "bilabial nasal",
+          "description": "Reflex is [m]."
+        },
+        {
+          "code_id": "ZERO",
+          "label": "zero / approximant",
+          "description": "Reflex is zero or a glide."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the nasal/lateral classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "來"
+        ],
+        "deng_in": [
+          "三",
+          "四"
+        ]
+      }
+    },
+    {
+      "id": "INIT_21",
+      "name": "疑母洪音 ŋ/∅",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古疑母一二等字的現代聲母：ŋ、n、零聲母或其他。",
+      "mc_condition": "聲母∈{疑} & 等∈{一,二}",
+      "target_slot": "onset",
+      "reflex_metric": "sonorant",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "N",
+          "label": "alveolar/palatal nasal",
+          "description": "Reflex is [n]/[ɲ]/[ȵ]."
+        },
+        {
+          "code_id": "L",
+          "label": "lateral l",
+          "description": "Reflex is [l]."
+        },
+        {
+          "code_id": "NG",
+          "label": "velar nasal",
+          "description": "Reflex is [ŋ]."
+        },
+        {
+          "code_id": "M",
+          "label": "bilabial nasal",
+          "description": "Reflex is [m]."
+        },
+        {
+          "code_id": "ZERO",
+          "label": "zero / approximant",
+          "description": "Reflex is zero or a glide."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the nasal/lateral classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "疑"
+        ],
+        "deng_in": [
+          "一",
+          "二"
+        ]
+      }
+    },
+    {
+      "id": "INIT_22",
+      "name": "疑母細音 ŋ/ȵ/n/∅",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古疑母三四等字的現代聲母：ŋ、n/ɲ、零聲母或其他。",
+      "mc_condition": "聲母∈{疑} & 等∈{三,四}",
+      "target_slot": "onset",
+      "reflex_metric": "sonorant",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "N",
+          "label": "alveolar/palatal nasal",
+          "description": "Reflex is [n]/[ɲ]/[ȵ]."
+        },
+        {
+          "code_id": "L",
+          "label": "lateral l",
+          "description": "Reflex is [l]."
+        },
+        {
+          "code_id": "NG",
+          "label": "velar nasal",
+          "description": "Reflex is [ŋ]."
+        },
+        {
+          "code_id": "M",
+          "label": "bilabial nasal",
+          "description": "Reflex is [m]."
+        },
+        {
+          "code_id": "ZERO",
+          "label": "zero / approximant",
+          "description": "Reflex is zero or a glide."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the nasal/lateral classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "疑"
+        ],
+        "deng_in": [
+          "三",
+          "四"
+        ]
+      }
+    },
+    {
+      "id": "INIT_23",
+      "name": "知組二等聲母部位",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古知組二等的現代發音部位：捲舌／翹舌、齦、齦後、齶化或其他，用於判定知二／知三與精莊章的合流方向。",
+      "mc_condition": "聲母∈{知,徹,澄} & 等∈{二}",
+      "target_slot": "onset",
+      "reflex_metric": "place",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "LABIAL",
+          "label": "labial",
+          "description": "Labial place (p/pʰ/b/m/f/v)."
+        },
+        {
+          "code_id": "DENTAL",
+          "label": "dental",
+          "description": "Dental place."
+        },
+        {
+          "code_id": "ALVEOLAR",
+          "label": "alveolar",
+          "description": "Alveolar place (ts/s/t/n/l)."
+        },
+        {
+          "code_id": "RETROFLEX",
+          "label": "retroflex",
+          "description": "Retroflex place (ʈʂ/ʂ/ʐ/ɻ)."
+        },
+        {
+          "code_id": "POSTALVEOLAR",
+          "label": "postalveolar",
+          "description": "Postalveolar place (tʃ/ʃ/ʒ)."
+        },
+        {
+          "code_id": "PALATAL",
+          "label": "alveolo-palatal / palatal",
+          "description": "Palatal place (tɕ/ɕ/c/ȶ)."
+        },
+        {
+          "code_id": "VELAR",
+          "label": "velar",
+          "description": "Velar place (k/kʰ/ŋ/x)."
+        },
+        {
+          "code_id": "GLOTTAL",
+          "label": "glottal",
+          "description": "Glottal place (h/ɦ/ʔ)."
+        },
+        {
+          "code_id": "ZERO",
+          "label": "zero onset",
+          "description": "No consonantal onset."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the place inventory."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "知",
+          "徹",
+          "澄"
+        ],
+        "deng_in": [
+          "二"
+        ]
+      }
+    },
+    {
+      "id": "INIT_24",
+      "name": "知組三等聲母部位",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古知組三等的現代發音部位：捲舌／翹舌、齦、齦後、齶化或其他，用於判定知二／知三與精莊章的合流方向。",
+      "mc_condition": "聲母∈{知,徹,澄} & 等∈{三}",
+      "target_slot": "onset",
+      "reflex_metric": "place",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "LABIAL",
+          "label": "labial",
+          "description": "Labial place (p/pʰ/b/m/f/v)."
+        },
+        {
+          "code_id": "DENTAL",
+          "label": "dental",
+          "description": "Dental place."
+        },
+        {
+          "code_id": "ALVEOLAR",
+          "label": "alveolar",
+          "description": "Alveolar place (ts/s/t/n/l)."
+        },
+        {
+          "code_id": "RETROFLEX",
+          "label": "retroflex",
+          "description": "Retroflex place (ʈʂ/ʂ/ʐ/ɻ)."
+        },
+        {
+          "code_id": "POSTALVEOLAR",
+          "label": "postalveolar",
+          "description": "Postalveolar place (tʃ/ʃ/ʒ)."
+        },
+        {
+          "code_id": "PALATAL",
+          "label": "alveolo-palatal / palatal",
+          "description": "Palatal place (tɕ/ɕ/c/ȶ)."
+        },
+        {
+          "code_id": "VELAR",
+          "label": "velar",
+          "description": "Velar place (k/kʰ/ŋ/x)."
+        },
+        {
+          "code_id": "GLOTTAL",
+          "label": "glottal",
+          "description": "Glottal place (h/ɦ/ʔ)."
+        },
+        {
+          "code_id": "ZERO",
+          "label": "zero onset",
+          "description": "No consonantal onset."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the place inventory."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "知",
+          "徹",
+          "澄"
+        ],
+        "deng_in": [
+          "三"
+        ]
+      }
+    },
+    {
+      "id": "INIT_25",
+      "name": "莊組聲母部位",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古莊組（莊初崇生俟）的現代發音部位：捲舌、齦、齦後、齶化或其他，用於判定莊精合流。",
+      "mc_condition": "聲母∈{莊,初,崇,生,俟}",
+      "target_slot": "onset",
+      "reflex_metric": "place",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "LABIAL",
+          "label": "labial",
+          "description": "Labial place (p/pʰ/b/m/f/v)."
+        },
+        {
+          "code_id": "DENTAL",
+          "label": "dental",
+          "description": "Dental place."
+        },
+        {
+          "code_id": "ALVEOLAR",
+          "label": "alveolar",
+          "description": "Alveolar place (ts/s/t/n/l)."
+        },
+        {
+          "code_id": "RETROFLEX",
+          "label": "retroflex",
+          "description": "Retroflex place (ʈʂ/ʂ/ʐ/ɻ)."
+        },
+        {
+          "code_id": "POSTALVEOLAR",
+          "label": "postalveolar",
+          "description": "Postalveolar place (tʃ/ʃ/ʒ)."
+        },
+        {
+          "code_id": "PALATAL",
+          "label": "alveolo-palatal / palatal",
+          "description": "Palatal place (tɕ/ɕ/c/ȶ)."
+        },
+        {
+          "code_id": "VELAR",
+          "label": "velar",
+          "description": "Velar place (k/kʰ/ŋ/x)."
+        },
+        {
+          "code_id": "GLOTTAL",
+          "label": "glottal",
+          "description": "Glottal place (h/ɦ/ʔ)."
+        },
+        {
+          "code_id": "ZERO",
+          "label": "zero onset",
+          "description": "No consonantal onset."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the place inventory."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "莊",
+          "初",
+          "崇",
+          "生",
+          "俟"
+        ]
+      }
+    },
+    {
+      "id": "INIT_26",
+      "name": "章組聲母部位",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古章組（章昌常書船）的現代發音部位：捲舌、齦後、齶化、齦或其他，用於判定章知／章精合流。",
+      "mc_condition": "聲母∈{章,昌,常,書,船}",
+      "target_slot": "onset",
+      "reflex_metric": "place",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "LABIAL",
+          "label": "labial",
+          "description": "Labial place (p/pʰ/b/m/f/v)."
+        },
+        {
+          "code_id": "DENTAL",
+          "label": "dental",
+          "description": "Dental place."
+        },
+        {
+          "code_id": "ALVEOLAR",
+          "label": "alveolar",
+          "description": "Alveolar place (ts/s/t/n/l)."
+        },
+        {
+          "code_id": "RETROFLEX",
+          "label": "retroflex",
+          "description": "Retroflex place (ʈʂ/ʂ/ʐ/ɻ)."
+        },
+        {
+          "code_id": "POSTALVEOLAR",
+          "label": "postalveolar",
+          "description": "Postalveolar place (tʃ/ʃ/ʒ)."
+        },
+        {
+          "code_id": "PALATAL",
+          "label": "alveolo-palatal / palatal",
+          "description": "Palatal place (tɕ/ɕ/c/ȶ)."
+        },
+        {
+          "code_id": "VELAR",
+          "label": "velar",
+          "description": "Velar place (k/kʰ/ŋ/x)."
+        },
+        {
+          "code_id": "GLOTTAL",
+          "label": "glottal",
+          "description": "Glottal place (h/ɦ/ʔ)."
+        },
+        {
+          "code_id": "ZERO",
+          "label": "zero onset",
+          "description": "No consonantal onset."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the place inventory."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "章",
+          "昌",
+          "常",
+          "書",
+          "船"
+        ]
+      }
+    },
+    {
+      "id": "INIT_27",
+      "name": "精組聲母部位",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古精組（精清從心邪）的現代發音部位：齦、齶化、齦後、齒或其他，用於判定精見／精莊合流。",
+      "mc_condition": "聲母∈{精,清,從,心,邪}",
+      "target_slot": "onset",
+      "reflex_metric": "place",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "LABIAL",
+          "label": "labial",
+          "description": "Labial place (p/pʰ/b/m/f/v)."
+        },
+        {
+          "code_id": "DENTAL",
+          "label": "dental",
+          "description": "Dental place."
+        },
+        {
+          "code_id": "ALVEOLAR",
+          "label": "alveolar",
+          "description": "Alveolar place (ts/s/t/n/l)."
+        },
+        {
+          "code_id": "RETROFLEX",
+          "label": "retroflex",
+          "description": "Retroflex place (ʈʂ/ʂ/ʐ/ɻ)."
+        },
+        {
+          "code_id": "POSTALVEOLAR",
+          "label": "postalveolar",
+          "description": "Postalveolar place (tʃ/ʃ/ʒ)."
+        },
+        {
+          "code_id": "PALATAL",
+          "label": "alveolo-palatal / palatal",
+          "description": "Palatal place (tɕ/ɕ/c/ȶ)."
+        },
+        {
+          "code_id": "VELAR",
+          "label": "velar",
+          "description": "Velar place (k/kʰ/ŋ/x)."
+        },
+        {
+          "code_id": "GLOTTAL",
+          "label": "glottal",
+          "description": "Glottal place (h/ɦ/ʔ)."
+        },
+        {
+          "code_id": "ZERO",
+          "label": "zero onset",
+          "description": "No consonantal onset."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the place inventory."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "精",
+          "清",
+          "從",
+          "心",
+          "邪"
+        ]
+      }
+    },
+    {
+      "id": "INIT_28",
+      "name": "見母細音顎化",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古見母三四等細音字的現代反射：保留舌根 k/kʰ、顎化為 tɕ/tɕʰ/c、齦後 tʃ 或擦化。",
+      "mc_condition": "聲母∈{見} & 等∈{三,四}",
+      "target_slot": "onset",
+      "reflex_metric": "velar",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "VELAR",
+          "label": "velar stop retained",
+          "description": "Reflex remains velar (k/kʰ/ɡ)."
+        },
+        {
+          "code_id": "PALATAL",
+          "label": "palatalised",
+          "description": "Reflex is alveolo-palatal/palatal (tɕ/tɕʰ/ɕ/c)."
+        },
+        {
+          "code_id": "POSTALVEOLAR",
+          "label": "postalveolar",
+          "description": "Reflex is postalveolar (tʃ/tʃʰ/ʃ)."
+        },
+        {
+          "code_id": "FRIC",
+          "label": "fricative",
+          "description": "Reflex is a fricative (h/x/f/s)."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the velar/palatal classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "見"
+        ],
+        "deng_in": [
+          "三",
+          "四"
+        ]
+      }
+    },
+    {
+      "id": "INIT_29",
+      "name": "溪母細音顎化",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古溪母三四等細音字的現代反射：保留舌根 k/kʰ、顎化為 tɕ/tɕʰ/c、齦後 tʃ 或擦化。",
+      "mc_condition": "聲母∈{溪} & 等∈{三,四}",
+      "target_slot": "onset",
+      "reflex_metric": "velar",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "VELAR",
+          "label": "velar stop retained",
+          "description": "Reflex remains velar (k/kʰ/ɡ)."
+        },
+        {
+          "code_id": "PALATAL",
+          "label": "palatalised",
+          "description": "Reflex is alveolo-palatal/palatal (tɕ/tɕʰ/ɕ/c)."
+        },
+        {
+          "code_id": "POSTALVEOLAR",
+          "label": "postalveolar",
+          "description": "Reflex is postalveolar (tʃ/tʃʰ/ʃ)."
+        },
+        {
+          "code_id": "FRIC",
+          "label": "fricative",
+          "description": "Reflex is a fricative (h/x/f/s)."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the velar/palatal classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "溪"
+        ],
+        "deng_in": [
+          "三",
+          "四"
+        ]
+      }
+    },
+    {
+      "id": "INIT_30",
+      "name": "羣母細音顎化",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古羣母三四等細音字的現代反射：保留舌根 k/kʰ、顎化為 tɕ/tɕʰ/c、齦後 tʃ 或擦化。",
+      "mc_condition": "聲母∈{羣} & 等∈{三,四}",
+      "target_slot": "onset",
+      "reflex_metric": "velar",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "VELAR",
+          "label": "velar stop retained",
+          "description": "Reflex remains velar (k/kʰ/ɡ)."
+        },
+        {
+          "code_id": "PALATAL",
+          "label": "palatalised",
+          "description": "Reflex is alveolo-palatal/palatal (tɕ/tɕʰ/ɕ/c)."
+        },
+        {
+          "code_id": "POSTALVEOLAR",
+          "label": "postalveolar",
+          "description": "Reflex is postalveolar (tʃ/tʃʰ/ʃ)."
+        },
+        {
+          "code_id": "FRIC",
+          "label": "fricative",
+          "description": "Reflex is a fricative (h/x/f/s)."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the velar/palatal classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "羣"
+        ],
+        "deng_in": [
+          "三",
+          "四"
+        ]
+      }
+    },
+    {
+      "id": "INIT_31",
+      "name": "曉母合口 f/v 化",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古曉母合口字的現代反射：唇齒 f/v、喉擦 h/x 或舌根塞音 k。",
+      "mc_condition": "聲母∈{曉} & 呼∈{合}",
+      "target_slot": "onset",
+      "reflex_metric": "fricative_labial",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "F",
+          "label": "labiodental f",
+          "description": "Reflex is [f]."
+        },
+        {
+          "code_id": "V",
+          "label": "labiodental v/ʋ",
+          "description": "Reflex is [v]/[ʋ]."
+        },
+        {
+          "code_id": "H",
+          "label": "laryngeal fricative",
+          "description": "Reflex is [h]/[x]/[ɦ]."
+        },
+        {
+          "code_id": "K",
+          "label": "velar stop",
+          "description": "Reflex is velar [k]/[kʰ]/[ɡ]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the expected classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "曉"
+        ],
+        "hu_in": [
+          "合"
+        ]
+      }
+    },
+    {
+      "id": "INIT_32",
+      "name": "匣母合口 f/v 化",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古匣母合口字的現代反射：唇齒 f/v、喉擦 h/x 或舌根塞音 k。",
+      "mc_condition": "聲母∈{匣} & 呼∈{合}",
+      "target_slot": "onset",
+      "reflex_metric": "fricative_labial",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "F",
+          "label": "labiodental f",
+          "description": "Reflex is [f]."
+        },
+        {
+          "code_id": "V",
+          "label": "labiodental v/ʋ",
+          "description": "Reflex is [v]/[ʋ]."
+        },
+        {
+          "code_id": "H",
+          "label": "laryngeal fricative",
+          "description": "Reflex is [h]/[x]/[ɦ]."
+        },
+        {
+          "code_id": "K",
+          "label": "velar stop",
+          "description": "Reflex is velar [k]/[kʰ]/[ɡ]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the expected classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "匣"
+        ],
+        "hu_in": [
+          "合"
+        ]
+      }
+    },
+    {
+      "id": "INIT_33",
+      "name": "日母三四等 Reflex",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古日母三四等字的現代聲母：ŋ、n/ɲ、零聲母、濁擦/擦音或舌面音。",
+      "mc_condition": "聲母∈{日} & 等∈{三,四}",
+      "target_slot": "onset",
+      "reflex_metric": "ri",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "NG",
+          "label": "velar nasal",
+          "description": "Reflex is [ŋ]."
+        },
+        {
+          "code_id": "N",
+          "label": "alveolar/palatal nasal",
+          "description": "Reflex is [n]/[ɲ]."
+        },
+        {
+          "code_id": "ZERO",
+          "label": "zero / glide",
+          "description": "Reflex is zero or a glide."
+        },
+        {
+          "code_id": "FRIC",
+          "label": "fricative/affricate",
+          "description": "Reflex is [ʐ]/[ʒ]/[z]/[s] or similar."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the main 日母 classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "日"
+        ],
+        "deng_in": [
+          "三",
+          "四"
+        ]
+      }
+    },
+    {
+      "id": "INIT_34",
+      "name": "影母合口三等 v/∅/w",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古影母合口三等字的現代聲母：唇齒 v/ʋ、零聲母、w 或 j。",
+      "mc_condition": "聲母∈{影} & 呼∈{合} & 等∈{三}",
+      "target_slot": "onset",
+      "reflex_metric": "ying",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "V",
+          "label": "labiodental v/ʋ",
+          "description": "Reflex is [v]/[ʋ]."
+        },
+        {
+          "code_id": "ZERO",
+          "label": "zero onset",
+          "description": "Reflex has no consonantal onset."
+        },
+        {
+          "code_id": "W",
+          "label": "labial glide w",
+          "description": "Reflex is [w]."
+        },
+        {
+          "code_id": "J",
+          "label": "palatal glide j",
+          "description": "Reflex is [j]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the glide classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "影"
+        ],
+        "hu_in": [
+          "合"
+        ],
+        "deng_in": [
+          "三"
+        ]
+      }
+    },
+    {
+      "id": "INIT_35",
+      "name": "云母合口三等 v/∅/w",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古云母合口三等字的現代聲母：唇齒 v/ʋ、零聲母、w 或 j。",
+      "mc_condition": "聲母∈{云} & 呼∈{合} & 等∈{三}",
+      "target_slot": "onset",
+      "reflex_metric": "ying",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "V",
+          "label": "labiodental v/ʋ",
+          "description": "Reflex is [v]/[ʋ]."
+        },
+        {
+          "code_id": "ZERO",
+          "label": "zero onset",
+          "description": "Reflex has no consonantal onset."
+        },
+        {
+          "code_id": "W",
+          "label": "labial glide w",
+          "description": "Reflex is [w]."
+        },
+        {
+          "code_id": "J",
+          "label": "palatal glide j",
+          "description": "Reflex is [j]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the glide classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "云"
+        ],
+        "hu_in": [
+          "合"
+        ],
+        "deng_in": [
+          "三"
+        ]
+      }
+    },
+    {
+      "id": "INIT_36",
+      "name": "以母合口三等 v/∅/w",
+      "domain": "initial",
+      "domain_group": "initial",
+      "description": "中古以母合口三等字的現代聲母：唇齒 v/ʋ、零聲母、w 或 j。",
+      "mc_condition": "聲母∈{以} & 呼∈{合} & 等∈{三}",
+      "target_slot": "onset",
+      "reflex_metric": "ying",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "V",
+          "label": "labiodental v/ʋ",
+          "description": "Reflex is [v]/[ʋ]."
+        },
+        {
+          "code_id": "ZERO",
+          "label": "zero onset",
+          "description": "Reflex has no consonantal onset."
+        },
+        {
+          "code_id": "W",
+          "label": "labial glide w",
+          "description": "Reflex is [w]."
+        },
+        {
+          "code_id": "J",
+          "label": "palatal glide j",
+          "description": "Reflex is [j]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other reflex",
+          "description": "A reflex outside the glide classes."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "initial",
+        "mu_in": [
+          "以"
+        ],
+        "hu_in": [
+          "合"
+        ],
+        "deng_in": [
+          "三"
+        ]
+      }
+    },
+    {
+      "id": "FIN_01",
+      "name": "遇攝一等（模）u/ou/o/y",
+      "domain": "final",
+      "domain_group": "final_and_coda",
+      "description": "中古遇攝一等開、合、字的韻母主元音／介音反射，按離散元音類別編碼，避免用作者拼寫逐字比較。",
+      "mc_condition": "攝∈{遇} & 等∈{一} & 調∈{平,上,去} & 呼∈{開,合,∅}",
+      "target_slot": "rhyme",
+      "reflex_metric": "final_shape",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Map each observed rhyme shape to a discrete vowel class; MIXED if the top class is <40%.",
+      "codes": [
+        {
+          "code_id": "U",
+          "label": "u",
+          "description": "Rhyme is [u]."
+        },
+        {
+          "code_id": "OU",
+          "label": "ou/eu",
+          "description": "Rhyme is a mid-back diphthong."
+        },
+        {
+          "code_id": "O",
+          "label": "o/ɔ",
+          "description": "Rhyme is mid/open back [o]/[ɔ]."
+        },
+        {
+          "code_id": "Y",
+          "label": "y/ø",
+          "description": "Rhyme is front rounded."
+        },
+        {
+          "code_id": "I",
+          "label": "i/ɿ",
+          "description": "Rhyme is a front/apical vowel."
+        },
+        {
+          "code_id": "SYL",
+          "label": "syllabic nasal",
+          "description": "Rhyme is a syllabic nasal (e.g. 五 ŋ̍)."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other",
+          "description": "Other reflex."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "final",
+        "she_in": [
+          "遇"
+        ],
+        "deng_in": [
+          "一"
+        ],
+        "diao_in": [
+          "平",
+          "上",
+          "去"
+        ],
+        "hu_in": [
+          "開",
+          "合",
+          ""
+        ]
+      },
+      "shape_classes": {
+        "U": [
+          "u"
+        ],
+        "OU": [
+          "ou",
+          "eu",
+          "ɔu"
+        ],
+        "O": [
+          "o",
+          "ɔ"
+        ],
+        "Y": [
+          "y",
+          "ø"
+        ],
+        "I": [
+          "i",
+          "ɿ"
+        ],
+        "SYL": [
+          "SYL"
+        ]
+      }
+    },
+    {
+      "id": "FIN_02",
+      "name": "遇攝三等（魚虞）u/iu/i/y",
+      "domain": "final",
+      "domain_group": "final_and_coda",
+      "description": "中古遇攝三等開、合、字的韻母主元音／介音反射，按離散元音類別編碼，避免用作者拼寫逐字比較。",
+      "mc_condition": "攝∈{遇} & 等∈{三} & 調∈{平,上,去} & 呼∈{開,合,∅}",
+      "target_slot": "rhyme",
+      "reflex_metric": "final_shape",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Map each observed rhyme shape to a discrete vowel class; MIXED if the top class is <40%.",
+      "codes": [
+        {
+          "code_id": "U",
+          "label": "u",
+          "description": "Rhyme is [u]."
+        },
+        {
+          "code_id": "IU",
+          "label": "iu",
+          "description": "Rhyme is [iu]."
+        },
+        {
+          "code_id": "I",
+          "label": "i/ɿ",
+          "description": "Rhyme is [i]/[ɿ]."
+        },
+        {
+          "code_id": "Y",
+          "label": "y/ø",
+          "description": "Rhyme is front rounded."
+        },
+        {
+          "code_id": "OU",
+          "label": "ou/eu",
+          "description": "Rhyme is a mid-back diphthong."
+        },
+        {
+          "code_id": "SYL",
+          "label": "syllabic nasal",
+          "description": "Rhyme is a syllabic nasal."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other",
+          "description": "Other reflex."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "final",
+        "she_in": [
+          "遇"
+        ],
+        "deng_in": [
+          "三"
+        ],
+        "diao_in": [
+          "平",
+          "上",
+          "去"
+        ],
+        "hu_in": [
+          "開",
+          "合",
+          ""
+        ]
+      },
+      "shape_classes": {
+        "U": [
+          "u"
+        ],
+        "IU": [
+          "iu",
+          "ieu",
+          "iou"
+        ],
+        "I": [
+          "i",
+          "ɿ"
+        ],
+        "Y": [
+          "y",
+          "ø"
+        ],
+        "OU": [
+          "ou",
+          "eu"
+        ],
+        "SYL": [
+          "SYL"
+        ]
+      }
+    },
+    {
+      "id": "FIN_03",
+      "name": "止攝開口精組 apical vowel",
+      "domain": "final",
+      "domain_group": "final_and_coda",
+      "description": "中古止攝三等開、字的韻母主元音／介音反射，按離散元音類別編碼，避免用作者拼寫逐字比較。",
+      "mc_condition": "攝∈{止} & 等∈{三} & 調∈{平,上,去} & 呼∈{開,∅} & 聲母∈{精,清,從,心,邪}",
+      "target_slot": "rhyme",
+      "reflex_metric": "final_shape",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Map each observed rhyme shape to a discrete vowel class; MIXED if the top class is <40%.",
+      "codes": [
+        {
+          "code_id": "APICAL",
+          "label": "apical ɿ/ʅ",
+          "description": "Rhyme is an apical vowel."
+        },
+        {
+          "code_id": "I",
+          "label": "i",
+          "description": "Rhyme is [i]."
+        },
+        {
+          "code_id": "EI",
+          "label": "ei/e",
+          "description": "Rhyme is a mid front vowel/diphthong."
+        },
+        {
+          "code_id": "AI",
+          "label": "ai",
+          "description": "Rhyme is [ai]."
+        },
+        {
+          "code_id": "U",
+          "label": "u",
+          "description": "Rhyme is [u]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other",
+          "description": "Other reflex."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "final",
+        "she_in": [
+          "止"
+        ],
+        "deng_in": [
+          "三"
+        ],
+        "diao_in": [
+          "平",
+          "上",
+          "去"
+        ],
+        "hu_in": [
+          "開",
+          ""
+        ],
+        "mu_in": [
+          "精",
+          "清",
+          "從",
+          "心",
+          "邪"
+        ]
+      },
+      "shape_classes": {
+        "APICAL": [
+          "ɿ",
+          "ɿi",
+          "ɿe",
+          "ɿu",
+          "ʅ",
+          "ʅi"
+        ],
+        "I": [
+          "i",
+          "ie"
+        ],
+        "EI": [
+          "ei",
+          "e",
+          "ɛ"
+        ],
+        "AI": [
+          "ai"
+        ],
+        "U": [
+          "u"
+        ]
+      }
+    },
+    {
+      "id": "FIN_04",
+      "name": "止攝開口知章組 apical/retroflex",
+      "domain": "final",
+      "domain_group": "final_and_coda",
+      "description": "中古止攝三等開、字的韻母主元音／介音反射，按離散元音類別編碼，避免用作者拼寫逐字比較。",
+      "mc_condition": "攝∈{止} & 等∈{三} & 調∈{平,上,去} & 呼∈{開,∅} & 聲母∈{知,徹,澄,莊,初,崇,生,章,昌,常,書,船,日}",
+      "target_slot": "rhyme",
+      "reflex_metric": "final_shape",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Map each observed rhyme shape to a discrete vowel class; MIXED if the top class is <40%.",
+      "codes": [
+        {
+          "code_id": "APICAL",
+          "label": "apical ɿ/ʅ",
+          "description": "Rhyme is an apical vowel."
+        },
+        {
+          "code_id": "I",
+          "label": "i",
+          "description": "Rhyme is [i]."
+        },
+        {
+          "code_id": "EI",
+          "label": "ei/e",
+          "description": "Rhyme is a mid front vowel/diphthong."
+        },
+        {
+          "code_id": "AI",
+          "label": "ai",
+          "description": "Rhyme is [ai]."
+        },
+        {
+          "code_id": "U",
+          "label": "u",
+          "description": "Rhyme is [u]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other",
+          "description": "Other reflex."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "final",
+        "she_in": [
+          "止"
+        ],
+        "deng_in": [
+          "三"
+        ],
+        "diao_in": [
+          "平",
+          "上",
+          "去"
+        ],
+        "hu_in": [
+          "開",
+          ""
+        ],
+        "mu_in": [
+          "知",
+          "徹",
+          "澄",
+          "莊",
+          "初",
+          "崇",
+          "生",
+          "章",
+          "昌",
+          "常",
+          "書",
+          "船",
+          "日"
+        ]
+      },
+      "shape_classes": {
+        "APICAL": [
+          "ɿ",
+          "ɿi",
+          "ɿe",
+          "ʅ",
+          "ʅi"
+        ],
+        "I": [
+          "i",
+          "ie"
+        ],
+        "EI": [
+          "ei",
+          "e",
+          "ɛ"
+        ],
+        "AI": [
+          "ai"
+        ],
+        "U": [
+          "u"
+        ]
+      }
+    },
+    {
+      "id": "FIN_05",
+      "name": "蟹攝一等開口 ai/oi/a",
+      "domain": "final",
+      "domain_group": "final_and_coda",
+      "description": "中古蟹攝一等開、字的韻母主元音／介音反射，按離散元音類別編碼，避免用作者拼寫逐字比較。",
+      "mc_condition": "攝∈{蟹} & 等∈{一} & 調∈{平,上,去} & 呼∈{開,∅}",
+      "target_slot": "rhyme",
+      "reflex_metric": "final_shape",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Map each observed rhyme shape to a discrete vowel class; MIXED if the top class is <40%.",
+      "codes": [
+        {
+          "code_id": "AI",
+          "label": "ai",
+          "description": "Rhyme is [ai]."
+        },
+        {
+          "code_id": "OI",
+          "label": "oi/ɔi",
+          "description": "Rhyme is [oi]/[ɔi]."
+        },
+        {
+          "code_id": "A",
+          "label": "a",
+          "description": "Rhyme is [a]."
+        },
+        {
+          "code_id": "EI",
+          "label": "ei",
+          "description": "Rhyme is [ei]."
+        },
+        {
+          "code_id": "E",
+          "label": "e/ɛ",
+          "description": "Rhyme is [e]/[ɛ]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other",
+          "description": "Other reflex."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "final",
+        "she_in": [
+          "蟹"
+        ],
+        "deng_in": [
+          "一"
+        ],
+        "diao_in": [
+          "平",
+          "上",
+          "去"
+        ],
+        "hu_in": [
+          "開",
+          ""
+        ]
+      },
+      "shape_classes": {
+        "AI": [
+          "ai"
+        ],
+        "OI": [
+          "oi",
+          "ɔi"
+        ],
+        "A": [
+          "a"
+        ],
+        "EI": [
+          "ei",
+          "ɛi"
+        ],
+        "E": [
+          "e",
+          "ɛ"
+        ]
+      }
+    },
+    {
+      "id": "FIN_06",
+      "name": "蟹攝一等合口 oi/ui/ai",
+      "domain": "final",
+      "domain_group": "final_and_coda",
+      "description": "中古蟹攝一等合字的韻母主元音／介音反射，按離散元音類別編碼，避免用作者拼寫逐字比較。",
+      "mc_condition": "攝∈{蟹} & 等∈{一} & 調∈{平,上,去} & 呼∈{合}",
+      "target_slot": "rhyme",
+      "reflex_metric": "final_shape",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Map each observed rhyme shape to a discrete vowel class; MIXED if the top class is <40%.",
+      "codes": [
+        {
+          "code_id": "OI",
+          "label": "oi/ɔi",
+          "description": "Rhyme is [oi]/[ɔi]."
+        },
+        {
+          "code_id": "UI",
+          "label": "ui/uei",
+          "description": "Rhyme is [ui]/[uei]."
+        },
+        {
+          "code_id": "AI",
+          "label": "ai/uai",
+          "description": "Rhyme is [ai]/[uai]."
+        },
+        {
+          "code_id": "EI",
+          "label": "ei/e",
+          "description": "Rhyme is [ei]/[e]."
+        },
+        {
+          "code_id": "UE",
+          "label": "ue/ua",
+          "description": "Rhyme is [ue]/[ua]."
+        },
+        {
+          "code_id": "I",
+          "label": "i",
+          "description": "Rhyme is [i]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other",
+          "description": "Other reflex."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "final",
+        "she_in": [
+          "蟹"
+        ],
+        "deng_in": [
+          "一"
+        ],
+        "diao_in": [
+          "平",
+          "上",
+          "去"
+        ],
+        "hu_in": [
+          "合"
+        ]
+      },
+      "shape_classes": {
+        "OI": [
+          "oi",
+          "ɔi",
+          "uɔi",
+          "uoi"
+        ],
+        "UI": [
+          "ui",
+          "uei"
+        ],
+        "AI": [
+          "ai",
+          "uai"
+        ],
+        "EI": [
+          "ei",
+          "ɛi",
+          "e",
+          "ɛ"
+        ],
+        "UE": [
+          "ue",
+          "ua"
+        ],
+        "I": [
+          "i"
+        ]
+      }
+    },
+    {
+      "id": "FIN_07",
+      "name": "山攝三四等開口 -i- 介音",
+      "domain": "final",
+      "domain_group": "final_and_coda",
+      "description": "中古山攝三/四等開、字的韻母主元音／介音反射，按離散元音類別編碼，避免用作者拼寫逐字比較。",
+      "mc_condition": "攝∈{山} & 等∈{三,四} & 調∈{平,上,去} & 呼∈{開,∅}",
+      "target_slot": "rhyme",
+      "reflex_metric": "final_shape",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Map each observed rhyme shape to a discrete vowel class; MIXED if the top class is <40%.",
+      "codes": [
+        {
+          "code_id": "IEN",
+          "label": "ien",
+          "description": "Rhyme is [ien]/[iɛn]."
+        },
+        {
+          "code_id": "IAN",
+          "label": "ian",
+          "description": "Rhyme is [ian]."
+        },
+        {
+          "code_id": "EN",
+          "label": "en",
+          "description": "Rhyme is [en] (medial lost)."
+        },
+        {
+          "code_id": "AN",
+          "label": "an",
+          "description": "Rhyme is [an]."
+        },
+        {
+          "code_id": "IN",
+          "label": "in",
+          "description": "Rhyme is [in]."
+        },
+        {
+          "code_id": "YEN",
+          "label": "yen",
+          "description": "Rhyme is front rounded."
+        },
+        {
+          "code_id": "ING",
+          "label": "iŋ",
+          "description": "Rhyme is [iŋ] (Tingzhou -n > -ŋ)."
+        },
+        {
+          "code_id": "IENG",
+          "label": "ieŋ",
+          "description": "Rhyme is [ieŋ]."
+        },
+        {
+          "code_id": "ANG",
+          "label": "aŋ",
+          "description": "Rhyme is [aŋ]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other",
+          "description": "Other reflex."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "final",
+        "she_in": [
+          "山"
+        ],
+        "deng_in": [
+          "三",
+          "四"
+        ],
+        "diao_in": [
+          "平",
+          "上",
+          "去"
+        ],
+        "hu_in": [
+          "開",
+          ""
+        ]
+      },
+      "shape_classes": {
+        "IEN": [
+          "ien",
+          "iɛn",
+          "ie~",
+          "i~"
+        ],
+        "IAN": [
+          "ian",
+          "ia~"
+        ],
+        "EN": [
+          "en",
+          "ɛn",
+          "e~",
+          "eŋ"
+        ],
+        "AN": [
+          "an",
+          "a~"
+        ],
+        "IN": [
+          "in",
+          "i~"
+        ],
+        "YEN": [
+          "yen",
+          "yɛn",
+          "ye~"
+        ],
+        "ING": [
+          "iŋ"
+        ],
+        "IENG": [
+          "ieŋ",
+          "iɛŋ"
+        ],
+        "ANG": [
+          "aŋ"
+        ]
+      }
+    },
+    {
+      "id": "FIN_08",
+      "name": "效攝一等 au/ou/ɔ",
+      "domain": "final",
+      "domain_group": "final_and_coda",
+      "description": "中古效攝一等開、字的韻母主元音／介音反射，按離散元音類別編碼，避免用作者拼寫逐字比較。",
+      "mc_condition": "攝∈{效} & 等∈{一} & 調∈{平,上,去} & 呼∈{開,∅}",
+      "target_slot": "rhyme",
+      "reflex_metric": "final_shape",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Map each observed rhyme shape to a discrete vowel class; MIXED if the top class is <40%.",
+      "codes": [
+        {
+          "code_id": "AU",
+          "label": "au",
+          "description": "Rhyme is [au]."
+        },
+        {
+          "code_id": "OU",
+          "label": "ou/eu",
+          "description": "Rhyme is [ou]/[eu]."
+        },
+        {
+          "code_id": "O",
+          "label": "o",
+          "description": "Rhyme is [o]."
+        },
+        {
+          "code_id": "Ɔ",
+          "label": "ɔ",
+          "description": "Rhyme is [ɔ]."
+        },
+        {
+          "code_id": "A",
+          "label": "a",
+          "description": "Rhyme is [a]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other",
+          "description": "Other reflex."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "final",
+        "she_in": [
+          "效"
+        ],
+        "deng_in": [
+          "一"
+        ],
+        "diao_in": [
+          "平",
+          "上",
+          "去"
+        ],
+        "hu_in": [
+          "開",
+          ""
+        ]
+      },
+      "shape_classes": {
+        "AU": [
+          "au",
+          "ao",
+          "aɔ",
+          "ɔo"
+        ],
+        "OU": [
+          "ou",
+          "eu",
+          "ɔu",
+          "əu"
+        ],
+        "O": [
+          "o"
+        ],
+        "Ɔ": [
+          "ɔ"
+        ],
+        "A": [
+          "a"
+        ]
+      }
+    },
+    {
+      "id": "FIN_09",
+      "name": "效攝三四等 iau/iɔ/iu",
+      "domain": "final",
+      "domain_group": "final_and_coda",
+      "description": "中古效攝三/四等開、字的韻母主元音／介音反射，按離散元音類別編碼，避免用作者拼寫逐字比較。",
+      "mc_condition": "攝∈{效} & 等∈{三,四} & 調∈{平,上,去} & 呼∈{開,∅}",
+      "target_slot": "rhyme",
+      "reflex_metric": "final_shape",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Map each observed rhyme shape to a discrete vowel class; MIXED if the top class is <40%.",
+      "codes": [
+        {
+          "code_id": "IAU",
+          "label": "iau",
+          "description": "Rhyme is [iau]."
+        },
+        {
+          "code_id": "IO",
+          "label": "io/iɔ",
+          "description": "Rhyme is [io]/[iɔ]."
+        },
+        {
+          "code_id": "IU",
+          "label": "iu",
+          "description": "Rhyme is [iu]."
+        },
+        {
+          "code_id": "AU",
+          "label": "au",
+          "description": "Rhyme is [au]."
+        },
+        {
+          "code_id": "OU",
+          "label": "ou",
+          "description": "Rhyme is [ou]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other",
+          "description": "Other reflex."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "final",
+        "she_in": [
+          "效"
+        ],
+        "deng_in": [
+          "三",
+          "四"
+        ],
+        "diao_in": [
+          "平",
+          "上",
+          "去"
+        ],
+        "hu_in": [
+          "開",
+          ""
+        ]
+      },
+      "shape_classes": {
+        "IAU": [
+          "iau",
+          "iao",
+          "iaɔ",
+          "ieu"
+        ],
+        "IO": [
+          "io",
+          "iɔ"
+        ],
+        "IU": [
+          "iu"
+        ],
+        "AU": [
+          "au",
+          "ao"
+        ],
+        "OU": [
+          "ou"
+        ]
+      }
+    },
+    {
+      "id": "FIN_10",
+      "name": "流攝一等 eu/iu/ou",
+      "domain": "final",
+      "domain_group": "final_and_coda",
+      "description": "中古流攝一等開、字的韻母主元音／介音反射，按離散元音類別編碼，避免用作者拼寫逐字比較。",
+      "mc_condition": "攝∈{流} & 等∈{一} & 調∈{平,上,去} & 呼∈{開,∅}",
+      "target_slot": "rhyme",
+      "reflex_metric": "final_shape",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Map each observed rhyme shape to a discrete vowel class; MIXED if the top class is <40%.",
+      "codes": [
+        {
+          "code_id": "EU",
+          "label": "eu/ɛu/ieu",
+          "description": "Rhyme is a mid front/central diphthong."
+        },
+        {
+          "code_id": "IU",
+          "label": "iu",
+          "description": "Rhyme is [iu]."
+        },
+        {
+          "code_id": "OU",
+          "label": "ou",
+          "description": "Rhyme is [ou]."
+        },
+        {
+          "code_id": "AU",
+          "label": "au",
+          "description": "Rhyme is [au]."
+        },
+        {
+          "code_id": "U",
+          "label": "u",
+          "description": "Rhyme is [u]."
+        },
+        {
+          "code_id": "E",
+          "label": "e/ɛ",
+          "description": "Rhyme is [e]/[ɛ]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other",
+          "description": "Other reflex."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "final",
+        "she_in": [
+          "流"
+        ],
+        "deng_in": [
+          "一"
+        ],
+        "diao_in": [
+          "平",
+          "上",
+          "去"
+        ],
+        "hu_in": [
+          "開",
+          ""
+        ]
+      },
+      "shape_classes": {
+        "EU": [
+          "eu",
+          "ɛu",
+          "eɯ",
+          "ieu",
+          "iou"
+        ],
+        "IU": [
+          "iu"
+        ],
+        "OU": [
+          "ou",
+          "əu"
+        ],
+        "AU": [
+          "au"
+        ],
+        "U": [
+          "u"
+        ],
+        "E": [
+          "e",
+          "ɛ"
+        ]
+      }
+    },
+    {
+      "id": "FIN_11",
+      "name": "流攝三等 iu/u",
+      "domain": "final",
+      "domain_group": "final_and_coda",
+      "description": "中古流攝三等開、字的韻母主元音／介音反射，按離散元音類別編碼，避免用作者拼寫逐字比較。",
+      "mc_condition": "攝∈{流} & 等∈{三} & 調∈{平,上,去} & 呼∈{開,∅}",
+      "target_slot": "rhyme",
+      "reflex_metric": "final_shape",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Map each observed rhyme shape to a discrete vowel class; MIXED if the top class is <40%.",
+      "codes": [
+        {
+          "code_id": "IU",
+          "label": "iu",
+          "description": "Rhyme is [iu]."
+        },
+        {
+          "code_id": "U",
+          "label": "u",
+          "description": "Rhyme is [u]."
+        },
+        {
+          "code_id": "EU",
+          "label": "eu",
+          "description": "Rhyme is [eu]."
+        },
+        {
+          "code_id": "OU",
+          "label": "ou",
+          "description": "Rhyme is [ou]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other",
+          "description": "Other reflex."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "final",
+        "she_in": [
+          "流"
+        ],
+        "deng_in": [
+          "三"
+        ],
+        "diao_in": [
+          "平",
+          "上",
+          "去"
+        ],
+        "hu_in": [
+          "開",
+          ""
+        ]
+      },
+      "shape_classes": {
+        "IU": [
+          "iu",
+          "ieu",
+          "iou"
+        ],
+        "U": [
+          "u"
+        ],
+        "EU": [
+          "eu",
+          "ɛu"
+        ],
+        "OU": [
+          "ou"
+        ]
+      }
+    },
+    {
+      "id": "FIN_12",
+      "name": "梗攝二三等 aŋ/iaŋ vs en/in",
+      "domain": "final",
+      "domain_group": "final_and_coda",
+      "description": "中古梗攝二/三等開、字的韻母主元音／介音反射，按離散元音類別編碼，避免用作者拼寫逐字比較。",
+      "mc_condition": "攝∈{梗} & 等∈{二,三} & 調∈{平,上,去} & 呼∈{開,∅}",
+      "target_slot": "rhyme",
+      "reflex_metric": "final_shape",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Map each observed rhyme shape to a discrete vowel class; MIXED if the top class is <40%.",
+      "codes": [
+        {
+          "code_id": "ANG",
+          "label": "aŋ",
+          "description": "Colloquial [aŋ]."
+        },
+        {
+          "code_id": "IANG",
+          "label": "iaŋ",
+          "description": "Colloquial [iaŋ]."
+        },
+        {
+          "code_id": "EN",
+          "label": "en",
+          "description": "Literary [en]."
+        },
+        {
+          "code_id": "IN",
+          "label": "in",
+          "description": "Literary [in]."
+        },
+        {
+          "code_id": "A",
+          "label": "a/ia",
+          "description": "Open [a]/[ia]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other",
+          "description": "Other reflex."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "final",
+        "she_in": [
+          "梗"
+        ],
+        "deng_in": [
+          "二",
+          "三"
+        ],
+        "diao_in": [
+          "平",
+          "上",
+          "去"
+        ],
+        "hu_in": [
+          "開",
+          ""
+        ]
+      },
+      "shape_classes": {
+        "ANG": [
+          "aŋ"
+        ],
+        "IANG": [
+          "iaŋ",
+          "uaŋ"
+        ],
+        "EN": [
+          "en",
+          "ɛn",
+          "eŋ"
+        ],
+        "IN": [
+          "in",
+          "iŋ"
+        ],
+        "A": [
+          "a",
+          "ia",
+          "ua"
+        ]
+      }
+    },
+    {
+      "id": "FIN_13",
+      "name": "果攝一等 o/ou/ɔ/uo",
+      "domain": "final",
+      "domain_group": "final_and_coda",
+      "description": "中古果攝一等開、字的韻母主元音／介音反射，按離散元音類別編碼，避免用作者拼寫逐字比較。",
+      "mc_condition": "攝∈{果} & 等∈{一} & 調∈{平,上,去} & 呼∈{開,∅}",
+      "target_slot": "rhyme",
+      "reflex_metric": "final_shape",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Map each observed rhyme shape to a discrete vowel class; MIXED if the top class is <40%.",
+      "codes": [
+        {
+          "code_id": "O",
+          "label": "o",
+          "description": "Rhyme is [o]."
+        },
+        {
+          "code_id": "OU",
+          "label": "ou/eu",
+          "description": "Rhyme is [ou]/[eu]."
+        },
+        {
+          "code_id": "Ɔ",
+          "label": "ɔ",
+          "description": "Rhyme is [ɔ]."
+        },
+        {
+          "code_id": "UO",
+          "label": "uo",
+          "description": "Rhyme is [uo]."
+        },
+        {
+          "code_id": "A",
+          "label": "a",
+          "description": "Rhyme is [a]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other",
+          "description": "Other reflex."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "final",
+        "she_in": [
+          "果"
+        ],
+        "deng_in": [
+          "一"
+        ],
+        "diao_in": [
+          "平",
+          "上",
+          "去"
+        ],
+        "hu_in": [
+          "開",
+          ""
+        ]
+      },
+      "shape_classes": {
+        "O": [
+          "o"
+        ],
+        "OU": [
+          "ou",
+          "eu"
+        ],
+        "Ɔ": [
+          "ɔ"
+        ],
+        "UO": [
+          "uo"
+        ],
+        "A": [
+          "a"
+        ]
+      }
+    },
+    {
+      "id": "FIN_14",
+      "name": "假攝二三等 a/ia/ua",
+      "domain": "final",
+      "domain_group": "final_and_coda",
+      "description": "中古假攝二/三等開、合、字的韻母主元音／介音反射，按離散元音類別編碼，避免用作者拼寫逐字比較。",
+      "mc_condition": "攝∈{假} & 等∈{二,三} & 調∈{平,上,去} & 呼∈{開,合,∅}",
+      "target_slot": "rhyme",
+      "reflex_metric": "final_shape",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Map each observed rhyme shape to a discrete vowel class; MIXED if the top class is <40%.",
+      "codes": [
+        {
+          "code_id": "A",
+          "label": "a",
+          "description": "Rhyme is [a]."
+        },
+        {
+          "code_id": "IA",
+          "label": "ia",
+          "description": "Rhyme is [ia]."
+        },
+        {
+          "code_id": "UA",
+          "label": "ua",
+          "description": "Rhyme is [ua]."
+        },
+        {
+          "code_id": "E",
+          "label": "e/ɛ",
+          "description": "Rhyme is [e]/[ɛ]."
+        },
+        {
+          "code_id": "O",
+          "label": "o",
+          "description": "Rhyme is [o]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other",
+          "description": "Other reflex."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "final",
+        "she_in": [
+          "假"
+        ],
+        "deng_in": [
+          "二",
+          "三"
+        ],
+        "diao_in": [
+          "平",
+          "上",
+          "去"
+        ],
+        "hu_in": [
+          "開",
+          "合",
+          ""
+        ]
+      },
+      "shape_classes": {
+        "A": [
+          "a"
+        ],
+        "IA": [
+          "ia"
+        ],
+        "UA": [
+          "ua"
+        ],
+        "E": [
+          "e",
+          "ɛ"
+        ],
+        "O": [
+          "o"
+        ]
+      }
+    },
+    {
+      "id": "FIN_15",
+      "name": "通攝一三等 uŋ/oŋ/iuŋ",
+      "domain": "final",
+      "domain_group": "final_and_coda",
+      "description": "中古通攝一/三等合、字的韻母主元音／介音反射，按離散元音類別編碼，避免用作者拼寫逐字比較。",
+      "mc_condition": "攝∈{通} & 等∈{一,三} & 調∈{平,上,去} & 呼∈{合,∅}",
+      "target_slot": "rhyme",
+      "reflex_metric": "final_shape",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Map each observed rhyme shape to a discrete vowel class; MIXED if the top class is <40%.",
+      "codes": [
+        {
+          "code_id": "UNG",
+          "label": "uŋ",
+          "description": "Rhyme is [uŋ]."
+        },
+        {
+          "code_id": "ONG",
+          "label": "oŋ/ɔŋ",
+          "description": "Rhyme is [oŋ]/[ɔŋ]."
+        },
+        {
+          "code_id": "IUNG",
+          "label": "iuŋ/ioŋ",
+          "description": "Rhyme is [iuŋ]/[ioŋ]."
+        },
+        {
+          "code_id": "UN",
+          "label": "un",
+          "description": "Rhyme is [un]."
+        },
+        {
+          "code_id": "U",
+          "label": "u",
+          "description": "Rhyme is [u]."
+        },
+        {
+          "code_id": "ENG",
+          "label": "eŋ",
+          "description": "Rhyme is [eŋ]."
+        },
+        {
+          "code_id": "IENG",
+          "label": "ieŋ",
+          "description": "Rhyme is [ieŋ]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other",
+          "description": "Other reflex."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "final",
+        "she_in": [
+          "通"
+        ],
+        "deng_in": [
+          "一",
+          "三"
+        ],
+        "diao_in": [
+          "平",
+          "上",
+          "去"
+        ],
+        "hu_in": [
+          "合",
+          ""
+        ]
+      },
+      "shape_classes": {
+        "UNG": [
+          "uŋ"
+        ],
+        "ONG": [
+          "oŋ",
+          "ɔŋ"
+        ],
+        "IUNG": [
+          "iuŋ",
+          "ioŋ"
+        ],
+        "UN": [
+          "un"
+        ],
+        "U": [
+          "u"
+        ],
+        "ENG": [
+          "eŋ"
+        ],
+        "IENG": [
+          "ieŋ",
+          "iɛŋ"
+        ]
+      }
+    },
+    {
+      "id": "FIN_16",
+      "name": "臻攝開口一等 en/in",
+      "domain": "final",
+      "domain_group": "final_and_coda",
+      "description": "中古臻攝一等開、字的韻母主元音／介音反射，按離散元音類別編碼，避免用作者拼寫逐字比較。",
+      "mc_condition": "攝∈{臻} & 等∈{一} & 調∈{平,上,去} & 呼∈{開,∅}",
+      "target_slot": "rhyme",
+      "reflex_metric": "final_shape",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Map each observed rhyme shape to a discrete vowel class; MIXED if the top class is <40%.",
+      "codes": [
+        {
+          "code_id": "EN",
+          "label": "en",
+          "description": "Rhyme is [en]."
+        },
+        {
+          "code_id": "IN",
+          "label": "in",
+          "description": "Rhyme is [in]."
+        },
+        {
+          "code_id": "IEN",
+          "label": "ien",
+          "description": "Rhyme is [ien]."
+        },
+        {
+          "code_id": "ANG",
+          "label": "aŋ",
+          "description": "Rhyme is [aŋ]."
+        },
+        {
+          "code_id": "E",
+          "label": "e",
+          "description": "Rhyme is [e]."
+        },
+        {
+          "code_id": "UN",
+          "label": "un/uen",
+          "description": "Rhyme is [un]/[uen]."
+        },
+        {
+          "code_id": "ENG",
+          "label": "eŋ",
+          "description": "Rhyme is [eŋ]."
+        },
+        {
+          "code_id": "E_NASAL",
+          "label": "e~",
+          "description": "Rhyme is nasalised [e~]."
+        },
+        {
+          "code_id": "AN",
+          "label": "an",
+          "description": "Rhyme is [an]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other",
+          "description": "Other reflex."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "final",
+        "she_in": [
+          "臻"
+        ],
+        "deng_in": [
+          "一"
+        ],
+        "diao_in": [
+          "平",
+          "上",
+          "去"
+        ],
+        "hu_in": [
+          "開",
+          ""
+        ]
+      },
+      "shape_classes": {
+        "EN": [
+          "en",
+          "ɛn"
+        ],
+        "IN": [
+          "in"
+        ],
+        "IEN": [
+          "ien"
+        ],
+        "ANG": [
+          "aŋ"
+        ],
+        "E": [
+          "e"
+        ],
+        "UN": [
+          "un",
+          "uen"
+        ],
+        "ENG": [
+          "eŋ"
+        ],
+        "E_NASAL": [
+          "e~",
+          "ɛ~"
+        ],
+        "AN": [
+          "an"
+        ]
+      }
+    },
+    {
+      "id": "FIN_17",
+      "name": "山攝開口一等 an/on/aŋ",
+      "domain": "final",
+      "domain_group": "final_and_coda",
+      "description": "中古山攝一等開、字的韻母主元音／介音反射，按離散元音類別編碼，避免用作者拼寫逐字比較。",
+      "mc_condition": "攝∈{山} & 等∈{一} & 調∈{平,上,去} & 呼∈{開,∅}",
+      "target_slot": "rhyme",
+      "reflex_metric": "final_shape",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Map each observed rhyme shape to a discrete vowel class; MIXED if the top class is <40%.",
+      "codes": [
+        {
+          "code_id": "AN",
+          "label": "an",
+          "description": "Rhyme is [an]."
+        },
+        {
+          "code_id": "ON",
+          "label": "on/ɔn",
+          "description": "Rhyme is [on]/[ɔn]."
+        },
+        {
+          "code_id": "ANG",
+          "label": "aŋ",
+          "description": "Rhyme is [aŋ]."
+        },
+        {
+          "code_id": "A",
+          "label": "a",
+          "description": "Rhyme is [a]."
+        },
+        {
+          "code_id": "A_NASAL",
+          "label": "a~",
+          "description": "Rhyme is nasalised [a~]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other",
+          "description": "Other reflex."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "final",
+        "she_in": [
+          "山"
+        ],
+        "deng_in": [
+          "一"
+        ],
+        "diao_in": [
+          "平",
+          "上",
+          "去"
+        ],
+        "hu_in": [
+          "開",
+          ""
+        ]
+      },
+      "shape_classes": {
+        "AN": [
+          "an"
+        ],
+        "ON": [
+          "on",
+          "ɔn"
+        ],
+        "ANG": [
+          "aŋ"
+        ],
+        "A": [
+          "a"
+        ],
+        "A_NASAL": [
+          "a~",
+          "ã"
+        ]
+      }
+    },
+    {
+      "id": "FIN_18",
+      "name": "咸攝開口一等 am/aŋ/an",
+      "domain": "final",
+      "domain_group": "final_and_coda",
+      "description": "中古咸攝一等開、字的韻母主元音／介音反射，按離散元音類別編碼，避免用作者拼寫逐字比較。",
+      "mc_condition": "攝∈{咸} & 等∈{一} & 調∈{平,上,去} & 呼∈{開,∅}",
+      "target_slot": "rhyme",
+      "reflex_metric": "final_shape",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Map each observed rhyme shape to a discrete vowel class; MIXED if the top class is <40%.",
+      "codes": [
+        {
+          "code_id": "AM",
+          "label": "am/em/ɔm",
+          "description": "Rhyme is a bilabial nasal-coda rhyme."
+        },
+        {
+          "code_id": "ANG",
+          "label": "aŋ/ɔŋ",
+          "description": "Rhyme is [aŋ]/[ɔŋ]."
+        },
+        {
+          "code_id": "AN",
+          "label": "an/en",
+          "description": "Rhyme is [an]/[en]."
+        },
+        {
+          "code_id": "A",
+          "label": "a/a~",
+          "description": "Rhyme is [a] or nasalised [a~]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other",
+          "description": "Other reflex."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "final",
+        "she_in": [
+          "咸"
+        ],
+        "deng_in": [
+          "一"
+        ],
+        "diao_in": [
+          "平",
+          "上",
+          "去"
+        ],
+        "hu_in": [
+          "開",
+          ""
+        ]
+      },
+      "shape_classes": {
+        "AM": [
+          "am",
+          "em",
+          "ɛm",
+          "ɔm",
+          "om",
+          "a~m"
+        ],
+        "ANG": [
+          "aŋ",
+          "ɔŋ",
+          "oŋ"
+        ],
+        "AN": [
+          "an",
+          "en"
+        ],
+        "A": [
+          "a",
+          "a~"
+        ]
+      }
+    },
+    {
+      "id": "FIN_19",
+      "name": "宕攝開口一等 oŋ/aŋ/o",
+      "domain": "final",
+      "domain_group": "final_and_coda",
+      "description": "中古宕攝一等開、字的韻母主元音／介音反射，按離散元音類別編碼，避免用作者拼寫逐字比較。",
+      "mc_condition": "攝∈{宕} & 等∈{一} & 調∈{平,上,去} & 呼∈{開,∅}",
+      "target_slot": "rhyme",
+      "reflex_metric": "final_shape",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Map each observed rhyme shape to a discrete vowel class; MIXED if the top class is <40%.",
+      "codes": [
+        {
+          "code_id": "ONG",
+          "label": "oŋ/ɔŋ",
+          "description": "Rhyme is [oŋ]/[ɔŋ]."
+        },
+        {
+          "code_id": "ANG",
+          "label": "aŋ",
+          "description": "Rhyme is [aŋ]."
+        },
+        {
+          "code_id": "O",
+          "label": "o/ɔ",
+          "description": "Rhyme is [o]/[ɔ]."
+        },
+        {
+          "code_id": "UO",
+          "label": "uo",
+          "description": "Rhyme is [uo]."
+        },
+        {
+          "code_id": "O_NASAL",
+          "label": "ɔ~/o~",
+          "description": "Rhyme is a nasalised back vowel."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other",
+          "description": "Other reflex."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "final",
+        "she_in": [
+          "宕"
+        ],
+        "deng_in": [
+          "一"
+        ],
+        "diao_in": [
+          "平",
+          "上",
+          "去"
+        ],
+        "hu_in": [
+          "開",
+          ""
+        ]
+      },
+      "shape_classes": {
+        "ONG": [
+          "oŋ",
+          "ɔŋ"
+        ],
+        "ANG": [
+          "aŋ"
+        ],
+        "O": [
+          "o",
+          "ɔ"
+        ],
+        "UO": [
+          "uo",
+          "uoŋ",
+          "uɔŋ"
+        ],
+        "O_NASAL": [
+          "ɔ~",
+          "o~"
+        ]
+      }
+    },
+    {
+      "id": "FIN_20",
+      "name": "江攝二等 oŋ/ioŋ/aŋ",
+      "domain": "final",
+      "domain_group": "final_and_coda",
+      "description": "中古江攝二等開、合、字的韻母主元音／介音反射，按離散元音類別編碼，避免用作者拼寫逐字比較。",
+      "mc_condition": "攝∈{江} & 等∈{二} & 調∈{平,上,去} & 呼∈{開,合,∅}",
+      "target_slot": "rhyme",
+      "reflex_metric": "final_shape",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Map each observed rhyme shape to a discrete vowel class; MIXED if the top class is <40%.",
+      "codes": [
+        {
+          "code_id": "ONG",
+          "label": "oŋ/ɔŋ",
+          "description": "Rhyme is [oŋ]/[ɔŋ]."
+        },
+        {
+          "code_id": "IONG",
+          "label": "ioŋ",
+          "description": "Rhyme is [ioŋ]."
+        },
+        {
+          "code_id": "ANG",
+          "label": "aŋ",
+          "description": "Rhyme is [aŋ]."
+        },
+        {
+          "code_id": "O",
+          "label": "o/ɔ",
+          "description": "Rhyme is [o]/[ɔ]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other",
+          "description": "Other reflex."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "final",
+        "she_in": [
+          "江"
+        ],
+        "deng_in": [
+          "二"
+        ],
+        "diao_in": [
+          "平",
+          "上",
+          "去"
+        ],
+        "hu_in": [
+          "開",
+          "合",
+          ""
+        ]
+      },
+      "shape_classes": {
+        "ONG": [
+          "oŋ",
+          "ɔŋ"
+        ],
+        "IONG": [
+          "ioŋ",
+          "iɔŋ"
+        ],
+        "ANG": [
+          "aŋ"
+        ],
+        "O": [
+          "o",
+          "ɔ"
+        ]
+      }
+    },
+    {
+      "id": "FIN_21",
+      "name": "撮口呼 y/ø 是否存在",
+      "domain": "final",
+      "domain_group": "final_and_coda",
+      "description": "該點是否出現前圓唇元音 y/ʉ/ø/œ（撮口呼），是畲話、吳語、粵語及官話接觸的重要標記。",
+      "mc_condition": "全部對齊字音",
+      "target_slot": "rhyme",
+      "reflex_metric": "ratio_y",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Share of readings with a front rounded nucleus or y-medial.",
+      "codes": [
+        {
+          "code_id": "Y_PRESENT",
+          "label": "present",
+          "description": "Front rounded vowels occur in ≥5% of readings."
+        },
+        {
+          "code_id": "Y_MARGINAL",
+          "label": "marginal",
+          "description": "Front rounded vowels occur in 0.5–5% of readings."
+        },
+        {
+          "code_id": "Y_ABSENT",
+          "label": "absent",
+          "description": "Front rounded vowels occur in <0.5% of readings."
+        }
+      ],
+      "selector": {
+        "table": "final"
+      }
+    },
+    {
+      "id": "FIN_22",
+      "name": "三四等 -i- 介音保留",
+      "domain": "final",
+      "domain_group": "final_and_coda",
+      "description": "中古三四等開口字是否保留 -i- 介音（或前高元音），區分完整保留、部分保留與丟失。",
+      "mc_condition": "等∈{三,四} & 呼∈{開,∅}",
+      "target_slot": "rhyme",
+      "reflex_metric": "ratio_medial_i",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Share of 三四等開口 readings with an explicit i-medial.",
+      "codes": [
+        {
+          "code_id": "PRESERVED",
+          "label": "preserved",
+          "description": "-i- medial occurs in ≥70% of 三四等開口 readings."
+        },
+        {
+          "code_id": "PARTIAL",
+          "label": "partial",
+          "description": "-i- medial occurs in 30–70%."
+        },
+        {
+          "code_id": "LOST",
+          "label": "lost",
+          "description": "-i- medial occurs in <30%."
+        }
+      ],
+      "selector": {
+        "table": "final",
+        "deng_in": [
+          "三",
+          "四"
+        ],
+        "hu_in": [
+          "開",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "FIN_23",
+      "name": "合口 -u-／圓唇反射保留",
+      "domain": "final",
+      "domain_group": "final_and_coda",
+      "description": "中古合口字是否保留 -u- 介音或圓唇主元音（u/o/ɔ/y/ø），區分完整保留、部分保留與丟失。",
+      "mc_condition": "呼∈{合}",
+      "target_slot": "rhyme",
+      "reflex_metric": "ratio_medial_u",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Share of 合口 readings with an explicit u-medial or rounded nucleus.",
+      "codes": [
+        {
+          "code_id": "PRESERVED",
+          "label": "preserved",
+          "description": "u-medial or rounded nucleus occurs in ≥60% of 合口 readings."
+        },
+        {
+          "code_id": "PARTIAL",
+          "label": "partial",
+          "description": "u-medial or rounded nucleus occurs in 30–60%."
+        },
+        {
+          "code_id": "LOST",
+          "label": "lost",
+          "description": "u-medial or rounded nucleus occurs in <30%."
+        }
+      ],
+      "selector": {
+        "table": "final",
+        "hu_in": [
+          "合"
+        ]
+      }
+    },
+    {
+      "id": "FIN_24",
+      "name": "蟹攝二等開口 ai/ei/a",
+      "domain": "final",
+      "domain_group": "final_and_coda",
+      "description": "中古蟹攝二等開口字的韻母反射：ai、ei、a、ie 或 e/ɛ。",
+      "mc_condition": "攝∈{蟹} & 等∈{二} & 呼∈{開,∅} & 調∈{平,上,去}",
+      "target_slot": "rhyme",
+      "reflex_metric": "final_shape",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Dominant reflex class; MIXED if the top class is below 40%.",
+      "codes": [
+        {
+          "code_id": "AI",
+          "label": "ai",
+          "description": "Rhyme is [ai]."
+        },
+        {
+          "code_id": "EI",
+          "label": "ei",
+          "description": "Rhyme is [ei]."
+        },
+        {
+          "code_id": "A",
+          "label": "a",
+          "description": "Rhyme is [a]."
+        },
+        {
+          "code_id": "IE",
+          "label": "ie",
+          "description": "Rhyme is [ie]."
+        },
+        {
+          "code_id": "IAI",
+          "label": "iai",
+          "description": "Rhyme is [iai]."
+        },
+        {
+          "code_id": "IA",
+          "label": "ia",
+          "description": "Rhyme is [ia]."
+        },
+        {
+          "code_id": "E",
+          "label": "e/ɛ",
+          "description": "Rhyme is [e]/[ɛ]."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other",
+          "description": "Other reflex."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "final",
+        "she_in": [
+          "蟹"
+        ],
+        "deng_in": [
+          "二"
+        ],
+        "hu_in": [
+          "開",
+          ""
+        ],
+        "diao_in": [
+          "平",
+          "上",
+          "去"
+        ]
+      },
+      "shape_classes": {
+        "AI": [
+          "ai"
+        ],
+        "EI": [
+          "ei",
+          "ɛi"
+        ],
+        "A": [
+          "a"
+        ],
+        "IE": [
+          "ie",
+          "iɛ"
+        ],
+        "IAI": [
+          "iai"
+        ],
+        "IA": [
+          "ia"
+        ],
+        "E": [
+          "e",
+          "ɛ"
+        ]
+      }
+    },
+    {
+      "id": "CODA_01",
+      "name": "深/咸攝 -m 保留",
+      "domain": "coda",
+      "domain_group": "final_and_coda",
+      "description": "中古 -m 韻尾在深攝／咸攝舒聲字的現代反射：m 保留、n/ŋ 合流、鼻化或丟失。",
+      "mc_condition": "攝∈{深,咸} & 調∈{平,上,去}",
+      "target_slot": "coda",
+      "reflex_metric": "coda_m",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Dominant coda class; MIXED if the top class is <40%.",
+      "codes": [
+        {
+          "code_id": "M",
+          "label": "-m retained",
+          "description": "Dominant coda is bilabial nasal [m]."
+        },
+        {
+          "code_id": "N",
+          "label": "-m > -n",
+          "description": "Dominant coda is alveolar [n]."
+        },
+        {
+          "code_id": "NG",
+          "label": "-m > -ŋ",
+          "description": "Dominant coda is velar [ŋ]."
+        },
+        {
+          "code_id": "NASAL_V",
+          "label": "nasalised vowel",
+          "description": "The nasal coda is realised as vowel nasalisation."
+        },
+        {
+          "code_id": "ZERO",
+          "label": "coda lost",
+          "description": "The nasal coda is lost."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other coda",
+          "description": "A coda outside the nasal inventory."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "coda",
+        "she_in": [
+          "深",
+          "咸"
+        ],
+        "diao_in": [
+          "平",
+          "上",
+          "去"
+        ]
+      }
+    },
+    {
+      "id": "CODA_02",
+      "name": "臻/山攝 -n 保留",
+      "domain": "coda",
+      "domain_group": "final_and_coda",
+      "description": "中古 -n 韻尾在臻攝／山攝舒聲字的現代反射：n 保留、ŋ 合流、鼻化或丟失。",
+      "mc_condition": "攝∈{臻,山} & 調∈{平,上,去}",
+      "target_slot": "coda",
+      "reflex_metric": "coda_n",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Dominant coda class; MIXED if the top class is <40%.",
+      "codes": [
+        {
+          "code_id": "N",
+          "label": "-n retained",
+          "description": "Dominant coda is alveolar [n]."
+        },
+        {
+          "code_id": "NG",
+          "label": "-n > -ŋ",
+          "description": "Dominant coda is velar [ŋ]."
+        },
+        {
+          "code_id": "M",
+          "label": "-n > -m",
+          "description": "Dominant coda is bilabial [m]."
+        },
+        {
+          "code_id": "NASAL_V",
+          "label": "nasalised vowel",
+          "description": "The nasal coda is realised as vowel nasalisation."
+        },
+        {
+          "code_id": "ZERO",
+          "label": "coda lost",
+          "description": "The nasal coda is lost."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other coda",
+          "description": "A coda outside the nasal inventory."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "coda",
+        "she_in": [
+          "臻",
+          "山"
+        ],
+        "diao_in": [
+          "平",
+          "上",
+          "去"
+        ]
+      }
+    },
+    {
+      "id": "CODA_03",
+      "name": "通/宕/江/梗/曾攝 -ŋ 保留",
+      "domain": "coda",
+      "domain_group": "final_and_coda",
+      "description": "中古 -ŋ 韻尾在通/宕/江/梗/曾攝舒聲字的現代反射：ŋ 保留、n 前移、鼻化或丟失。",
+      "mc_condition": "攝∈{通,宕,江,梗,曾} & 調∈{平,上,去}",
+      "target_slot": "coda",
+      "reflex_metric": "coda_ng",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Dominant coda class; MIXED if the top class is <40%.",
+      "codes": [
+        {
+          "code_id": "NG",
+          "label": "-ŋ retained",
+          "description": "Dominant coda is velar [ŋ]."
+        },
+        {
+          "code_id": "N",
+          "label": "-ŋ > -n",
+          "description": "Dominant coda is alveolar [n] (fronting)."
+        },
+        {
+          "code_id": "M",
+          "label": "-ŋ > -m",
+          "description": "Dominant coda is bilabial [m]."
+        },
+        {
+          "code_id": "NASAL_V",
+          "label": "nasalised vowel",
+          "description": "The nasal coda is realised as vowel nasalisation."
+        },
+        {
+          "code_id": "ZERO",
+          "label": "coda lost",
+          "description": "The nasal coda is lost."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other coda",
+          "description": "A coda outside the nasal inventory."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "coda",
+        "she_in": [
+          "通",
+          "宕",
+          "江",
+          "梗",
+          "曾"
+        ],
+        "diao_in": [
+          "平",
+          "上",
+          "去"
+        ]
+      }
+    },
+    {
+      "id": "CODA_04",
+      "name": "深/咸攝 -p 保留",
+      "domain": "coda",
+      "domain_group": "final_and_coda",
+      "description": "中古 -p 韻尾在深攝／咸攝入聲字的現代反射：p 保留、t/k 合流、喉塞化或丟失。",
+      "mc_condition": "攝∈{深,咸} & 調∈{入}",
+      "target_slot": "coda",
+      "reflex_metric": "coda_p",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Dominant coda class; MIXED if the top class is <40%.",
+      "codes": [
+        {
+          "code_id": "P",
+          "label": "-p retained",
+          "description": "Dominant coda is [p]."
+        },
+        {
+          "code_id": "T",
+          "label": "-p > -t",
+          "description": "Dominant coda is [t]."
+        },
+        {
+          "code_id": "K",
+          "label": "-p > -k",
+          "description": "Dominant coda is [k]."
+        },
+        {
+          "code_id": "GLOTTAL",
+          "label": "-p > -ʔ",
+          "description": "Dominant coda is glottal stop."
+        },
+        {
+          "code_id": "ZERO",
+          "label": "stop coda lost",
+          "description": "No stop coda remains."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other coda",
+          "description": "A coda outside the stop inventory."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "coda",
+        "she_in": [
+          "深",
+          "咸"
+        ],
+        "diao_in": [
+          "入"
+        ]
+      }
+    },
+    {
+      "id": "CODA_05",
+      "name": "臻/山攝 -t 保留",
+      "domain": "coda",
+      "domain_group": "final_and_coda",
+      "description": "中古 -t 韻尾在臻攝／山攝入聲字的現代反射：t 保留、p/k 合流、喉塞化或丟失。",
+      "mc_condition": "攝∈{臻,山} & 調∈{入}",
+      "target_slot": "coda",
+      "reflex_metric": "coda_t",
+      "min_sample_size": 3,
+      "sample_unit": "reading",
+      "state_rule": "Dominant coda class; MIXED if the top class is <40%.",
+      "codes": [
+        {
+          "code_id": "T",
+          "label": "-t retained",
+          "description": "Dominant coda is [t]."
+        },
+        {
+          "code_id": "P",
+          "label": "-t > -p",
+          "description": "Dominant coda is [p]."
+        },
+        {
+          "code_id": "K",
+          "label": "-t > -k",
+          "description": "Dominant coda is [k]."
+        },
+        {
+          "code_id": "GLOTTAL",
+          "label": "-t > -ʔ",
+          "description": "Dominant coda is glottal stop."
+        },
+        {
+          "code_id": "ZERO",
+          "label": "stop coda lost",
+          "description": "No stop coda remains."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other coda",
+          "description": "A coda outside the stop inventory."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "coda",
+        "she_in": [
+          "臻",
+          "山"
+        ],
+        "diao_in": [
+          "入"
+        ]
+      }
+    },
+    {
+      "id": "CODA_06",
+      "name": "通/宕/江/梗/曾攝 -k 保留",
+      "domain": "coda",
+      "domain_group": "final_and_coda",
+      "description": "中古 -k 韻尾在通/宕/江/梗/曾攝入聲字的現代反射：k 保留、t/p 合流、喉塞化或丟失。",
+      "mc_condition": "攝∈{通,宕,江,梗,曾} & 調∈{入}",
+      "target_slot": "coda",
+      "reflex_metric": "coda_k",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Dominant coda class; MIXED if the top class is <40%.",
+      "codes": [
+        {
+          "code_id": "K",
+          "label": "-k retained",
+          "description": "Dominant coda is [k]."
+        },
+        {
+          "code_id": "T",
+          "label": "-k > -t",
+          "description": "Dominant coda is [t]."
+        },
+        {
+          "code_id": "P",
+          "label": "-k > -p",
+          "description": "Dominant coda is [p]."
+        },
+        {
+          "code_id": "GLOTTAL",
+          "label": "-k > -ʔ",
+          "description": "Dominant coda is glottal stop."
+        },
+        {
+          "code_id": "ZERO",
+          "label": "stop coda lost",
+          "description": "No stop coda remains."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other coda",
+          "description": "A coda outside the stop inventory."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "coda",
+        "she_in": [
+          "通",
+          "宕",
+          "江",
+          "梗",
+          "曾"
+        ],
+        "diao_in": [
+          "入"
+        ]
+      }
+    },
+    {
+      "id": "CODA_07",
+      "name": "塞音韻尾庫存",
+      "domain": "coda",
+      "domain_group": "final_and_coda",
+      "description": "該點入聲字中能產的塞音韻尾類型數目（p/t/k），區分三尾、兩尾、單尾、僅喉塞及無塞尾。",
+      "mc_condition": "全部對齊字音",
+      "target_slot": "coda",
+      "reflex_metric": "coda_stop_inv",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Count productively retained coda types (threshold: n≥max(3, 2% of the relevant tokens)).",
+      "codes": [
+        {
+          "code_id": "PTK",
+          "label": "three stop codas",
+          "description": "At least three stop coda types are productively retained."
+        },
+        {
+          "code_id": "TWO_TYPES",
+          "label": "two stop codas",
+          "description": "Exactly two stop coda types are productively retained."
+        },
+        {
+          "code_id": "ONE_TYPE",
+          "label": "one stop coda",
+          "description": "Only one stop coda type is productively retained."
+        },
+        {
+          "code_id": "GLOTTAL_ONLY",
+          "label": "glottal only",
+          "description": "Only a glottal stop coda remains."
+        },
+        {
+          "code_id": "NONE",
+          "label": "no stop codas",
+          "description": "No stop codas remain."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "coda"
+      }
+    },
+    {
+      "id": "CODA_08",
+      "name": "鼻音韻尾庫存",
+      "domain": "coda",
+      "domain_group": "final_and_coda",
+      "description": "該點舒聲字中能產的鼻音韻尾類型數目（m/n/ŋ），區分三尾、兩尾、單尾及無鼻尾。",
+      "mc_condition": "全部對齊字音",
+      "target_slot": "coda",
+      "reflex_metric": "coda_nasal_inv",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Count productively retained coda types (threshold: n≥max(3, 2% of the relevant tokens)).",
+      "codes": [
+        {
+          "code_id": "M_N_NG",
+          "label": "three nasal codas",
+          "description": "At least three nasal coda types are productively retained."
+        },
+        {
+          "code_id": "TWO_TYPES",
+          "label": "two nasal codas",
+          "description": "Exactly two nasal coda types are productively retained."
+        },
+        {
+          "code_id": "ONE_TYPE",
+          "label": "one nasal coda",
+          "description": "Only one nasal coda type is productively retained."
+        },
+        {
+          "code_id": "NONE",
+          "label": "no nasal codas",
+          "description": "No nasal codas remain."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "coda"
+      }
+    },
+    {
+      "id": "CODA_09",
+      "name": "喉塞韻尾 ʔ 出現率",
+      "domain": "coda",
+      "domain_group": "final_and_coda",
+      "description": "入聲字中喉塞韻尾 -ʔ 的出現比率，反映入聲弱化／喉塞化。",
+      "mc_condition": "全部對齊字音",
+      "target_slot": "coda",
+      "reflex_metric": "coda_glottal",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Share of the relevant tokens with the target coda/vowel property; thresholds are in the code labels.",
+      "codes": [
+        {
+          "code_id": "NONE",
+          "label": "absent",
+          "description": "Glottal stop is absent or below 1% of tokens."
+        },
+        {
+          "code_id": "MINOR",
+          "label": "minor",
+          "description": "Glottal stop occurs in 1–10% of tokens."
+        },
+        {
+          "code_id": "MAJOR",
+          "label": "major",
+          "description": "Glottal stop occurs in 10–50% of tokens."
+        },
+        {
+          "code_id": "DOMINANT",
+          "label": "dominant",
+          "description": "Glottal stop occurs in ≥50% of tokens."
+        }
+      ],
+      "selector": {
+        "table": "coda"
+      }
+    },
+    {
+      "id": "CODA_10",
+      "name": "鼻化元音出現率",
+      "domain": "coda",
+      "domain_group": "final_and_coda",
+      "description": "全部字音中鼻化元音的出現比率，反映鼻音韻尾弱化。",
+      "mc_condition": "全部對齊字音",
+      "target_slot": "coda",
+      "reflex_metric": "coda_nasal_v",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Share of the relevant tokens with the target coda/vowel property; thresholds are in the code labels.",
+      "codes": [
+        {
+          "code_id": "NONE",
+          "label": "absent",
+          "description": "Nasalised vowels are absent or below 1% of tokens."
+        },
+        {
+          "code_id": "MINOR",
+          "label": "minor",
+          "description": "Nasalised vowels occur in 1–10% of tokens."
+        },
+        {
+          "code_id": "MAJOR",
+          "label": "major",
+          "description": "Nasalised vowels occur in 10–50% of tokens."
+        },
+        {
+          "code_id": "DOMINANT",
+          "label": "dominant",
+          "description": "Nasalised vowels occur in ≥50% of tokens."
+        }
+      ],
+      "selector": {
+        "table": "coda"
+      }
+    },
+    {
+      "id": "CODA_11",
+      "name": "入聲韻尾丟失率",
+      "domain": "coda",
+      "domain_group": "final_and_coda",
+      "description": "入聲字中塞音韻尾完全丟失（開音節或僅剩喉塞／鼻化）的比率。",
+      "mc_condition": "全部對齊字音",
+      "target_slot": "coda",
+      "reflex_metric": "coda_loss",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Share of the relevant tokens with the target coda/vowel property; thresholds are in the code labels.",
+      "codes": [
+        {
+          "code_id": "RETAINED",
+          "label": "retained",
+          "description": "Fewer than 10% of 入聲 syllables lose their stop coda."
+        },
+        {
+          "code_id": "PARTIAL_LOSS",
+          "label": "partial loss",
+          "description": "10–40% of 入聲 syllables lose their stop coda."
+        },
+        {
+          "code_id": "MAJOR_LOSS",
+          "label": "major loss",
+          "description": "40–80% of 入聲 syllables lose their stop coda."
+        },
+        {
+          "code_id": "COMPLETE_LOSS",
+          "label": "complete loss",
+          "description": "≥80% of 入聲 syllables lose their stop coda."
+        }
+      ],
+      "selector": {
+        "table": "coda"
+      }
+    },
+    {
+      "id": "CODA_12",
+      "name": "深/咸 -m > -n/ŋ 合流",
+      "domain": "coda",
+      "domain_group": "final_and_coda",
+      "description": "深攝／咸攝 -m 韻尾是否與 -n/-ŋ 合流。",
+      "mc_condition": "攝∈{深,咸} & 調∈{平,上,去}",
+      "target_slot": "coda",
+      "reflex_metric": "coda_m_merger",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Share of the relevant nasal-coda tokens merged/fronted; thresholds are in the code labels.",
+      "codes": [
+        {
+          "code_id": "M_STABLE",
+          "label": "-m stable",
+          "description": "-m is retained in ≥90% of 深/咸 tokens."
+        },
+        {
+          "code_id": "PARTIAL_MERGER",
+          "label": "partial -m merger",
+          "description": "-m is retained in 50–90% of tokens."
+        },
+        {
+          "code_id": "MERGED",
+          "label": "-m merged",
+          "description": "-m is retained in <50% of tokens."
+        },
+        {
+          "code_id": "NO_M",
+          "label": "no -m tokens",
+          "description": "No -m tokens are available."
+        }
+      ],
+      "selector": {
+        "table": "coda",
+        "she_in": [
+          "深",
+          "咸"
+        ],
+        "diao_in": [
+          "平",
+          "上",
+          "去"
+        ]
+      }
+    },
+    {
+      "id": "CODA_13",
+      "name": "梗/曾 -ŋ > -n 前移",
+      "domain": "coda",
+      "domain_group": "final_and_coda",
+      "description": "梗攝／曾攝 -ŋ 韻尾是否前移為 -n（梅縣、四縣等客家常見）。",
+      "mc_condition": "攝∈{梗,曾} & 調∈{平,上,去}",
+      "target_slot": "coda",
+      "reflex_metric": "coda_ng_front",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Share of the relevant nasal-coda tokens merged/fronted; thresholds are in the code labels.",
+      "codes": [
+        {
+          "code_id": "NG_STABLE",
+          "label": "-ŋ stable",
+          "description": "-ŋ is fronted to -n in <10% of 梗/曾 tokens."
+        },
+        {
+          "code_id": "PARTIAL_FRONTING",
+          "label": "partial fronting",
+          "description": "-ŋ is fronted in 10–50% of tokens."
+        },
+        {
+          "code_id": "FRONTED",
+          "label": "fronted",
+          "description": "-ŋ is fronted to -n in ≥50% of tokens."
+        },
+        {
+          "code_id": "NO_NG",
+          "label": "no -ŋ tokens",
+          "description": "No -ŋ tokens are available."
+        }
+      ],
+      "selector": {
+        "table": "coda",
+        "she_in": [
+          "梗",
+          "曾"
+        ],
+        "diao_in": [
+          "平",
+          "上",
+          "去"
+        ]
+      }
+    },
+    {
+      "id": "CODA_14",
+      "name": "入聲韻尾方式（塞/鼻/開）",
+      "domain": "coda",
+      "domain_group": "final_and_coda",
+      "description": "入聲字韻尾的主要方式：塞音、鼻音或開音節。",
+      "mc_condition": "全部對齊字音",
+      "target_slot": "coda",
+      "reflex_metric": "coda_ru_manner",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Dominant 入聲 coda manner (stop/nasal/open or stop/glottal/open).",
+      "codes": [
+        {
+          "code_id": "STOP_DOMINANT",
+          "label": "stop coda dominant",
+          "description": "≥50% of 入聲 tokens have a stop coda."
+        },
+        {
+          "code_id": "NASAL_DOMINANT",
+          "label": "nasal coda dominant",
+          "description": "≥50% of 入聲 tokens have a nasal coda."
+        },
+        {
+          "code_id": "OPEN_DOMINANT",
+          "label": "open syllable dominant",
+          "description": "≥50% of 入聲 tokens have no consonantal coda."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "coda"
+      }
+    },
+    {
+      "id": "CODA_15",
+      "name": "入聲喉塞化 vs 塞尾",
+      "domain": "coda",
+      "domain_group": "final_and_coda",
+      "description": "入聲字韻尾以塞音、喉塞或開音節為主。",
+      "mc_condition": "全部對齊字音",
+      "target_slot": "coda",
+      "reflex_metric": "coda_ru_laryngeal",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Dominant 入聲 coda manner (stop/nasal/open or stop/glottal/open).",
+      "codes": [
+        {
+          "code_id": "STOP",
+          "label": "stop coda",
+          "description": "≥50% of 入聲 tokens end in p/t/k."
+        },
+        {
+          "code_id": "GLOTTAL",
+          "label": "glottal coda",
+          "description": "≥50% of 入聲 tokens end in ʔ."
+        },
+        {
+          "code_id": "OPEN",
+          "label": "open syllable",
+          "description": "≥50% of 入聲 tokens have no coda."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed / no dominant reflex",
+          "description": "No single reflex reaches the 40% threshold; top two variants are retained as a mixed state."
+        }
+      ],
+      "selector": {
+        "table": "coda"
+      }
+    },
+    {
+      "id": "CODA_16",
+      "name": "鼻／塞韻尾對稱性",
+      "domain": "coda",
+      "domain_group": "final_and_coda",
+      "description": "m/p、n/t、ŋ/k 三組鼻塞對應是否完整，反映韻尾系統的結構對稱。",
+      "mc_condition": "全部對齊字音",
+      "target_slot": "coda",
+      "reflex_metric": "coda_symmetry",
+      "min_sample_size": 5,
+      "sample_unit": "reading",
+      "state_rule": "Count complete m/p, n/t, ŋ/k place pairs (each pair needs ≥3 tokens).",
+      "codes": [
+        {
+          "code_id": "SYMMETRIC",
+          "label": "symmetric m/p n/t ŋ/k",
+          "description": "All three nasal/stop place pairs are present."
+        },
+        {
+          "code_id": "PARTIAL",
+          "label": "partially symmetric",
+          "description": "Two of the three place pairs are present."
+        },
+        {
+          "code_id": "ASYMMETRIC",
+          "label": "asymmetric",
+          "description": "Only one place pair is present."
+        },
+        {
+          "code_id": "NO_STOPS",
+          "label": "no stop codas",
+          "description": "No stop coda is present."
+        }
+      ],
+      "selector": {
+        "table": "coda"
+      }
+    },
+    {
+      "id": "ISO_01",
+      "name": "客家核心特徵束",
+      "domain": "isogloss",
+      "domain_group": "isogloss",
+      "description": "四項核心客家診斷的加總：全濁仄聲送氣、濁上歸陰平/次濁上分化、曉匣合口 f/v、古鼻塞尾保留。",
+      "mc_condition": "全部對齊字音",
+      "target_slot": "bundle",
+      "reflex_metric": "iso_hakka",
+      "min_sample_size": 1,
+      "sample_unit": "component",
+      "state_rule": "Composite bundle: each diagnostic component contributes one point; the state is the score band (e.g. 4/4 FULL). support_count is the number of satisfied components.",
+      "codes": [
+        {
+          "code_id": "FULL",
+          "label": "full Hakka core bundle",
+          "description": "All four core Hakka diagnostics are present."
+        },
+        {
+          "code_id": "STRONG",
+          "label": "strong Hakka core bundle",
+          "description": "Three of four diagnostics are present."
+        },
+        {
+          "code_id": "PARTIAL",
+          "label": "partial Hakka core bundle",
+          "description": "Two of four diagnostics are present."
+        },
+        {
+          "code_id": "WEAK",
+          "label": "weak Hakka core bundle",
+          "description": "One of four diagnostics is present."
+        },
+        {
+          "code_id": "NONE",
+          "label": "no Hakka core bundle",
+          "description": "None of the four diagnostics is present."
+        }
+      ],
+      "selector": {
+        "table": "isogloss"
+      }
+    },
+    {
+      "id": "ISO_02",
+      "name": "汀州特徵束",
+      "domain": "isogloss",
+      "domain_group": "isogloss",
+      "description": "三項汀州片診斷的加總：入聲塞尾丟失、陰去/陽去分立、鼻化元音。",
+      "mc_condition": "全部對齊字音",
+      "target_slot": "bundle",
+      "reflex_metric": "iso_tingzhou",
+      "min_sample_size": 1,
+      "sample_unit": "component",
+      "state_rule": "Composite bundle: each diagnostic component contributes one point; the state is the score band (e.g. 4/4 FULL). support_count is the number of satisfied components.",
+      "codes": [
+        {
+          "code_id": "FULL",
+          "label": "full Tingzhou bundle",
+          "description": "Entering loss, 陰/陽去 split and nasalised vowels all present."
+        },
+        {
+          "code_id": "PARTIAL",
+          "label": "partial Tingzhou bundle",
+          "description": "Two of the three Tingzhou diagnostics are present."
+        },
+        {
+          "code_id": "WEAK",
+          "label": "weak Tingzhou bundle",
+          "description": "One Tingzhou diagnostic is present."
+        },
+        {
+          "code_id": "NONE",
+          "label": "no Tingzhou bundle",
+          "description": "No Tingzhou diagnostic is present."
+        }
+      ],
+      "selector": {
+        "table": "isogloss"
+      }
+    },
+    {
+      "id": "ISO_03",
+      "name": "畲話／接觸特徵束",
+      "domain": "isogloss",
+      "domain_group": "isogloss",
+      "description": "四項畲話／接觸診斷的加總：撮口 y、喉塞尾 ʔ、鼻化元音、濁阻塞音保留。",
+      "mc_condition": "全部對齊字音",
+      "target_slot": "bundle",
+      "reflex_metric": "iso_she",
+      "min_sample_size": 1,
+      "sample_unit": "component",
+      "state_rule": "Composite bundle: each diagnostic component contributes one point; the state is the score band (e.g. 4/4 FULL). support_count is the number of satisfied components.",
+      "codes": [
+        {
+          "code_id": "HIGH",
+          "label": "high She-contact profile",
+          "description": "All four She/contact indicators are present."
+        },
+        {
+          "code_id": "MODERATE",
+          "label": "moderate She-contact profile",
+          "description": "Two or three indicators are present."
+        },
+        {
+          "code_id": "LOW",
+          "label": "low She-contact profile",
+          "description": "One indicator is present."
+        },
+        {
+          "code_id": "NONE",
+          "label": "no She-contact profile",
+          "description": "No indicator is present."
+        }
+      ],
+      "selector": {
+        "table": "isogloss"
+      }
+    },
+    {
+      "id": "ISO_04",
+      "name": "粵／官話方言島特徵束",
+      "domain": "isogloss",
+      "domain_group": "isogloss",
+      "description": "兩項接觸診斷：全濁仄聲不送氣洩漏、-m/-p/-t/-k 保留或丟失，區分粵語型、官話型、客家型與混合型。",
+      "mc_condition": "全部對齊字音",
+      "target_slot": "bundle",
+      "reflex_metric": "iso_yue",
+      "min_sample_size": 1,
+      "sample_unit": "component",
+      "state_rule": "Composite bundle: each diagnostic component contributes one point; the state is the score band (e.g. 4/4 FULL). support_count is the number of satisfied components.",
+      "codes": [
+        {
+          "code_id": "YUE_LIKE",
+          "label": "Yue-like",
+          "description": "Voiced-仄 unaspirated leak plus stop-coda retention."
+        },
+        {
+          "code_id": "MANDARIN_LIKE",
+          "label": "Mandarin-like",
+          "description": "Voiced-仄 unaspirated leak plus stop-coda loss."
+        },
+        {
+          "code_id": "HAKKA_LIKE",
+          "label": "Hakka-like",
+          "description": "Voiced-仄 aspiration plus stop-coda retention."
+        },
+        {
+          "code_id": "MIXED_LOSS",
+          "label": "mixed / reduced",
+          "description": "Voiced-仄 aspiration plus stop-coda loss."
+        }
+      ],
+      "selector": {
+        "table": "isogloss"
+      }
+    },
+    {
+      "id": "ISO_05",
+      "name": "全濁送氣指數",
+      "domain": "isogloss",
+      "domain_group": "isogloss",
+      "description": "並定從澄崇船羣七母在仄聲的送氣比例，統計有多少個聲母以送氣為主流。",
+      "mc_condition": "全部對齊字音",
+      "target_slot": "bundle",
+      "reflex_metric": "iso_asp",
+      "min_sample_size": 1,
+      "sample_unit": "component",
+      "state_rule": "Composite bundle: each diagnostic component contributes one point; the state is the score band (e.g. 4/4 FULL). support_count is the number of satisfied components.",
+      "codes": [
+        {
+          "code_id": "ALL_ASP",
+          "label": "all seven aspirated",
+          "description": "All seven voiced-obstruent initials are aspirated in 仄聲."
+        },
+        {
+          "code_id": "MOSTLY_ASP",
+          "label": "mostly aspirated",
+          "description": "Five or six of the seven initials are aspirated."
+        },
+        {
+          "code_id": "MIXED",
+          "label": "mixed",
+          "description": "Three or four of the seven initials are aspirated."
+        },
+        {
+          "code_id": "MOSTLY_UNASP",
+          "label": "mostly unaspirated",
+          "description": "Two or fewer of the seven initials are aspirated."
+        }
+      ],
+      "selector": {
+        "table": "isogloss"
+      }
+    },
+    {
+      "id": "ISO_06",
+      "name": "泥來分合指數",
+      "domain": "isogloss",
+      "domain_group": "isogloss",
+      "description": "泥母一等、泥/孃母三四等與來母三四等的 n/l 分合類型。",
+      "mc_condition": "全部對齊字音",
+      "target_slot": "bundle",
+      "reflex_metric": "iso_nl",
+      "min_sample_size": 1,
+      "sample_unit": "component",
+      "state_rule": "Composite bundle: each diagnostic component contributes one point; the state is the score band (e.g. 4/4 FULL). support_count is the number of satisfied components.",
+      "codes": [
+        {
+          "code_id": "DISTINCT_NL",
+          "label": "n/l distinct",
+          "description": "泥 is predominantly n and 來 is predominantly l."
+        },
+        {
+          "code_id": "MERGED_L",
+          "label": "n/l merged to l",
+          "description": "泥 is predominantly l, merging with 來."
+        },
+        {
+          "code_id": "MERGED_N",
+          "label": "n/l merged to n",
+          "description": "來 is predominantly n, merging with 泥."
+        },
+        {
+          "code_id": "PARTIAL",
+          "label": "partial merger",
+          "description": "One of the 泥 cells has merged but the other has not."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other",
+          "description": "The n/l pattern does not fit the canonical types."
+        }
+      ],
+      "selector": {
+        "table": "isogloss"
+      }
+    },
+    {
+      "id": "ISO_07",
+      "name": "韻尾保守指數",
+      "domain": "isogloss",
+      "domain_group": "isogloss",
+      "description": "-p/-t/-k/-m/-n/-ŋ 六類韻尾中，保留比例≥50%的類型數。",
+      "mc_condition": "全部對齊字音",
+      "target_slot": "bundle",
+      "reflex_metric": "iso_coda",
+      "min_sample_size": 1,
+      "sample_unit": "component",
+      "state_rule": "Composite bundle: each diagnostic component contributes one point; the state is the score band (e.g. 4/4 FULL). support_count is the number of satisfied components.",
+      "codes": [
+        {
+          "code_id": "CONSERVATIVE_6",
+          "label": "six codas retained",
+          "description": "All of -p -t -k -m -n -ŋ are retained."
+        },
+        {
+          "code_id": "MOSTLY_5",
+          "label": "five codas retained",
+          "description": "Five of the six codas are retained."
+        },
+        {
+          "code_id": "MODERATE_4",
+          "label": "four codas retained",
+          "description": "Four of the six codas are retained."
+        },
+        {
+          "code_id": "REDUCED_3",
+          "label": "three codas retained",
+          "description": "Three of the six codas are retained."
+        },
+        {
+          "code_id": "HEAVILY_REDUCED",
+          "label": "two or fewer codas",
+          "description": "Two or fewer of the six codas are retained."
+        }
+      ],
+      "selector": {
+        "table": "isogloss"
+      }
+    },
+    {
+      "id": "ISO_08",
+      "name": "聲調創新指數",
+      "domain": "isogloss",
+      "domain_group": "isogloss",
+      "description": "調類數目與入聲／去聲／上聲陰陽分立的組合類型。",
+      "mc_condition": "全部對齊字音",
+      "target_slot": "bundle",
+      "reflex_metric": "iso_tone",
+      "min_sample_size": 1,
+      "sample_unit": "component",
+      "state_rule": "Composite bundle: each diagnostic component contributes one point; the state is the score band (e.g. 4/4 FULL). support_count is the number of satisfied components.",
+      "codes": [
+        {
+          "code_id": "SIX_STANDARD",
+          "label": "six-tone standard Hakka",
+          "description": "Six tones with 入聲 split but 去聲 merged."
+        },
+        {
+          "code_id": "SIX_SPLIT_QU",
+          "label": "six tones with 去聲 split",
+          "description": "Six tones with an independent or re-assigned 陽去."
+        },
+        {
+          "code_id": "SEVEN_SPLIT_QU",
+          "label": "seven or more tones with 去聲 split",
+          "description": "≥7 tones and an independent 陽去."
+        },
+        {
+          "code_id": "FIVE_TINGZHOU",
+          "label": "five-tone Tingzhou type",
+          "description": "Five tones, 陰/陽去 split and entering-coda loss."
+        },
+        {
+          "code_id": "REDUCED",
+          "label": "reduced inventory",
+          "description": "Four or fewer tones."
+        },
+        {
+          "code_id": "OTHER",
+          "label": "other tone system",
+          "description": "A tone system outside the canonical types."
+        }
+      ],
+      "selector": {
+        "table": "isogloss"
+      }
+    },
+    {
+      "id": "ISO_09",
+      "name": "文白異讀異質度",
+      "domain": "isogloss",
+      "domain_group": "isogloss",
+      "description": "16 個中古調類×清濁格的調類分佈平均熵，反映文白／層次混雜程度。",
+      "mc_condition": "全部對齊字音",
+      "target_slot": "bundle",
+      "reflex_metric": "iso_strata",
+      "min_sample_size": 1,
+      "sample_unit": "tone_cell",
+      "state_rule": "Composite bundle: each diagnostic component contributes one point; the state is the score band (e.g. 4/4 FULL). support_count is the number of satisfied components.",
+      "codes": [
+        {
+          "code_id": "LOW",
+          "label": "low heterogeneity",
+          "description": "Mean tone-cell entropy < 0.5 bit."
+        },
+        {
+          "code_id": "MODERATE",
+          "label": "moderate heterogeneity",
+          "description": "Mean tone-cell entropy 0.5–1.2 bit."
+        },
+        {
+          "code_id": "HIGH",
+          "label": "high heterogeneity",
+          "description": "Mean tone-cell entropy > 1.2 bit."
+        }
+      ],
+      "selector": {
+        "table": "isogloss"
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+# WP4 Scientific Experiment Contract — Paper #2A (RQ1-RQ5)
+# Working Title: Quantitative Phylogenetics, Real-Time Sound Change, and Automated Error Auditing Across 229 Hakka and She Varieties (1860-2024)
+
+version: "1.0"
+python_bin: ".venv/bin/python"
+
+shared_inputs:
+  cldf_wordlist_dir: "cldf/wordlist"
+  cldf_structure_dir: "cldf/structure"
+  normalized_chars: "data/normalized_chars.tsv.gz"
+  mc_aligned: "data/mc/mc_aligned_231.tsv.gz"
+  mc_catalog: "data/mc/mc_feature_catalog.json"
+  mc_innovations: "data/mc/mc_innovations_231.tsv"
+  w1_mcpdict_bugs: "data/mcpdict_bug_candidates.tsv"
+  subgroup_fix_map: "data/subgroup_fix_map.json"
+  clts_catalog: ".cache/clts"
+  rime_hakka_dir: "../rime-hakka"
+  mcpdict_raw_dir: "../Hagngi-Data/web/mcpdict/data"
+
+global_methodological_rules:
+  - "ALL random seeds fixed to 42; ALL outputs deterministic across reruns."
+  - "NEVER pool simplified-only aliases (Form_Script == '簡'), quarantined dirty rows (Is_Dirty == 1 with empty Segments), multisyllable entries (Is_Multisyllable == 1), or □ (CHAR_U25A1) into phylogenetic or sound-change counts."
+  - "NEVER mix tone_class numbers with Chao 5-level tone_contour pitch values in distance metrics."
+  - "ALL multiple-hypothesis statistical tests MUST report both raw p-values and Holm-Bonferroni adjusted q-values, plus effect sizes and 95% confidence intervals."
+  - "ALL figures saved in both publication vector PDF (300 dpi, clean sans-serif/CJK-safe font or English labels for international ACL/CL submission!) and PNG preview."
+  - "Every worker writes ONLY inside its assigned work/wp4_exp/<worker>/ directory and includes a pytest verification suite + SUMMARY.md."
+
+workers:
+  e1_phylo_she:
+    rq: "RQ1 + RQ2"
+    out_dir: "work/wp4_exp/e1_phylo_she"
+  e2_islands:
+    rq: "RQ3"
+    out_dir: "work/wp4_exp/e2_islands"
+  e3_diachronic:
+    rq: "RQ4"
+    out_dir: "work/wp4_exp/e3_diachronic"
+  e4_surprisal:
+    rq: "RQ5"
+    out_dir: "work/wp4_exp/e4_surprisal"
