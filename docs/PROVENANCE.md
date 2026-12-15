@@ -14,9 +14,9 @@ companion to `specs/cldf_contract.yaml` and `specs/mc_innovation_schema.yaml`.
 
 ## 1. Dataset at a glance
 
-| Module | Metadata | Tables |
+| Module | Metadata | Tables (Public v0.1.0) |
 |---|---|---|
-| Wordlist | `cldf/wordlist/Wordlist-metadata.json` | `languages.csv`, `parameters.csv`, `forms.csv`, `cognates.csv`, `sources.bib` |
+| Wordlist | `cldf/wordlist/Wordlist-metadata.json` | `languages.csv`, `parameters.csv`, `forms.csv`, `sources.bib` |
 | StructureDataset | `cldf/structure/StructureDataset-metadata.json` | `languages.csv`, `parameters.csv`, `codes.csv`, `values.csv`, `sources.bib` |
 
 The Wordlist is the released dataset. The StructureDataset is compiled from
@@ -25,17 +25,18 @@ W4's Middle Chinese alignment/innovation output and is present only when
 `fixtures/mock_mc/` so the StructureDataset path can be tested end-to-end
 before W4 freezes its full matrix.
 
-### Wordlist row counts (real Batch-1 build)
+### Wordlist row counts (Public v0.1.0 vs. full manuscript evaluation)
 
-| Table | Rows | Notes |
-|---|---:|---|
-| `languages.csv` | 244 | 229 base + 2 Meixian slices + 13 Tongyong comparison points |
-| `parameters.csv` | 19,122 | 17,775 character parameters + 1,347 Tongyong concepts |
-| `forms.csv` | 732,188 | 706,722 base character readings + 7,601 Meixian slice rows + 17,865 Tongyong forms |
-| `cognates.csv` | 17,865 | one cognate assignment per Tongyong form; 5,201 distinct cognate sets |
-| `sources.bib` | 22 entries | every citekey used by `Source` is defined |
+| Table | Public v0.1.0 | Full manuscript (+13 Tongyong, non-redistributed) | Notes |
+|---|---:|---:|---|
+| `languages.csv` | **231** | 244 | 229 base + 2 Meixian slices (`+13` Tongyong sites withheld) |
+| `parameters.csv` | **17,775** | 19,122 | 17,775 character parameters (`+1,347` Tongyong concepts withheld) |
+| `forms.csv` | **714,323** | 732,188 | 706,722 base character readings + 7,601 Meixian slice rows (`+17,865` Tongyong forms withheld) |
+| `cognates.csv` | — | 17,865 | Excluded from public release (5,201 Tongyong cognate sets retained only in private manuscript archive) |
+| `sources.bib` | **21 entries** | 22 entries | every citekey used by `Source` is defined |
 
-`forms.csv` has 714,323 character rows and 17,865 Tongyong rows. The 7,601
+In the public v0.1.0 release, `forms.csv` contains **714,323** character rows
+(706,722 base readings + 7,601 Meixian-slice rows). The 7,601
 Meixian-slice rows are intentional duplicates of parent `meixian` readings (see
 §4). The only dropped character readings are the two `lpa` placeholder rows
 from `mcp:1860新安` and `mcp:平遠`; three multisyllable, audited rows are
@@ -43,17 +44,19 @@ retained with `Is_Multisyllable=1` and `Is_Dirty=1`.
 
 ## 2. Language inventory
 
-### 2.1 Sources of the 244 lects
+### 2.1 Sources of the 231 public lects (+13 non-redistributed evaluation points)
 
-* **229 base lects** — `dialects` table of
+* **229 base lects (public)** — `dialects` table of
   `../hakka/python/src/pyhakka/data/hakka.sqlite3`
   (1 standard + 10 core + 6 Taiwan + 212 MCPDict).
-* **2 diachronic slices** — `meixian-1995` (source contains `梅縣詞典`) and
+* **2 diachronic slices (public)** — `meixian-1995` (source contains `梅縣詞典`) and
   `meixian-2020` (source contains `標準音詞典`), split from the merged
   `meixian` lect as required by the contract.
-* **13 Tongyong comparison points** — the representative dialects of
-  羅美珍、林立芳、饒長溶 (eds.) *客家話通用詞典* (2004), with slugs
-  `ty:changting` … `ty:shangyou`.
+* **13 Tongyong comparison points (manuscript evaluation only; excluded from public release)** —
+  the representative dialects of 羅美珍、林立芳、饒長溶 (eds.) *客家話通用詞典*
+  (2004), with slugs `ty:changting` … `ty:shangyou`, used strictly for local
+  RQ1 lexical-cognacy evaluation and omitted from public redistribution under
+  our copyright firewall.
 
 `Original_Slug` preserves the upstream slug verbatim (`mcp:1860新安`,
 `ty:qujiang-maba`, `meixian-1995`, …). CLDF `ID` values are pure ASCII.
@@ -208,24 +211,25 @@ same treatment of `clts_broad`.
 
 ## 6. License stratification
 
-Every language row carries one of three machine-readable licenses in
-`Source_License`:
+Every public language row (231 total) carries one of three machine-readable
+licenses in `Source_License`:
 
-| License | Rows | Scope |
+| License | Public v0.1.0 Rows | Scope |
 |---|---:|---|
 | `MIT` | 212 | MCPDict-derived lects (including the four historical slices) |
-| `CC BY 4.0` | 26 | HakkaCL standard/core tables, Meixian slices, Tongyong factual extraction |
+| `CC BY 4.0` | 13 | HakkaCL standard (1) + core tables (10) + Meixian diachronic slices (2) |
 | `CC BY-ND 3.0 TW` | 6 | Taiwan MOE Hakka Dictionary lects |
 
 The upstream `MIT / CC BY 4.0` dual license on `hongkong-newterritories` is
 collapsed to `CC BY 4.0` in the machine-readable column; both upstream licenses
 remain compatible and the dual status is documented here.
 
-The Tongyong 2004 dictionary is not an openly licensed text. Only factual
-character/pronunciation and cognate assignments were re-expressed; no
-definitions, example sentences, or editorial prose are present. The derived
-factual table is released under the project's CC BY 4.0 curation license, with
-the dictionary cited in `Reference` and `sources.bib`.
+The Tongyong 2004 dictionary (*Kejiahua Tongyong Cidian*, Luo et al., 2004) is
+an in-copyright lexical compilation. Even though our manuscript evaluation
+stripped all definitions, glosses, and example sentences down to abstract
+concept/cognate IDs, the entire 13-point Tongyong layer (`ty_*` / `cognates.csv`)
+is **withheld from the public v0.1.0 distribution** out of strict copyright
+deference.
 
 ## 7. Copyright firewall
 

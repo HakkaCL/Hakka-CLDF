@@ -1010,6 +1010,18 @@
     "mandarin_modern_share": 0.1533,
     "mandarin_historical_share": 0.5,
     "mandarin_aligned_share": 0.6533,
+    "top500_control": {
+      "Q1_DATA_BUG_CANDIDATE": {
+        "total": 50,
+        "mandarin_aligned": 0,
+        "mandarin_aligned_share": 0.0
+      },
+      "Q3_LOCAL_WENBAI_OR_CONTACT": {
+        "total": 450,
+        "mandarin_aligned": 1,
+        "mandarin_aligned_share": 0.0022
+      }
+    },
     "examples_by_stratum": {
       "mandarin_historical": [
         {

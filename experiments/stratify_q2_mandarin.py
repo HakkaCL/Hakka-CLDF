@@ -272,6 +272,56 @@ def load_historical_readings(
     )
 
 
+def compute_top500_control(top500_path: Path) -> dict[str, dict[str, Any]]:
+    """Apply the identical Mandarin-alignment check to top500_surprisal_audit.tsv."""
+    if not top500_path.is_file():
+        return {}
+    by_quad: dict[str, dict[str, int]] = {}
+    with top500_path.open("r", encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh, delimiter="\t"):
+            q = r["quadrant"]
+            rec = by_quad.setdefault(q, {"total": 0, "mandarin_aligned": 0})
+            rec["total"] += 1
+            obs = r["observed_syllable"].split("|")
+            exp = r["mc_expected_syllable"].split("|")
+            if len(obs) != 5 or len(exp) != 5:
+                continue
+            i_on, i_med, i_nuc, i_cod, i_ton = obs
+            e_on, e_med, e_nuc, e_cod, e_ton = exp
+            diff_dims: list[str] = []
+            if i_on != e_on:
+                diff_dims.append("onset")
+            if (i_med, i_nuc, i_cod) != (e_med, e_nuc, e_cod):
+                diff_dims.append("rhyme")
+            if i_ton != e_ton:
+                diff_dims.append("tone")
+            pys_num = pinyin(r["char"], style=Style.TONE3, heteronym=True)[0]
+            best_match = 0
+            for py in pys_num:
+                m_ini, m_fin, m_ton = split_pinyin(py)
+                m_cnt = 0
+                if "tone" in diff_dims and i_ton in MAND_TONE_TO_HAKKA.get(m_ton, set()):
+                    m_cnt += 1
+                if "onset" in diff_dims and i_on in MAND_INIT_TO_HAKKA.get(m_ini, set()):
+                    m_cnt += 1
+                if "rhyme" in diff_dims and mandarin_rhyme_compatible(m_fin, i_med, i_nuc, i_cod):
+                    m_cnt += 1
+                if m_cnt > best_match:
+                    best_match = m_cnt
+            if diff_dims and best_match == len(diff_dims):
+                rec["mandarin_aligned"] += 1
+    out: dict[str, dict[str, Any]] = {}
+    for q, rec in sorted(by_quad.items()):
+        tot = rec["total"]
+        ma = rec["mandarin_aligned"]
+        out[q] = {
+            "total": tot,
+            "mandarin_aligned": ma,
+            "mandarin_aligned_share": round(ma / tot, 4) if tot else 0.0,
+        }
+    return out
+
+
 def stratify_candidates(
     candidates_path: Path = CANDIDATES_PATH,
     results_path: Path = RESULTS_PATH,
@@ -375,6 +425,7 @@ def stratify_candidates(
 
     total = len(enriched_rows)
     mand_total = counts["mandarin_modern"] + counts["mandarin_historical"]
+    top500_ctrl = compute_top500_control(candidates_path.parent / "top500_surprisal_audit.tsv")
     summary = {
         "total_candidates": total,
         "native": counts["native"],
@@ -385,6 +436,7 @@ def stratify_candidates(
         "mandarin_modern_share": round(counts["mandarin_modern"] / total, 4) if total else 0.0,
         "mandarin_historical_share": round(counts["mandarin_historical"] / total, 4) if total else 0.0,
         "mandarin_aligned_share": round(mand_total / total, 4) if total else 0.0,
+        "top500_control": top500_ctrl,
         "examples_by_stratum": dict(examples_by_stratum),
     }
 

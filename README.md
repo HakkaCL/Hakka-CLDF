@@ -42,17 +42,17 @@ Hakka-CLDF/
   tests/                   # pycldf 校驗、覆蓋率與版權防火牆測試套件
 ```
 
-> 註：`cldf/wordlist/forms.csv`（約 85 MB）與大型中間表 `data/normalized_chars.tsv.gz`、`data/mc/mc_aligned_231.tsv.gz` 依 `.gitignore` 排除於 Git 之外，可由本地 `scripts/build_cldf.py` 確定性重建。
+> 註：`cldf/wordlist/forms.csv`（約 82 MB）與大型中間表 `data/normalized_chars.tsv.gz`、`data/mc/mc_aligned_231.tsv.gz` 依 `.gitignore` 排除於 Git 之外；可直接自 [GitHub Releases (`v0.1.0`)](https://github.com/HakkaCL/Hakka-CLDF/releases/tag/v0.1.0) 下載預編譯之 `hakka-cldf-v0.1.0-cldf.tar.gz`（含 SHA-256 校驗碼），或由本地 `scripts/build_cldf.py` 確定性重建。
 
 ---
 
 ## 本機重建與驗證
 
-需 Python 3.10+ 與相鄰倉庫 `../hakka`（含 `PyHakka v0.3+` SQLite 資料庫）：
+需 Python 3.10+ 與相鄰倉庫 `../hakka`（含 `PyHakka v0.3+` SQLite 資料庫）；若需重跑 E4 普通話分層腳本另需 `pypinyin`：
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install pycldf pyclts pyyaml pytest
+.venv/bin/pip install pycldf pyclts pyyaml pytest numpy scipy pandas matplotlib scikit-learn pypinyin
 
 # 編譯 CLDF Wordlist 與 StructureDataset（需已備妥 data/normalized_chars.tsv.gz 與 data/mc/）
 .venv/bin/python scripts/build_cldf.py --data-dir data --mc-dir data/mc --out-dir cldf
@@ -65,7 +65,10 @@ python3 -m venv .venv
 
 ---
 
-## 授權與資料來源
+## 授權、資料分層與引用
 
 - **程式碼與腳本**：[MIT License](LICENSE)。
-- **數據授權與版權防火牆**：本公開倉庫僅收錄純開源授權層的客觀讀音與音韻演變事實，**嚴格排除任何版權詞典釋義、例句及受限書目詞表**；全部資料均逐行保留上游來源與授權標記（[MCPDict](https://github.com/osfans/MCPDict) `MIT`、HKILANG `MIT`、[`Hakka-Char-Tables`](https://github.com/HakkaCL/Hakka-Char-Tables) `CC BY 4.0`、臺灣教育部《臺灣客語辭典》`CC BY-ND 3.0 TW`、[nk2028/qieyun-data](https://github.com/nk2028/qieyun-data) `CC0` / `CC BY 4.0`），詳見 [docs/PROVENANCE.md](docs/PROVENANCE.md)。
+- **兩層版權防火牆（Public v0.1.0 vs. 論文評估層）**：
+  - **本公開倉庫（v0.1.0）**僅收錄純開源授權層的 **231 個語言條目**（229 基礎變體＋2 梅縣歷時斷面）、**17,775 個漢字參數**、**714,323 條 CLTS/BIPA 讀音**、**21 條 BibTeX 來源**與 **231 × 105 中古音結構矩陣**，**嚴格排除任何版權詞典釋義、例句及受限書目詞表**；全部資料均逐行保留上游來源與授權標記（[MCPDict](https://github.com/osfans/MCPDict) `MIT`、HKILANG `MIT`、[`Hakka-Char-Tables`](https://github.com/HakkaCL/Hakka-Char-Tables) `CC BY 4.0`、臺灣教育部《臺灣客語辭典》`CC BY-ND 3.0 TW`、[nk2028/qieyun-data](https://github.com/nk2028/qieyun-data) `CC0` / `CC BY 4.0`），詳見 [docs/PROVENANCE.md](docs/PROVENANCE.md)。
+  - **論文受限評估層（不隨本公開倉庫再散布）**：配套論文在 RQ1 額外對照之 13 點《客家話通用詞典》（羅美珍等，2004）概念同源矩陣（1,347 概念、17,865 條詞形／同源編碼）出於版權尊重不公開再散布，僅於論文私有複現檔保留；其餘 229 變體音韻、支序、方言島、百年歷時音變與驚奇度審計皆可完全基於本公開倉庫複現。
+- **學術引用**：詳見 [CITATION.cff](CITATION.cff)。
