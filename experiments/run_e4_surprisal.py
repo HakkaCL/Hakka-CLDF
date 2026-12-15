@@ -2388,6 +2388,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         json.dumps(jsonable(leakage), indent=2, ensure_ascii=False), encoding="utf-8")
     (out_dir / "results_e4.json").write_text(
         json.dumps(jsonable(results), indent=2, ensure_ascii=False), encoding="utf-8")
+    try:
+        from stratify_q2_mandarin import stratify_candidates
+        stratify_candidates(
+            candidates_path=out_dir / "substratum_candidates.tsv",
+            results_path=out_dir / "results_e4.json",
+        )
+    except ImportError:
+        pass
     write_summary(results, out_dir)
 
     if not args.no_figures:

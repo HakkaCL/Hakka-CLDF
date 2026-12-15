@@ -999,5 +999,240 @@
     "tolerance": 1e-08,
     "passed": true
   },
-  "runtime_sec": 83.88174891471863
+  "runtime_sec": 83.88174891471863,
+  "q2_mandarin_stratification": {
+    "total_candidates": 150,
+    "native": 52,
+    "mandarin_modern": 23,
+    "mandarin_historical": 75,
+    "mandarin_aligned_total": 98,
+    "native_share": 0.3467,
+    "mandarin_modern_share": 0.1533,
+    "mandarin_historical_share": 0.5,
+    "mandarin_aligned_share": 0.6533,
+    "examples_by_stratum": {
+      "mandarin_historical": [
+        {
+          "rank": 1,
+          "char": "拖",
+          "example_ipa": "tʰo1",
+          "mc_pos": "透開一歌去",
+          "mandarin_pinyin": "tuō",
+          "n_dialects": 92,
+          "hist_1860_1926_ipa": "1900梅惠:tʰo1 | 1919汀州:tʰo1 | 1926綜合:tʰo1 | 1926綜合:tʰo5"
+        },
+        {
+          "rank": 2,
+          "char": "摸",
+          "example_ipa": "mo1",
+          "mc_pos": "明一模平",
+          "mandarin_pinyin": "mō",
+          "n_dialects": 78,
+          "hist_1860_1926_ipa": "1860新安:mo1 | 1900梅惠:mo1 | 1900梅惠:mio1 | 1919汀州:mo1 | 1926綜合:mo1 | 1926綜合:mio1 | 1926綜合:mok7"
+        },
+        {
+          "rank": 3,
+          "char": "跳",
+          "example_ipa": "tʰiau5",
+          "mc_pos": "定開四蕭平",
+          "mandarin_pinyin": "tiào",
+          "n_dialects": 78,
+          "hist_1860_1926_ipa": "1860新安:tʰiau2 | 1900梅惠:tʰiau5 | 1900梅惠:tʰiau2 | 1919汀州:tʰiɑ͡ɔ5 | 1926綜合:tʰiau2 | 1926綜合:tʰiau3 | 1926綜合:tʰiau5"
+        },
+        {
+          "rank": 4,
+          "char": "搭",
+          "example_ipa": "tap7",
+          "mc_pos": "透開一談入",
+          "mandarin_pinyin": "dā",
+          "n_dialects": 75,
+          "hist_1860_1926_ipa": "1860新安:tap7 | 1900梅惠:tap7 | 1926綜合:tap7"
+        },
+        {
+          "rank": 5,
+          "char": "慌",
+          "example_ipa": "fɔŋ1",
+          "mc_pos": "曉合一唐上",
+          "mandarin_pinyin": "huāng",
+          "n_dialects": 73,
+          "hist_1860_1926_ipa": "1900梅惠:foŋ1 | 1926綜合:foŋ3"
+        },
+        {
+          "rank": 8,
+          "char": "缸",
+          "example_ipa": "kɔŋ1",
+          "mc_pos": "匣二江平",
+          "mandarin_pinyin": "gāng",
+          "n_dialects": 68,
+          "hist_1860_1926_ipa": "1900梅惠:koŋ1 | 1926綜合:koŋ1"
+        },
+        {
+          "rank": 10,
+          "char": "套",
+          "example_ipa": "tʰau5",
+          "mc_pos": "透開一豪上",
+          "mandarin_pinyin": "tào",
+          "n_dialects": 64,
+          "hist_1860_1926_ipa": "1900梅惠:tʰau5 | 1926綜合:tʰau5"
+        },
+        {
+          "rank": 12,
+          "char": "棍",
+          "example_ipa": "kun5",
+          "mc_pos": "匣合一魂上",
+          "mandarin_pinyin": "gùn",
+          "n_dialects": 60,
+          "hist_1860_1926_ipa": "1900梅惠:kun5 | 1919汀州:kueŋ5 | 1926綜合:kun5"
+        }
+      ],
+      "native": [
+        {
+          "rank": 6,
+          "char": "母",
+          "example_ipa": "mu1",
+          "mc_pos": "明一侯上",
+          "mandarin_pinyin": "mǔ",
+          "n_dialects": 69,
+          "hist_1860_1926_ipa": "1860新安:mi1 | 1900梅惠:mu1 | 1900梅惠:mu3 | 1926綜合:mu1"
+        },
+        {
+          "rank": 7,
+          "char": "蚊",
+          "example_ipa": "mun1",
+          "mc_pos": "明三C文平",
+          "mandarin_pinyin": "wén",
+          "n_dialects": 69,
+          "hist_1860_1926_ipa": "1900梅惠:mun1 | 1919汀州:mɛŋ1 | 1926綜合:mun1"
+        },
+        {
+          "rank": 9,
+          "char": "猫",
+          "example_ipa": "miau5",
+          "mc_pos": "明三B宵平",
+          "mandarin_pinyin": "māo",
+          "n_dialects": 68,
+          "hist_1860_1926_ipa": "1900梅惠:miau2 | 1900梅惠:miau5 | 1926綜合:miau5"
+        },
+        {
+          "rank": 11,
+          "char": "褲",
+          "example_ipa": "fu5",
+          "mc_pos": "溪一模去",
+          "mandarin_pinyin": "kù",
+          "n_dialects": 63,
+          "hist_1860_1926_ipa": "1900梅惠:fu5 | 1900梅惠:kʰu5 | 1926綜合:fu5 | 1926綜合:kʰu5"
+        },
+        {
+          "rank": 15,
+          "char": "鳥",
+          "example_ipa": "tiau1",
+          "mc_pos": "端開四蕭上",
+          "mandarin_pinyin": "niǎo",
+          "n_dialects": 56,
+          "hist_1860_1926_ipa": "1860新安:tiau1 | 1900梅惠:ŋiau3 | 1900梅惠:niau3 | 1900梅惠:tiau1 | 1919汀州:tiɑ͡ɔ1 | 1926綜合:niau3 | 1926綜合:niau1"
+        },
+        {
+          "rank": 35,
+          "char": "膝",
+          "example_ipa": "tsʰit7",
+          "mc_pos": "心開三真入",
+          "mandarin_pinyin": "xī",
+          "n_dialects": 39,
+          "hist_1860_1926_ipa": "1900梅惠:tsʰit7 | 1926綜合:tsʰit7"
+        },
+        {
+          "rank": 36,
+          "char": "躁",
+          "example_ipa": "tsʰau5",
+          "mc_pos": "精開一豪去",
+          "mandarin_pinyin": "zào",
+          "n_dialects": 39,
+          "hist_1860_1926_ipa": "1900梅惠:tsʰau5 | 1926綜合:tsʰau5"
+        },
+        {
+          "rank": 41,
+          "char": "聾",
+          "example_ipa": "luŋ1",
+          "mc_pos": "來一東平",
+          "mandarin_pinyin": "lóng",
+          "n_dialects": 38,
+          "hist_1860_1926_ipa": "1900梅惠:luŋ1 | 1919汀州:luŋ1 | 1926綜合:luŋ1"
+        }
+      ],
+      "mandarin_modern": [
+        {
+          "rank": 13,
+          "char": "台",
+          "example_ipa": "tʰɔi2",
+          "mc_pos": "透開一咍平",
+          "mandarin_pinyin": "tái",
+          "n_dialects": 57,
+          "hist_1860_1926_ipa": ""
+        },
+        {
+          "rank": 18,
+          "char": "拼",
+          "example_ipa": "pʰin1",
+          "mc_pos": "幫二耕平",
+          "mandarin_pinyin": "pīn",
+          "n_dialects": 53,
+          "hist_1860_1926_ipa": "1926綜合:pin5 | 1926綜合:pin3"
+        },
+        {
+          "rank": 25,
+          "char": "估",
+          "example_ipa": "ku1",
+          "mc_pos": "見一模上",
+          "mandarin_pinyin": "gū",
+          "n_dialects": 45,
+          "hist_1860_1926_ipa": "1900梅惠:ku3 | 1919汀州:ku3 | 1926綜合:ku3 | 1926綜合:ku5"
+        },
+        {
+          "rank": 26,
+          "char": "礦",
+          "example_ipa": "kʰɔŋ5",
+          "mc_pos": "見合二庚上",
+          "mandarin_pinyin": "kuàng",
+          "n_dialects": 44,
+          "hist_1860_1926_ipa": "1900梅惠:kʰuaŋ3 | 1926綜合:kuaŋ3"
+        },
+        {
+          "rank": 38,
+          "char": "蝦",
+          "example_ipa": "ha1",
+          "mc_pos": "匣開二麻平",
+          "mandarin_pinyin": "xiā",
+          "n_dialects": 39,
+          "hist_1860_1926_ipa": "1900梅惠:ha2 | 1926綜合:ha2"
+        },
+        {
+          "rank": 42,
+          "char": "闖",
+          "example_ipa": "tsʰɔŋ3",
+          "mc_pos": "徹開三侵去",
+          "mandarin_pinyin": "chuǎng",
+          "n_dialects": 36,
+          "hist_1860_1926_ipa": "1900梅惠:tsʰim5 | 1926綜合:tsʰoŋ5"
+        },
+        {
+          "rank": 47,
+          "char": "棵",
+          "example_ipa": "kʰo1",
+          "mc_pos": "溪合一寒上",
+          "mandarin_pinyin": "kē",
+          "n_dialects": 34,
+          "hist_1860_1926_ipa": "1926綜合:kʰo3"
+        },
+        {
+          "rank": 49,
+          "char": "綜",
+          "example_ipa": "tsuŋ1",
+          "mc_pos": "精一冬去",
+          "mandarin_pinyin": "zōng",
+          "n_dialects": 34,
+          "hist_1860_1926_ipa": "1900梅惠:tsuŋ5 | 1926綜合:tsuŋ5"
+        }
+      ]
+    }
+  }
 }

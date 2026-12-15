@@ -52,20 +52,27 @@ Enrichment among high-combined-surprisal readings:
 | `is_strict_island` | 0.223 | 0.197 | 1.17 | 2.3e-42 | 2.3e-42 |
 | `is_she` | 0.115 | 0.050 | 2.46 | 1e-300 | 3e-300 |
 
-## Pan-Hakka substratum lexicon
+## Pan-Hakka irregular readings & Mandarin/Putonghua stratification (Q2)
 
-- **150** character × reflex groups pass the strict High-MC / Low-Peer / shared-across-≥3-varieties filter; the top 150 are released in `substratum_candidates.tsv`.
+- **150** character × reflex groups pass the strict High-MC / Low-Peer / shared-across-≥3-varieties filter (`substratum_candidates.tsv`).
+- **Crucial methodological stratification (`experiments/stratify_q2_mandarin.py`)**: Because Modern Putonghua promotion and earlier Guanhua vernacular diffusion shift many dialects simultaneously away from *Guangyun*, they also produce High-MC + Low-Peer surprisal (Q2). Cross-referencing Standard Mandarin phonology with **1860–1926 pre-Putonghua historical Hakka texts** (`1860新安`, `1900梅惠`, `1919汀州`, `1926綜合`) decomposes the 150 Q2 groups into three distinct strata:
+  - **`native` (泛客固有異讀／底層候選): 52 / 150 (34.7%)** — departs from *both* *Guangyun* and Modern Mandarin (e.g. `母 mu1` vs. `mǔ`, `蚊 mun1` vs. `wén`, `猫 miau5` vs. `māo`, `褲 fu5` vs. `kù`, `鳥 tiau1` vs. `niǎo`, `膝 tsʰit7` vs. `xī`, `聾 luŋ1` vs. `lóng`, `梯 tʰoi1` vs. `tī`, `杉 tsʰam5` vs. `shān`).
+  - **`mandarin_modern` (現代推普滲透，1860–1926 未見): 23 / 150 (15.3%)** — matches Putonghua and is absent from pre-1926 texts where regular *Guangyun* forms still prevailed (e.g. `台 tʰɔi2` ~ `tái`, `拼 pʰin1` ~ `pīn`, `估 ku1` ~ `gū`, `礦 kʰɔŋ5` ~ `kuàng`, `蝦 ha1` ~ `xiā`, `闖 tsʰɔŋ3` ~ `chuǎng`, `杉 sa1` ~ `shān`).
+  - **`mandarin_historical` (官話／通語共向俗讀，1860–1926 已見並受推普強化): 75 / 150 (50.0%)** — matches Putonghua and already appeared alongside or replacing *Guangyun* readings in 1860–1926 texts (e.g. `拖 tʰo1` ~ `tuō`, `摸 mo1` ~ `mō`, `跳 tʰiau5` ~ `tiào`, `搭 tap7` ~ `dā`, `慌 fɔŋ1` ~ `huāng`, `缸 kɔŋ1` ~ `gāng`).
 
-| Char | Reflex | Varieties | MC bits | Peer bits |
-|---|---|---:|---:|---:|
-| 拖 | `tʰ|∅|o|∅|1` | 92 | 6.66 | 0.93 |
-| 摸 | `m|∅|o|∅|1` | 78 | 9.49 | 0.95 |
-| 跳 | `tʰ|i|a|u|5` | 78 | 8.17 | 1.07 |
-| 搭 | `t|∅|a|p|7` | 75 | 6.67 | 1.31 |
-| 慌 | `f|∅|ɔ|ŋ|1` | 73 | 5.77 | 0.86 |
-| 母 | `m|∅|u|∅|1` | 69 | 6.77 | 0.87 |
-| 蚊 | `m|∅|u|n|1` | 69 | 4.97 | 0.91 |
-| 缸 | `k|∅|ɔ|ŋ|1` | 68 | 11.38 | 0.66 |
+| Char | Reflex | Stratum | Mandarin | Varieties | MC bits | Peer bits |
+|---|---|---|---|---:|---:|---:|
+| 母 | `m|∅|u|∅|1` | `native` | `mǔ` | 69 | 6.77 | 0.87 |
+| 蚊 | `m|∅|u|n|1` | `native` | `wén` | 69 | 4.97 | 0.91 |
+| 猫 | `m|i|a|u|5` | `native` | `māo` | 68 | 8.12 | 1.17 |
+| 褲 | `f|∅|u|∅|5` | `native` | `kù` | 63 | 12.16 | 1.14 |
+| 鳥 | `t|i|a|u|1` | `native` | `niǎo` | 56 | 8.51 | 1.17 |
+| 台 | `tʰ|∅|ɔ|i|2` | `mandarin_modern` | `tái` | 57 | 5.24 | 0.77 |
+| 拼 | `pʰ|∅|i|n|1` | `mandarin_modern` | `pīn` | 53 | 13.79 | 0.91 |
+| 估 | `k|∅|u|∅|1` | `mandarin_modern` | `gū` | 45 | 5.27 | 0.81 |
+| 拖 | `tʰ|∅|o|∅|1` | `mandarin_historical` | `tuō` | 92 | 6.66 | 0.93 |
+| 摸 | `m|∅|o|∅|1` | `mandarin_historical` | `mō` | 78 | 9.49 | 0.95 |
+| 跳 | `tʰ|i|a|u|5` | `mandarin_historical` | `tiào` | 78 | 8.17 | 1.07 |
 
 ## Upstream MCPDict QA
 
