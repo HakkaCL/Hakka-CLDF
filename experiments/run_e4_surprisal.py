@@ -58,11 +58,35 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 # Paths and constants
 # ---------------------------------------------------------------------------
 BASE = Path(__file__).resolve().parent.parent
-FORMS_PATH = BASE / "cldf" / "wordlist" / "forms.csv"
-LANG_PATH = BASE / "cldf" / "wordlist" / "languages.csv"
-MC_PATH = BASE / "data" / "mc" / "mc_aligned_231.tsv.gz"
-W1_PATH = BASE / "data" / "mcpdict_bug_candidates.tsv"
+SIBLING_CLDF = BASE.parent / "hakka-cldf"
+DATA_ROOT = BASE if (BASE / "cldf" / "wordlist" / "forms.csv").exists() else SIBLING_CLDF
+FORMS_PATH = DATA_ROOT / "cldf" / "wordlist" / "forms.csv"
+LANG_PATH = DATA_ROOT / "cldf" / "wordlist" / "languages.csv"
+MC_PATH = (
+    BASE / "data" / "mc" / "mc_aligned_231.tsv.gz"
+    if (BASE / "data" / "mc" / "mc_aligned_231.tsv.gz").exists()
+    else DATA_ROOT / "data" / "mc" / "mc_aligned_231.tsv.gz"
+)
+W1_PATH = (
+    BASE / "data" / "mcpdict_bug_candidates.tsv"
+    if (BASE / "data" / "mcpdict_bug_candidates.tsv").exists()
+    else DATA_ROOT / "data" / "mcpdict_bug_candidates.tsv"
+)
 MCPDICT_RAW = BASE.parent / "Hagngi-Data" / "web" / "mcpdict" / "data"
+
+# Known one-to-many Simplified->Traditional phonological collision glyphs that
+# appear without Form_Script=='簡' in mainland MCPDict surveys and align to a
+# distinct Guangyun etymon (e.g., 台=臺, 卤=鹵, 发=發, 几=幾). Excluded from Q2
+# pan-Hakka irregular candidate ranking to prevent script-merger false positives.
+AMBIGUOUS_SIMP_TRAD_MERGERS = frozenset({
+    "台", "卤", "发", "几", "干", "面", "后", "里", "系", "谷", "松", "准",
+    "丑", "斗", "范", "复", "伙", "蒙", "历", "弥", "仆", "签", "舍", "升",
+    "术", "苏", "坛", "万", "余", "郁", "御", "云", "脏", "折", "征", "症",
+    "制", "致", "钟", "筑", "游", "获", "姜", "借", "卷", "困", "刮", "辟",
+    "凭", "曲", "适", "纤", "向", "旋", "叶", "艺", "板", "别", "表", "布",
+    "采", "才", "出", "冬", "回", "家", "克", "秋", "沈", "体", "团", "须",
+    "占", "只", "朱", "注", "冲",
+})
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_OUT = HERE
@@ -509,11 +533,13 @@ MC_LEVELS = {
         ("mc_initial",),
         ("mc_initial", "mc_division"),
         ("mc_initial", "mc_division", "mc_kaihe"),
+        ("mc_initial", "mc_division", "mc_kaihe", "mc_she"),
     ],
     "rhyme": [
-        ("mc_she",),
-        ("mc_she", "mc_division"),
+        ("mc_she", "mc_tone_entering"),
+        ("mc_she", "mc_division", "mc_tone_entering"),
         ("mc_she", "mc_division", "mc_kaihe", "mc_tone_entering"),
+        ("mc_she", "mc_division", "mc_kaihe", "mc_tone_entering", "mc_is_labial"),
     ],
     "tone": [
         ("mc_tone",),
@@ -528,6 +554,7 @@ def build_mc_tables(m: dict, df: pd.DataFrame) -> dict:
     feats = {c: sub[c].to_numpy() for c in
              ("mc_initial", "mc_division", "mc_kaihe", "mc_she", "mc_tone", "mc_voicing")}
     feats["mc_tone_entering"] = np.where(feats["mc_tone"] == "入", "1", "0")
+    feats["mc_is_labial"] = np.where(np.isin(feats["mc_initial"], ["幫", "滂", "並", "明"]), "1", "0")
     tables = {}
     for slot in SLOTS:
         V = m[slot]["V"]
@@ -1120,21 +1147,168 @@ def model_metrics(S: pd.DataFrame, mask: np.ndarray, model: str) -> dict:
     return out
 
 
+def _paired_comparison(S: pd.DataFrame, mask: np.ndarray, mod_a: str, mod_b: str) -> dict:
+    """Paired token-level McNemar and dialect-level Wilcoxon tests on identical rows."""
+    from scipy.stats import binomtest, wilcoxon
+
+    sub = S.loc[mask]
+    a_ok = (
+        sub[f"top1_{mod_a}_onset"].to_numpy(bool)
+        & sub[f"top1_{mod_a}_rhyme"].to_numpy(bool)
+        & sub[f"top1_{mod_a}_tone"].to_numpy(bool)
+    )
+    b_ok = (
+        sub[f"top1_{mod_b}_onset"].to_numpy(bool)
+        & sub[f"top1_{mod_b}_rhyme"].to_numpy(bool)
+        & sub[f"top1_{mod_b}_tone"].to_numpy(bool)
+    )
+    # Discordant pairs: n10 = A correct & B wrong; n01 = A wrong & B correct
+    n10 = int(np.sum(a_ok & ~b_ok))
+    n01 = int(np.sum(~a_ok & b_ok))
+    n_disc = n10 + n01
+    if n_disc > 0:
+        # Normal-approx chi2 with continuity correction (and exact binomial when small)
+        if n_disc <= 5000:
+            p_mcnemar = float(binomtest(n10, n_disc, 0.5).pvalue)
+        else:
+            z = (abs(n10 - n01) - 1.0) / math.sqrt(n_disc)
+            from scipy.stats import norm
+            p_mcnemar = float(max(2.0 * norm.sf(z), 1e-300))
+        chi2 = float((abs(n10 - n01) - 1.0) ** 2 / n_disc)
+    else:
+        p_mcnemar, chi2 = 1.0, 0.0
+
+    # Dialect-level paired Wilcoxon signed-rank test (accounts for within-dialect clustering)
+    tmp = pd.DataFrame({
+        "dialect": sub["Language_ID"].to_numpy(),
+        "a_top1": a_ok.astype(float),
+        "b_top1": b_ok.astype(float),
+        "a_bits": sub[f"surp_{mod_a}_total"].to_numpy(float),
+        "b_bits": sub[f"surp_{mod_b}_total"].to_numpy(float),
+    })
+    by_d = tmp.groupby("dialect", sort=True).mean()
+    d_top1 = (by_d["a_top1"] - by_d["b_top1"]).to_numpy()
+    d_bits = (by_d["a_bits"] - by_d["b_bits"]).to_numpy()
+    n_d = int(len(by_d))
+    if n_d >= 5 and np.any(d_top1 != 0):
+        w_t1, p_w_t1 = wilcoxon(d_top1)
+        w_bt, p_w_bt = wilcoxon(d_bits)
+    else:
+        w_t1, p_w_t1, w_bt, p_w_bt = 0.0, 1.0, 0.0, 1.0
+
+    return {
+        "n_rows": int(len(sub)),
+        "n_dialects": n_d,
+        "delta_top1": float(a_ok.mean() - b_ok.mean()),
+        "delta_bits": float(
+            sub[f"surp_{mod_a}_total"].mean() - sub[f"surp_{mod_b}_total"].mean()
+        ),
+        "mcnemar_a_only": n10,
+        "mcnemar_b_only": n01,
+        "mcnemar_chi2": chi2,
+        "mcnemar_p": float(max(p_mcnemar, 1e-300)),
+        "dialect_mean_delta_top1": float(np.mean(d_top1)),
+        "dialect_median_delta_top1": float(np.median(d_top1)),
+        "dialect_win_rate_top1": float(np.mean(d_top1 > 0)),
+        "dialect_wilcoxon_top1_stat": float(w_t1),
+        "dialect_wilcoxon_top1_p": float(max(float(p_w_t1), 1e-300)),
+        "dialect_mean_delta_bits": float(np.mean(d_bits)),
+        "dialect_median_delta_bits": float(np.median(d_bits)),
+        "dialect_win_rate_bits": float(np.mean(d_bits < 0)),
+        "dialect_wilcoxon_bits_stat": float(w_bt),
+        "dialect_wilcoxon_bits_p": float(max(float(p_w_bt), 1e-300)),
+    }
+
+
+def _weight_cv_sensitivity(S: pd.DataFrame, common_mask: np.ndarray) -> dict:
+    """2-fold character-parity CV over mixture weight w_MC in [0, 1] on common rows."""
+    sub = S.loc[common_mask]
+    grid = [0.00, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50, 0.80, 1.00]
+    p_mc = {sl: np.power(2.0, -sub[f"surp_mc_{sl}"].to_numpy(float)) for sl in SLOTS}
+    p_pr = {sl: np.power(2.0, -sub[f"surp_peer_{sl}"].to_numpy(float)) for sl in SLOTS}
+    par = sub["parity"].to_numpy(int)
+
+    def bits_for(w: float, idx_mask: np.ndarray) -> float:
+        tot = np.zeros(int(idx_mask.sum()), dtype=np.float64)
+        for sl in SLOTS:
+            pm = w * p_mc[sl][idx_mask] + (1.0 - w) * p_pr[sl][idx_mask]
+            tot += -np.log2(np.maximum(pm, 1e-300))
+        return float(tot.mean())
+
+    m0 = par == 0
+    m1 = par == 1
+    m_all = np.ones(len(sub), dtype=bool)
+    curve = []
+    for w in grid:
+        curve.append({
+            "w_mc": w,
+            "bits_all": bits_for(w, m_all),
+            "bits_parity0": bits_for(w, m0) if m0.any() else None,
+            "bits_parity1": bits_for(w, m1) if m1.any() else None,
+        })
+    best_p0 = min(curve, key=lambda r: r["bits_parity0"] if r["bits_parity0"] is not None else 1e9)
+    best_p1 = min(curve, key=lambda r: r["bits_parity1"] if r["bits_parity1"] is not None else 1e9)
+    # Out-of-sample CV: tune w on parity 0, evaluate on parity 1, and vice versa
+    oos_p1 = best_p0["bits_parity1"]
+    oos_p0 = best_p1["bits_parity0"]
+    at_fixed = next(r for r in curve if abs(r["w_mc"] - COMBO_W_MC) < 1e-9)
+    return {
+        "n_common": int(len(sub)),
+        "fixed_w_mc": COMBO_W_MC,
+        "fixed_bits_all": at_fixed["bits_all"],
+        "cv_best_w_on_parity0": best_p0["w_mc"],
+        "cv_best_w_on_parity1": best_p1["w_mc"],
+        "cv_oos_bits_mean": float(0.5 * (oos_p0 + oos_p1)) if (oos_p0 is not None and oos_p1 is not None) else None,
+        "grid": curve,
+    }
+
+
 def calibration_report(S: pd.DataFrame) -> dict:
     n = len(S)
-    masks = {
-        "mc": S["has_mc"].to_numpy(bool),
-        "peer": (S["n_peer_neighbors"].to_numpy() >= 3),
-        "comb": S["has_mc"].to_numpy(bool) & (S["n_peer_neighbors"].to_numpy() >= 3),
+    m_mc = S["has_mc"].to_numpy(bool)
+    m_peer = (S["n_peer_neighbors"].to_numpy() >= 3)
+    m_common = m_mc & m_peer
+    own_masks = {"mc": m_mc, "peer": m_peer, "comb": m_common}
+
+    report = {
+        "evaluation_note": (
+            "Primary 'overall' and 'by_tier' evaluate MC-only, Peer-only, and Combined 2-D on the "
+            "identical common intersection (has_mc & n_peer_neighbors >= 3) for fair comparison. "
+            "Per-model full eligible-domain metrics are reported separately in 'own_coverage'."
+        ),
+        "n_readings_total": int(n),
+        "n_common_intersection": int(m_common.sum()),
+        "overall": {},
+        "by_tier": {},
+        "own_coverage": {"overall": {}, "by_tier": {}},
+        "paired_tests": {},
+        "by_tier_paired": {},
+        "weight_cv_sensitivity": _weight_cv_sensitivity(S, m_common),
     }
-    report = {"overall": {}, "by_tier": {}, "n_readings_total": int(n)}
     tiers = sorted(S["tier_label"].unique())
     for model in ("mc", "peer", "comb"):
-        report["overall"][model] = model_metrics(S, masks[model], model)
+        # Primary: strict common intersection (identical 559,380 rows for all three models)
+        report["overall"][model] = model_metrics(S, m_common, model)
         report["by_tier"][model] = {}
+        # Secondary: per-model own full coverage
+        report["own_coverage"]["overall"][model] = model_metrics(S, own_masks[model], model)
+        report["own_coverage"]["by_tier"][model] = {}
         for tier in tiers:
-            tm = masks[model] & (S["tier_label"].to_numpy() == tier)
-            report["by_tier"][model][tier] = model_metrics(S, tm, model)
+            tm_common = m_common & (S["tier_label"].to_numpy() == tier)
+            tm_own = own_masks[model] & (S["tier_label"].to_numpy() == tier)
+            report["by_tier"][model][tier] = model_metrics(S, tm_common, model)
+            report["own_coverage"]["by_tier"][model][tier] = model_metrics(S, tm_own, model)
+
+    report["paired_tests"]["comb_vs_peer"] = _paired_comparison(S, m_common, "comb", "peer")
+    report["paired_tests"]["comb_vs_mc"] = _paired_comparison(S, m_common, "comb", "mc")
+    report["paired_tests"]["peer_vs_mc"] = _paired_comparison(S, m_common, "peer", "mc")
+    for tier in tiers:
+        tm = m_common & (S["tier_label"].to_numpy() == tier)
+        if tm.any():
+            report["by_tier_paired"][tier] = {
+                "comb_vs_peer": _paired_comparison(S, tm, "comb", "peer"),
+                "comb_vs_mc": _paired_comparison(S, tm, "comb", "mc"),
+            }
     return report
 
 
@@ -1143,7 +1317,7 @@ def calibration_report(S: pd.DataFrame) -> dict:
 # ---------------------------------------------------------------------------
 def add_metadata(S: pd.DataFrame, df: pd.DataFrame) -> pd.DataFrame:
     cols = ["Language_ID", "dialect_slug", "dialect_name", "tier", "tier_label",
-            "is_she", "is_island", "is_historical",
+            "is_she", "is_island", "is_historical", "parity",
             "char", "seq", "raw_ipa", "onset", "rhyme", "tone", "reading_mark",
             "mc_pos", "mc_initial", "mc_division", "mc_she", "mc_tone", "mc_voicing",
             "reflex", "has_mc"]
@@ -1267,6 +1441,14 @@ def build_top500(S: pd.DataFrame) -> pd.DataFrame:
     return T
 
 
+def _canonicalize_q2_reflex(reflex: str) -> str:
+    """Merge purely orthographic mid-back rounded vowel split (ɔ -> o) for Q2 grouping."""
+    parts = str(reflex).split("|")
+    if len(parts) == 5 and parts[2] == "ɔ":
+        parts[2] = "o"
+    return "|".join(parts)
+
+
 def build_substratum(S: pd.DataFrame, char_ndialects: Dict[str, int]) -> pd.DataFrame:
     qual = S["has_mc"].to_numpy(bool) & (S["n_peer_neighbors"].to_numpy() >= 5)
     q_mc = float(np.nanquantile(S.loc[qual, "surp_mc_total"], 0.75))
@@ -1274,7 +1456,9 @@ def build_substratum(S: pd.DataFrame, char_ndialects: Dict[str, int]) -> pd.Data
     obs = S["reflex"].astype(str).to_numpy()
     mc_ref = (S["mc_pred_onset"].astype(str) + "|" + S["mc_pred_rhyme"].astype(str)
               + "|" + S["mc_pred_tone"].astype(str)).to_numpy()
-    cand = (qual & (S["surp_mc_total"].to_numpy(float) >= q_mc)
+    not_ambig_simp = ~S["char"].astype(str).isin(AMBIGUOUS_SIMP_TRAD_MERGERS).to_numpy()
+    cand = (qual & not_ambig_simp
+            & (S["surp_mc_total"].to_numpy(float) >= q_mc)
             & (S["surp_peer_total"].to_numpy(float) <= q_peer)
             & (obs != mc_ref) & (S["n_shared_dialects"].to_numpy(float) >= 3))
     C = S.loc[cand].copy()
@@ -1285,24 +1469,42 @@ def build_substratum(S: pd.DataFrame, char_ndialects: Dict[str, int]) -> pd.Data
             "reflex_global_share", "dialects", "example_raw_ipa",
         ])
     C["obs_reflex"] = obs[cand]
+    C["canon_reflex"] = [_canonicalize_q2_reflex(r) for r in C["obs_reflex"]]
     C["mc_reflex"] = mc_ref[cand]
     C["char_ndialects"] = C["char"].map(char_ndialects).fillna(1).astype(int)
-    C["reflex_share"] = C["n_shared_dialects"] / C["char_ndialects"].clip(lower=1)
-    C = C[C["reflex_share"] < 0.50]
+    # Recompute unified dialect share after merging purely notational o/ɔ variants
+    canon_counts = (
+        C.groupby(["char", "canon_reflex"], sort=False)["Language_ID"]
+        .nunique()
+        .to_dict()
+    )
+    C["canon_n_dialects"] = [
+        canon_counts[(ch, cr)] for ch, cr in zip(C["char"], C["canon_reflex"])
+    ]
+    C["reflex_share"] = C["canon_n_dialects"] / C["char_ndialects"].clip(lower=1)
+    C = C[C["reflex_share"] < 0.75]
     rows = []
-    for (ch, reflex), g in C.groupby(["char", "obs_reflex"], sort=False):
+    for (ch, canon_ref), g in C.groupby(["char", "canon_reflex"], sort=False):
+        n_dial = int(g["Language_ID"].nunique())
+        if n_dial < 3:
+            continue
         expected = g["mc_reflex"].value_counts()
         reg = str(expected.index[0])
+        # Canonicalize expected too when comparing whether the reflex genuinely departs from MC
+        if _canonicalize_q2_reflex(reg) == canon_ref:
+            continue
+        modal_raw_ref = str(g["obs_reflex"].value_counts().index[0])
         dialects = sorted(set(g["dialect_name"].astype(str)))
         rows.append({
             "char": ch,
             "mc_pos": str(g["mc_pos"].value_counts().index[0]),
-            "n_dialects_sharing_irregular": int(g["Language_ID"].nunique()),
-            "shared_irregular_reflex": reflex,
+            "n_dialects_sharing_irregular": n_dial,
+            "shared_irregular_reflex": canon_ref,
+            "modal_broad_reflex": modal_raw_ref,
             "regular_mc_expected": reg,
             "mean_mc_surp": float(g["surp_mc_total"].mean()),
             "mean_peer_surp": float(g["surp_peer_total"].mean()),
-            "reflex_global_share": float(g["reflex_share"].mean()),
+            "reflex_global_share": float(n_dial / max(1, int(g["char_ndialects"].iloc[0]))),
             "dialects": ", ".join(dialects[:20]) + (" ..." if len(dialects) > 20 else ""),
             "example_raw_ipa": str(g["raw_ipa"].iloc[0]),
         })
@@ -1816,7 +2018,8 @@ def plot_fig9(inj: pd.DataFrame, calibration: dict, out_dir: Path):
     ax_pr.legend(loc="lower left", fontsize=8.0)
     ax_pr.grid(alpha=0.2, lw=0.4)
 
-    # Per-tier full-syllable top-1.
+    # Per-tier full-syllable top-1 (strict common intersection for contemporary tiers;
+    # MC-only own coverage for historical slices which have no contemporary peers).
     tier_order = ["core", "standard", "taiwan", "mcpdict_heartland",
                   "mcpdict_she", "mcpdict_island", "mcpdict_historical"]
     tier_labels = ["core", "standard", "Taiwan", "MCP heartland",
@@ -1826,14 +2029,21 @@ def plot_fig9(inj: pd.DataFrame, calibration: dict, out_dir: Path):
     xs = np.arange(len(tier_order))
     for k, model in enumerate(models):
         vals = []
+        n_tiers = []
         for tier in tier_order:
-            rec = calibration["by_tier"][model].get(tier, {})
-            val = rec.get("full_syllable", {}).get("top1", 0.0) if rec.get("n", 0) else 0.0
+            src = (
+                calibration["own_coverage"]["by_tier"][model]
+                if (tier == "mcpdict_historical" and model == "mc")
+                else calibration["by_tier"][model]
+            )
+            rec = src.get(tier, {})
+            n_t = rec.get("n", 0)
+            n_tiers.append(n_t)
+            val = rec.get("full_syllable", {}).get("top1", 0.0) if n_t else 0.0
             vals.append(val)
         bars = ax_tier.bar(xs + (k - 1) * width, vals, width=width,
                            color=model_colors[model], label=model_labels[model], alpha=0.9)
-        for b, v, tier in zip(bars, vals, tier_order):
-            n_tier = calibration["by_tier"][model].get(tier, {}).get("n", 0)
+        for b, v, n_tier in zip(bars, vals, n_tiers):
             if n_tier == 0:
                 b.set_hatch("///")
                 b.set_alpha(0.25)
@@ -2114,9 +2324,9 @@ def write_summary(results: dict, out_dir: Path):
              "weight because the kNN predictor is sharper; the weight is not tuned "
              "on the evaluation rows).")
     L.append("")
-    L.append("## LOCO calibration (all 229 dialects)")
+    L.append("## LOCO calibration — fair common intersection (all 3 models on identical rows)")
     L.append("")
-    L.append("| Model | Coverage | Onset top-1 | Rhyme top-1 | Tone top-1 | "
+    L.append("| Model | Common n | Onset top-1 | Rhyme top-1 | Tone top-1 | "
              "Syllable top-1 | Syllable top-3 (slot) | Syllable top-3 (joint) | Bits / syllable |")
     L.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
     for model, label in (("mc", "MC only"), ("peer", "Peer only"), ("comb", "Combined")):
@@ -2127,9 +2337,27 @@ def write_summary(results: dict, out_dir: Path):
                  f"{r['full_syllable'].get('top3_joint', float('nan')):.3f} | "
                  f"{r['full_syllable']['bits']:.2f} |")
     L.append("")
-    L.append("The combined model improves full-syllable top-1 over both components, "
-             "showing that the diachronic and synchronic axes carry complementary "
-             "information rather than duplicating one another.")
+    pt = results["loco_calibration"]["paired_tests"]
+    c_vs_p = pt["comb_vs_peer"]
+    c_vs_m = pt["comb_vs_mc"]
+    wcv = results["loco_calibration"]["weight_cv_sensitivity"]
+    L.append(
+        f"Paired tests on the identical {c_vs_p['n_rows']:,} common rows ({c_vs_p['n_dialects']} contemporary dialects): "
+        f"Combined vs. Peer ΔTop-1 = {c_vs_p['delta_top1']:+.4f} "
+        f"(McNemar {c_vs_p['mcnemar_a_only']:,} vs. {c_vs_p['mcnemar_b_only']:,}, p = {c_vs_p['mcnemar_p']:.2e}; "
+        f"dialect Wilcoxon bits p = {c_vs_p['dialect_wilcoxon_bits_p']:.2e}, wins in {c_vs_p['dialect_win_rate_bits']:.1%} of dialects); "
+        f"Combined vs. MC ΔTop-1 = {c_vs_m['delta_top1']:+.4f} (dialect Wilcoxon bits p = {c_vs_m['dialect_wilcoxon_bits_p']:.2e}). "
+        f"2-fold character-parity CV selects optimal w_MC = {wcv['cv_best_w_on_parity0']:.2f}/{wcv['cv_best_w_on_parity1']:.2f} "
+        f"(OOS mean {wcv['cv_oos_bits_mean']:.3f} bits vs. fixed w_MC = {wcv['fixed_w_mc']:.2f} at {wcv['fixed_bits_all']:.3f} bits)."
+    )
+    L.append("")
+    own_cal = results["loco_calibration"]["own_coverage"]["overall"]
+    L.append(
+        f"Full per-model eligible coverage (secondary): MC-only n={own_cal['mc']['n']:,} "
+        f"(Top-1 {own_cal['mc']['full_syllable']['top1']:.3f}, {own_cal['mc']['full_syllable']['bits']:.2f} bits); "
+        f"Peer-only n={own_cal['peer']['n']:,} "
+        f"(Top-1 {own_cal['peer']['full_syllable']['top1']:.3f}, {own_cal['peer']['full_syllable']['bits']:.2f} bits)."
+    )
     L.append("")
     L.append("## Synthetic error-injection validation")
     L.append("")

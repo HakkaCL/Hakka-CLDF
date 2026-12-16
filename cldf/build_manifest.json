@@ -1,10 +1,10 @@
 {
   "dataset": "hakka-cldf",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "modules": {
     "wordlist": {
       "dataset": "hakka-cldf",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "module": "wordlist",
       "counts": {
         "languages_total": 231,
@@ -84,7 +84,7 @@
     },
     "structure": {
       "dataset": "hakka-cldf",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "module": "structure",
       "mc_dir": "data/mc",
       "counts": {

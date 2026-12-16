@@ -48,12 +48,22 @@ from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 # ---------------------------------------------------------------------------
 # Paths and deterministic plotting environment
 # ---------------------------------------------------------------------------
-PROJECT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SIBLING_CLDF = REPO_ROOT.parent / "hakka-cldf"
+PROJECT = REPO_ROOT if (REPO_ROOT / "cldf" / "wordlist" / "forms.csv").exists() else SIBLING_CLDF
 WORDLIST_DIR = PROJECT / "cldf" / "wordlist"
 STRUCTURE_DIR = PROJECT / "cldf" / "structure"
-MC_INNOVATIONS = PROJECT / "data" / "mc" / "mc_innovations_231.tsv"
+MC_INNOVATIONS = (
+    REPO_ROOT / "data" / "mc" / "mc_innovations_231.tsv"
+    if (REPO_ROOT / "data" / "mc" / "mc_innovations_231.tsv").exists()
+    else PROJECT / "data" / "mc" / "mc_innovations_231.tsv"
+)
 CLTS_DIR = PROJECT / ".cache" / "clts"
-BASEMAP_GEOJSON = Path(__file__).resolve().parent / "ne_110m_land.geojson"
+BASEMAP_GEOJSON = (
+    Path(__file__).resolve().parent / "ne_110m_land.geojson"
+    if (Path(__file__).resolve().parent / "ne_110m_land.geojson").exists()
+    else REPO_ROOT / "data" / "wp4" / "e2" / "ne_110m_land.geojson"
+)
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_OUT_DIR = SCRIPT_DIR
@@ -1651,24 +1661,17 @@ def contact_ecology_tests(target_df: pd.DataFrame) -> List[dict]:
     return rows
 
 
-def group_comparison_tests(
-    homeland: pd.DataFrame,
-    targets: pd.DataFrame,
-    indices_df: pd.DataFrame,
+def _run_kruskal_scope(
+    group_df: pd.DataFrame,
+    groups: List[str],
+    indices: List[str],
+    scope_id: str,
+    scope_label: str,
+    seed_offset: int,
 ) -> Tuple[List[dict], List[dict], Dict[str, dict]]:
-    """Kruskal-Wallis + pairwise Mann-Whitney U across migration streams."""
-    groups = ["Sichuan_Chongqing", "Guangxi", "Taiwan", "Southeast_Asia", "Heartland"]
-    indices = ["founder_retention", "contact_mandarin", "contact_yue_gx"]
-    data = []
-    for _, row in homeland.iterrows():
-        data.append({"lect_id": str(row.ID), "group": "Heartland"})
-    for _, row in targets.iterrows():
-        if row.region in groups:
-            data.append({"lect_id": str(row.ID), "group": str(row.region)})
-    group_df = pd.DataFrame(data).merge(indices_df, on="lect_id", how="left")
-
-    rng_kw = np.random.default_rng(SEED + 202)
-    rng_pair = np.random.default_rng(SEED + 303)
+    """Run Kruskal-Wallis + pairwise Mann-Whitney U for one explicit group scope."""
+    rng_kw = np.random.default_rng(SEED + seed_offset)
+    rng_pair = np.random.default_rng(SEED + seed_offset + 101)
     kw_rows = []
     pair_rows = []
     descriptives = {}
@@ -1682,6 +1685,8 @@ def group_comparison_tests(
         lo, hi = bootstrap_epsilon_ci(arrays, rng_kw)
         kw_rows.append(
             {
+                "scope": scope_id,
+                "scope_label": scope_label,
                 "index": idx,
                 "test": "kruskal_wallis",
                 "n": int(n_total),
@@ -1720,6 +1725,7 @@ def group_comparison_tests(
                 lo, hi = bootstrap_rank_biserial_ci(a, b, rng_pair)
                 pair_rows.append(
                     {
+                        "scope": scope_id,
                         "index": idx,
                         "group1": groups[i],
                         "group2": groups[j],
@@ -1735,7 +1741,6 @@ def group_comparison_tests(
                         "ci95_high": hi,
                     }
                 )
-    # Holm across all pairwise tests, and within each index.
     q_all = holm_bonferroni([r["p_raw"] for r in pair_rows])
     for r, qq in zip(pair_rows, q_all):
         r["q_holm_all"] = float(qq)
@@ -1748,6 +1753,172 @@ def group_comparison_tests(
     for r, qq in zip(kw_rows, q_kw):
         r["q_holm"] = float(qq)
     return kw_rows, pair_rows, descriptives
+
+
+def group_comparison_tests(
+    homeland: pd.DataFrame,
+    targets: pd.DataFrame,
+    indices_df: pd.DataFrame,
+) -> Tuple[List[dict], List[dict], Dict[str, dict], Dict[str, List[dict]]]:
+    """Kruskal-Wallis + pairwise Mann-Whitney U across migration streams.
+
+    Primary scope: ALL 82 migration targets across ALL 8 regional streams
+    (zero excluded targets, no Heartland pooled in).
+    Sensitivity scopes are computed transparently and stored alongside:
+      * targets_ge3 (n=78, 6 streams with n>=3; drops Hainan n=2 & GD East n=2)
+      * targets_4major (n=46, 4 major streams only: SC, GX, TW, SEA)
+      * all8_plus_heartland (n=209, all 8 streams + 127 Heartland baseline)
+      * major4_plus_heartland (n=173, 4 major streams + 127 Heartland baseline)
+    """
+    all8_streams = [r for r in REGION_ORDER if r not in {"Heartland", "She"}]
+    ge3_streams = [g for g in all8_streams if int((targets["region"] == g).sum()) >= 3]
+    major4_streams = ["Sichuan_Chongqing", "Guangxi", "Taiwan", "Southeast_Asia"]
+    indices = ["founder_retention", "contact_mandarin", "contact_yue_gx"]
+
+    rows_all = []
+    for _, row in homeland.iterrows():
+        rows_all.append({"lect_id": str(row.ID), "group": "Heartland"})
+    for _, row in targets.iterrows():
+        rows_all.append({"lect_id": str(row.ID), "group": str(row.region)})
+    full_df = pd.DataFrame(rows_all).merge(indices_df, on="lect_id", how="left")
+
+    # Primary: all 82 targets across all 8 streams (no Heartland)
+    kw_primary, pair_primary, desc_primary = _run_kruskal_scope(
+        full_df[full_df["group"].isin(all8_streams)],
+        all8_streams,
+        indices,
+        scope_id="targets_all8",
+        scope_label="All 82 migration targets across all 8 streams (no Heartland)",
+        seed_offset=202,
+    )
+
+    sensitivity: Dict[str, List[dict]] = {}
+    for sid, slabel, grps, soff in [
+        ("targets_ge3", "78 targets across 6 streams with n>=3 (no Heartland)", ge3_streams, 402),
+        ("targets_4major", "46 targets across 4 major streams (SC/GX/TW/SEA, no Heartland)", major4_streams, 502),
+        ("all8_plus_heartland", "All 209 lects: 8 migration streams + 127 Heartland baseline", all8_streams + ["Heartland"], 602),
+        ("major4_plus_heartland", "173 lects: 4 major streams (46) + 127 Heartland baseline", major4_streams + ["Heartland"], 702),
+    ]:
+        kw_s, _, _ = _run_kruskal_scope(
+            full_df[full_df["group"].isin(grps)],
+            grps,
+            indices,
+            scope_id=sid,
+            scope_label=slabel,
+            seed_offset=soff,
+        )
+        sensitivity[sid] = kw_s
+
+    return kw_primary, pair_primary, desc_primary, sensitivity
+
+
+def multivariable_contact_models(
+    target_df: pd.DataFrame,
+    languages: pd.DataFrame,
+) -> List[dict]:
+    """Joint OLS models (HC3 robust SEs + nested F-tests) on all 82 targets.
+
+    Places migration displacement (per 1,000 km), destination migration stream,
+    inferred homeland cluster (top1_homeland), strict-island indicator, data
+    source tier, and log clean lexicon size in the *same* regression model to
+    test whether destination region adds explanatory power beyond distance,
+    inferred source, and survey properties.
+    """
+    import statsmodels.api as sm
+    from scipy.stats import f as f_dist
+
+    lang_meta = languages.set_index("ID")
+    df = target_df.copy()
+    df["tier"] = [str(lang_meta.loc[lid, "Tier"]) for lid in df["lect_id"]]
+    df["disp_1000km"] = df["displacement_km"].astype(float) / 1000.0
+    df["log_forms"] = np.log10(df["n_forms_clean"].astype(float).clip(lower=1.0))
+    df["strict_isl"] = df["is_strict_island"].astype(float)
+
+    X_dist = pd.DataFrame({"disp_1000km": df["disp_1000km"].to_numpy()}, index=df.index)
+    X_reg = pd.get_dummies(df["migration_region"], prefix="reg", drop_first=True, dtype=float)
+    X_src = pd.get_dummies(df["top1_homeland"], prefix="src", drop_first=True, dtype=float)
+    # Note: among the 82 targets, tier is strictly binary ('taiwan' for the 6
+    # Taiwan targets and 'mcpdict' for the other 76), so tier == 'taiwan' is
+    # identically collinear with migration_region == 'Taiwan'. We therefore keep
+    # strict_isl and log_forms as full-rank survey/status controls.
+    X_ctrl = pd.DataFrame(
+        {"strict_isl": df["strict_isl"], "log_forms": df["log_forms"]},
+        index=df.index,
+    )
+
+    def fit_ols(X_df: pd.DataFrame, y_vec: np.ndarray):
+        Xc = sm.add_constant(X_df, has_constant="add")
+        return sm.OLS(y_vec, Xc).fit(cov_type="HC3")
+
+    def nested_f(m_reduced, m_full):
+        df_num = int(round(m_full.df_model - m_reduced.df_model))
+        df_den = int(round(m_full.df_resid))
+        if df_num <= 0 or df_den <= 0:
+            return 0.0, 1.0, df_num, df_den
+        ssr_r = float(m_reduced.ssr)
+        ssr_f = float(m_full.ssr)
+        num = max(0.0, (ssr_r - ssr_f) / df_num)
+        den = max(1e-12, ssr_f / df_den)
+        fval = num / den
+        pval = float(f_dist.sf(fval, df_num, df_den))
+        return float(fval), pval, df_num, df_den
+
+    outcomes = [
+        ("contact_mandarin", "Mandarin Contact Index (full)"),
+        ("contact_mandarin_nostop", "Mandarin Contact Index (no stop-loss; conservative)"),
+        ("founder_retention", "Founder Retention Index (full)"),
+        ("founder_retention_nocoda", "Founder Retention Index (no coda; conservative)"),
+        ("contact_yue_gx", "Yue/Guangxi Contact Index (full)"),
+        ("contact_yue_gx_nocoda", "Yue/Guangxi Contact Index (no coda; conservative)"),
+    ]
+    rows: List[dict] = []
+    for col, label in outcomes:
+        y = df[col].astype(float).to_numpy()
+        m_dist = fit_ols(X_dist, y)
+        m_reg = fit_ols(X_reg, y)
+        m_src = fit_ols(X_src, y)
+        m_full = fit_ols(pd.concat([X_dist, X_reg, X_src, X_ctrl], axis=1), y)
+        m_no_reg = fit_ols(pd.concat([X_dist, X_src, X_ctrl], axis=1), y)
+        m_no_dist = fit_ols(pd.concat([X_reg, X_src, X_ctrl], axis=1), y)
+        m_no_src = fit_ols(pd.concat([X_dist, X_reg, X_ctrl], axis=1), y)
+
+        f_reg, p_reg, dfn_reg, dfd_reg = nested_f(m_no_reg, m_full)
+        f_dist_v, p_dist_v, dfn_d, dfd_d = nested_f(m_no_dist, m_full)
+        f_src, p_src, dfn_s, dfd_s = nested_f(m_no_src, m_full)
+
+        rows.append(
+            {
+                "outcome": col,
+                "label": label,
+                "n": int(len(df)),
+                "r2_dist_only": float(m_dist.rsquared),
+                "r2_region_only": float(m_reg.rsquared),
+                "r2_source_only": float(m_src.rsquared),
+                "r2_full": float(m_full.rsquared),
+                "adj_r2_full": float(m_full.rsquared_adj),
+                "delta_r2_region_given_others": float(m_full.rsquared - m_no_reg.rsquared),
+                "F_region_given_others": f_reg,
+                "df_region": [dfn_reg, dfd_reg],
+                "p_region_given_others": p_reg,
+                "delta_r2_dist_given_others": float(m_full.rsquared - m_no_dist.rsquared),
+                "F_dist_given_others": f_dist_v,
+                "df_dist": [dfn_d, dfd_d],
+                "p_dist_given_others": p_dist_v,
+                "delta_r2_source_given_others": float(m_full.rsquared - m_no_src.rsquared),
+                "F_source_given_others": f_src,
+                "p_source_given_others": p_src,
+                "beta_disp_1000km_full": float(m_full.params["disp_1000km"]),
+                "se_hc3_disp_1000km_full": float(m_full.bse["disp_1000km"]),
+                "p_hc3_disp_1000km_full": float(m_full.pvalues["disp_1000km"]),
+            }
+        )
+
+    q_reg = holm_bonferroni([r["p_region_given_others"] for r in rows])
+    q_dist = holm_bonferroni([r["p_dist_given_others"] for r in rows])
+    for r, qr, qd in zip(rows, q_reg, q_dist):
+        r["q_holm_region_given_others"] = float(qr)
+        r["q_holm_dist_given_others"] = float(qd)
+    return rows
 
 
 # ---------------------------------------------------------------------------
@@ -2501,7 +2672,9 @@ def write_summary_markdown(
     corr_rows: List[dict],
     eco_rows: List[dict],
     kw_rows: List[dict],
+    kw_sensitivity: Dict[str, List[dict]],
     pair_rows: List[dict],
+    multivar_rows: List[dict],
     cases: List[dict],
     feature_meta: dict,
     phon_meta: dict,
@@ -2716,19 +2889,36 @@ def write_summary_markdown(
             f"[{r['ci95_low']:.3f}, {r['ci95_high']:.3f}] | {r['p_raw']:.4g} | {r['q_holm']:.4g} |"
         )
     lines.append("")
-    lines.append("### 6.2 Kruskal–Wallis across migration streams")
+    lines.append("### 6.2 Kruskal–Wallis across migration streams (explicit scope disclosure)")
     lines.append("")
-    lines.append("| Index | H (df=4) | p | q | ε² | 95% CI |")
-    lines.append("|---|---:|---:|---:|---:|---|")
+    lines.append(
+        "**Primary scope (`targets_all8`, n = 82, df = 7):** all 82 migration targets across all "
+        "8 regional migration streams, with zero targets excluded and without pooling the 127 "
+        "Heartland reference lects into the stream test."
+    )
+    lines.append("")
+    lines.append("| Index | n | df | H | p | q | ε² | 95% CI |")
+    lines.append("|---|---:|---:|---:|---:|---:|---:|---|")
     for r in kw_rows:
         lines.append(
-            f"| {r['index']} | {r['H']:.3f} | {r['p_raw']:.4g} | {r['q_holm']:.4g} | "
+            f"| {r['index']} | {r['n']} | {r['df']} | {r['H']:.3f} | {r['p_raw']:.4g} | {r['q_holm']:.4g} | "
             f"{r['epsilon_squared']:.3f} | [{r['ci95_low']:.3f}, {r['ci95_high']:.3f}] |"
         )
     lines.append("")
+    lines.append("**Sensitivity & Heartland-baseline scopes (transparent comparison):**")
+    lines.append("")
+    lines.append("| Scope | n | df | Index | H | p | q | ε² |")
+    lines.append("|---|---:|---:|---|---:|---:|---:|---:|")
+    for sid, srows in kw_sensitivity.items():
+        for r in srows:
+            lines.append(
+                f"| `{sid}` | {r['n']} | {r['df']} | {r['index']} | {r['H']:.3f} | "
+                f"{r['p_raw']:.4g} | {r['q_holm']:.4g} | {r['epsilon_squared']:.3f} |"
+            )
+    lines.append("")
     lines.append(
-        "Pairwise Mann–Whitney U tests (10 pairs × 3 indices) with Holm correction are "
-        "reported in full in `results_e2.json`; the largest effects are summarised here."
+        "Pairwise Mann–Whitney U tests across the 8 target streams (28 pairs × 3 indices) with Holm "
+        "correction are reported in full in `results_e2.json`; the largest effects are summarised here."
     )
     lines.append("")
     top_pairs = sorted(pair_rows, key=lambda r: -abs(r["rank_biserial"]))[:8]
@@ -2738,6 +2928,26 @@ def write_summary_markdown(
         lines.append(
             f"| {r['index']} | {r['group1']} vs {r['group2']} | {r['delta_median']:+.3f} | "
             f"{r['rank_biserial']:+.3f} | {r['p_raw']:.4g} | {r['q_holm_all']:.4g} |"
+        )
+    lines.append("")
+    lines.append("### 6.2b Joint multivariable OLS models (n = 82 targets, HC3 robust SEs)")
+    lines.append("")
+    lines.append(
+        "Each model jointly includes great-circle displacement (per 1,000 km), destination "
+        "migration stream (`migration_region`), inferred homeland cluster (`top1_homeland`), "
+        "strict-island indicator, and log clean lexicon size (note: `tier=='taiwan'` is identical "
+        "to `migration_region=='Taiwan'` among the 82 targets and is omitted to preserve full rank). "
+        "Nested partial F-tests compare the incremental R² of destination stream vs. displacement "
+        "holding all other covariates fixed."
+    )
+    lines.append("")
+    lines.append(r"| Outcome | R²(dist) | R²(region) | R²(full) | ΔR²(region|others) | F_reg | q_reg | ΔR²(dist|others) | p_dist |")
+    lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+    for r in multivar_rows:
+        lines.append(
+            f"| {r['outcome']} | {r['r2_dist_only']:.3f} | {r['r2_region_only']:.3f} | {r['r2_full']:.3f} | "
+            f"{r['delta_r2_region_given_others']:+.3f} | {r['F_region_given_others']:.2f} | {r['q_holm_region_given_others']:.3g} | "
+            f"{r['delta_r2_dist_given_others']:+.3f} | {r['p_dist_given_others']:.3g} |"
         )
     lines.append("")
     lines.append("### 6.3 Contact ecology: founder retention vs. areal drift")
@@ -3144,7 +3354,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     print("[E2] Running statistical tests ...")
     corr_rows = distance_correlation_tests(target_df)
     eco_rows = contact_ecology_tests(target_df)
-    kw_rows, pair_rows, descriptives = group_comparison_tests(homeland, targets, indices_df)
+    kw_rows, pair_rows, descriptives, kw_sensitivity = group_comparison_tests(
+        homeland, targets, indices_df
+    )
+    multivar_rows = multivariable_contact_models(target_df, languages)
     cases = build_case_studies(target_df)
 
     print("[E2] Building migration-stream summary ...")
@@ -3230,8 +3443,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             "distance_correlations": corr_rows,
             "contact_ecology": eco_rows,
             "kruskal_wallis": kw_rows,
+            "kruskal_wallis_sensitivity": kw_sensitivity,
             "pairwise_mannwhitney": pair_rows,
             "group_descriptives": descriptives,
+            "multivariable_ols": multivar_rows,
         },
         "case_studies": cases,
         "figures": figure_names,
@@ -3266,7 +3481,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         corr_rows,
         eco_rows,
         kw_rows,
+        kw_sensitivity,
         pair_rows,
+        multivar_rows,
         cases,
         feature_meta,
         phon_meta,

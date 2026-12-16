@@ -11,15 +11,17 @@
 - Component B: k=10 phonological-areal neighbours (0.45 phoneme-distribution cosine + 0.55 inventory Jaccard, blended with 0.35 geographic and 0.20 subgroup similarity), exact pairwise LOCO tables (α=0.1), mixture pooling.
 - Combined model: 0.20·MC + 0.80·Peer (fixed a priori at a peer-dominant weight because the kNN predictor is sharper; the weight is not tuned on the evaluation rows).
 
-## LOCO calibration (all 229 dialects)
+## LOCO calibration — fair common intersection (all 3 models on identical rows)
 
-| Model | Coverage | Onset top-1 | Rhyme top-1 | Tone top-1 | Syllable top-1 | Syllable top-3 (slot) | Syllable top-3 (joint) | Bits / syllable |
+| Model | Common n | Onset top-1 | Rhyme top-1 | Tone top-1 | Syllable top-1 | Syllable top-3 (slot) | Syllable top-3 (joint) | Bits / syllable |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| MC only | 641,303 | 0.793 | 0.672 | 0.834 | 0.477 | 0.868 | 0.722 | 3.54 |
-| Peer only | 575,025 | 0.867 | 0.795 | 0.863 | 0.632 | 0.929 | 0.829 | 2.62 |
-| Combined | 559,380 | 0.881 | 0.807 | 0.880 | 0.660 | 0.938 | 0.851 | 2.52 |
+| MC only | 559,380 | 0.828 | 0.683 | 0.847 | 0.511 | 0.889 | 0.756 | 3.25 |
+| Peer only | 559,380 | 0.866 | 0.795 | 0.864 | 0.632 | 0.929 | 0.829 | 2.62 |
+| Combined | 559,380 | 0.884 | 0.810 | 0.880 | 0.664 | 0.941 | 0.854 | 2.48 |
 
-The combined model improves full-syllable top-1 over both components, showing that the diachronic and synchronic axes carry complementary information rather than duplicating one another.
+Paired tests on the identical 559,380 common rows (225 contemporary dialects): Combined vs. Peer ΔTop-1 = +0.0323 (McNemar 28,572 vs. 10,498, p = 1.00e-300; dialect Wilcoxon bits p = 6.95e-35, wins in 93.8% of dialects); Combined vs. MC ΔTop-1 = +0.1526 (dialect Wilcoxon bits p = 4.66e-38). 2-fold character-parity CV selects optimal w_MC = 0.40/0.50 (OOS mean 2.427 bits vs. fixed w_MC = 0.20 at 2.477 bits).
+
+Full per-model eligible coverage (secondary): MC-only n=641,303 (Top-1 0.504, 3.41 bits); Peer-only n=575,025 (Top-1 0.632, 2.62 bits).
 
 ## Synthetic error-injection validation
 
@@ -27,58 +29,51 @@ The combined model improves full-syllable top-1 over both components, showing th
 
 | Model | AUROC | AUPRC | Precision@100 | Recall@500 |
 |---|---:|---:|---:|---:|
-| MC only | 0.927 | 0.913 | 0.990 | 0.239 |
+| MC only | 0.929 | 0.914 | 0.990 | 0.239 |
 | Peer only | 0.953 | 0.946 | 1.000 | 0.245 |
-| Combined 2-D | 0.960 | 0.954 | 1.000 | 0.244 |
+| Combined 2-D | 0.961 | 0.955 | 1.000 | 0.244 |
 
 | Perturbation | MC AUROC | Peer AUROC | Combined AUROC |
 |---|---:|---:|---:|
-| aspiration swap | 0.853 | 0.906 | 0.912 |
+| aspiration swap | 0.857 | 0.906 | 0.914 |
 | wrong tone digit | 0.926 | 0.942 | 0.955 |
-| row shift / wrong reading | 0.990 | 0.995 | 0.995 |
-| coda swap | 0.961 | 0.976 | 0.984 |
+| row shift / wrong reading | 0.991 | 0.995 | 0.995 |
+| coda swap | 0.959 | 0.976 | 0.984 |
 
 ## 2-D taxonomy
 
-- Q1 data-bug candidates: **734** (isolated reflex, ≥8/10 sister dialects agree, ≥80% among attested)
-- Q2 Pan-Hakka substratum / irregular: **25,052**
-- Q3 local wenbai / contact (incl. unresolved high-high): **87,799**
+- Q1 data-bug candidates: **741** (isolated reflex, ≥8/10 sister dialects agree, ≥80% among attested)
+- Q2 Pan-Hakka substratum / irregular: **25,447**
+- Q3 local wenbai / contact (incl. unresolved high-high): **87,613**
 
 Enrichment among high-combined-surprisal readings:
 
 | Feature | Rate high | Rate background | Odds ratio | Fisher p | Holm q |
 |---|---:|---:|---:|---:|---:|
-| `reading_mark_-_=` | 0.028 | 0.011 | 2.67 | 2.43e-187 | 4.86e-187 |
-| `is_strict_island` | 0.223 | 0.197 | 1.17 | 2.3e-42 | 2.3e-42 |
-| `is_she` | 0.115 | 0.050 | 2.46 | 1e-300 | 3e-300 |
+| `reading_mark_-_=` | 0.028 | 0.010 | 2.75 | 4.26e-201 | 8.52e-201 |
+| `is_strict_island` | 0.222 | 0.197 | 1.17 | 6.05e-41 | 6.05e-41 |
+| `is_she` | 0.114 | 0.050 | 2.43 | 1e-300 | 3e-300 |
 
-## Pan-Hakka irregular readings & Mandarin/Putonghua stratification (Q2)
+## Pan-Hakka substratum lexicon
 
-- **150** character × reflex groups pass the strict High-MC / Low-Peer / shared-across-≥3-varieties filter (`substratum_candidates.tsv`).
-- **Crucial methodological stratification (`experiments/stratify_q2_mandarin.py`)**: Because Modern Putonghua promotion and earlier Guanhua vernacular diffusion shift many dialects simultaneously away from *Guangyun*, they also produce High-MC + Low-Peer surprisal (Q2). Cross-referencing Standard Mandarin phonology with **1860–1926 pre-Putonghua historical Hakka texts** (`1860新安`, `1900梅惠`, `1919汀州`, `1926綜合`) decomposes the 150 Q2 groups into three distinct strata:
-  - **`native` (泛客固有異讀／底層候選): 52 / 150 (34.7%)** — departs from *both* *Guangyun* and Modern Mandarin (e.g. `母 mu1` vs. `mǔ`, `蚊 mun1` vs. `wén`, `猫 miau5` vs. `māo`, `褲 fu5` vs. `kù`, `鳥 tiau1` vs. `niǎo`, `膝 tsʰit7` vs. `xī`, `聾 luŋ1` vs. `lóng`, `梯 tʰoi1` vs. `tī`, `杉 tsʰam5` vs. `shān`).
-  - **`mandarin_modern` (現代推普滲透，1860–1926 未見): 23 / 150 (15.3%)** — matches Putonghua and is absent from pre-1926 texts where regular *Guangyun* forms still prevailed (e.g. `台 tʰɔi2` ~ `tái`, `拼 pʰin1` ~ `pīn`, `估 ku1` ~ `gū`, `礦 kʰɔŋ5` ~ `kuàng`, `蝦 ha1` ~ `xiā`, `闖 tsʰɔŋ3` ~ `chuǎng`, `杉 sa1` ~ `shān`).
-  - **`mandarin_historical` (官話／通語共向俗讀，1860–1926 已見並受推普強化): 75 / 150 (50.0%)** — matches Putonghua and already appeared alongside or replacing *Guangyun* readings in 1860–1926 texts (e.g. `拖 tʰo1` ~ `tuō`, `摸 mo1` ~ `mō`, `跳 tʰiau5` ~ `tiào`, `搭 tap7` ~ `dā`, `慌 fɔŋ1` ~ `huāng`, `缸 kɔŋ1` ~ `gāng`).
+- **150** character × reflex groups pass the strict High-MC / Low-Peer / shared-across-≥3-varieties filter; the top 150 are released in `substratum_candidates.tsv`.
 
-| Char | Reflex | Stratum | Mandarin | Varieties | MC bits | Peer bits |
-|---|---|---|---|---:|---:|---:|
-| 母 | `m|∅|u|∅|1` | `native` | `mǔ` | 69 | 6.77 | 0.87 |
-| 蚊 | `m|∅|u|n|1` | `native` | `wén` | 69 | 4.97 | 0.91 |
-| 猫 | `m|i|a|u|5` | `native` | `māo` | 68 | 8.12 | 1.17 |
-| 褲 | `f|∅|u|∅|5` | `native` | `kù` | 63 | 12.16 | 1.14 |
-| 鳥 | `t|i|a|u|1` | `native` | `niǎo` | 56 | 8.51 | 1.17 |
-| 台 | `tʰ|∅|ɔ|i|2` | `mandarin_modern` | `tái` | 57 | 5.24 | 0.77 |
-| 拼 | `pʰ|∅|i|n|1` | `mandarin_modern` | `pīn` | 53 | 13.79 | 0.91 |
-| 估 | `k|∅|u|∅|1` | `mandarin_modern` | `gū` | 45 | 5.27 | 0.81 |
-| 拖 | `tʰ|∅|o|∅|1` | `mandarin_historical` | `tuō` | 92 | 6.66 | 0.93 |
-| 摸 | `m|∅|o|∅|1` | `mandarin_historical` | `mō` | 78 | 9.49 | 0.95 |
-| 跳 | `tʰ|i|a|u|5` | `mandarin_historical` | `tiào` | 78 | 8.17 | 1.07 |
+| Char | Reflex | Varieties | MC bits | Peer bits |
+|---|---|---:|---:|---:|
+| 拖 | `tʰ|∅|o|∅|1` | 142 | 6.88 | 0.90 |
+| 打 | `t|∅|a|∅|3` | 137 | 15.80 | 1.16 |
+| 缸 | `k|∅|o|ŋ|1` | 122 | 11.35 | 0.68 |
+| 摸 | `m|∅|o|∅|1` | 121 | 9.33 | 0.92 |
+| 譜 | `pʰ|∅|u|∅|3` | 118 | 6.07 | 1.11 |
+| 慌 | `f|∅|o|ŋ|1` | 116 | 5.54 | 0.78 |
+| 搬 | `p|∅|a|n|1` | 107 | 7.73 | 0.91 |
+| 耙 | `pʰ|∅|a|∅|2` | 99 | 4.08 | 0.81 |
 
 ## Upstream MCPDict QA
 
 - W1 PR-ready syntax/codepoint rows: **89**
 - E4 sound-correspondence rows: **100**
-- Unified, deduplicated, 100% line-verified rows: **189** across **64** files.
+- Unified, deduplicated, 100% line-verified rows: **189** across **66** files.
 
 Every row in `mcpdict_qa_verified_pr.tsv` has `line_verified == True` and the exact raw cell is reproduced. The companion Markdown report is `mcpdict_qa_pr_package.md`.
 

@@ -284,36 +284,44 @@ assemblage in every replicate.
 
 Median values (per-lect means over 5,000 quartets):
 
-| Group | δ phonetic | Q phonetic | δ cladistic | Q cladistic |
+| Group | δ phonetic (Holland) | Q phonetic (Gray) | δ cladistic (Holland) | Q cladistic (Gray) |
 |---|---:|---:|---:|---:|
-| She (16) | 0.088 | 0.351 | 0.115 | 0.360 |
-| Heartland Hakka (167) | 0.103 | 0.328 | 0.129 | 0.341 |
-| Strict islands (42) | 0.096 | 0.340 | 0.128 | 0.338 |
+| She (16) | 0.3513 | 0.0154 | 0.3603 | 0.0341 |
+| Heartland Hakka (167) | 0.3275 | 0.0165 | 0.3409 | 0.0286 |
+| Strict islands (42) | 0.3398 | 0.0133 | 0.3377 | 0.0238 |
 
 | Metric | Comparison | Median A | Median B | Cliff's δ | 95% CI | p | Holm q |
 |---|---|---|---|---|---|---|---|
-| delta_phon | She (16) vs Heartland Hakka (167) | 0.088 | 0.103 | -0.79 | [-0.90, -0.65] | <1e-4 | <1e-4 |
-| delta_phon | She (16) vs Strict Dialect Islands (42) | 0.088 | 0.096 | -0.68 | [-0.89, -0.43] | <1e-4 | 0.0007 |
-| delta_phon | Strict Dialect Islands (42) vs Heartland Hakka (167) | 0.096 | 0.103 | -0.39 | [-0.53, -0.24] | <1e-4 | 0.0008 |
-| q_phon | She (16) vs Heartland Hakka (167) | 0.351 | 0.328 | 0.54 | [0.38, 0.68] | 0.0004 | 0.0027 |
-| q_phon | She (16) vs Strict Dialect Islands (42) | 0.351 | 0.340 | 0.39 | [0.13, 0.64] | 0.0222 | 0.0888 |
-| q_phon | Strict Dialect Islands (42) vs Heartland Hakka (167) | 0.340 | 0.328 | 0.22 | [0.06, 0.39] | 0.0267 | 0.0888 |
-| delta_clad | She (16) vs Heartland Hakka (167) | 0.115 | 0.129 | -0.60 | [-0.79, -0.35] | <1e-4 | 0.0008 |
-| delta_clad | She (16) vs Strict Dialect Islands (42) | 0.115 | 0.128 | -0.55 | [-0.80, -0.26] | 0.0014 | 0.0085 |
-| delta_clad | Strict Dialect Islands (42) vs Heartland Hakka (167) | 0.128 | 0.129 | -0.10 | [-0.28, 0.08] | 0.3240 | 0.6480 |
-| q_clad | She (16) vs Heartland Hakka (167) | 0.360 | 0.341 | 0.59 | [0.41, 0.75] | <1e-4 | 0.0008 |
-| q_clad | She (16) vs Strict Dialect Islands (42) | 0.360 | 0.338 | 0.54 | [0.30, 0.75] | 0.0015 | 0.0085 |
-| q_clad | Strict Dialect Islands (42) vs Heartland Hakka (167) | 0.338 | 0.341 | -0.04 | [-0.25, 0.16] | 0.6550 | 0.6550 |
+| delta_phon | She (16) vs Heartland Hakka (167) | 0.351 | 0.328 | 0.54 | [0.38, 0.68] | 0.0004 | 0.0030 |
+| delta_phon | She (16) vs Strict Dialect Islands (42) | 0.351 | 0.340 | 0.39 | [0.13, 0.64] | 0.0222 | 0.1110 |
+| delta_phon | Strict Dialect Islands (42) vs Heartland Hakka (167) | 0.340 | 0.328 | 0.22 | [0.06, 0.39] | 0.0267 | 0.1110 |
+| q_phon | She (16) vs Heartland Hakka (167) | 0.0154 | 0.0165 | -0.07 | [-0.27, 0.12] | 0.6300 | 1.0000 |
+| q_phon | She (16) vs Strict Dialect Islands (42) | 0.0154 | 0.0133 | 0.49 | [0.22, 0.72] | 0.0047 | 0.0282 |
+| q_phon | Strict Dialect Islands (42) vs Heartland Hakka (167) | 0.0133 | 0.0165 | -0.39 | [-0.54, -0.21] | 0.0001 | 0.0009 |
+| delta_clad | She (16) vs Heartland Hakka (167) | 0.360 | 0.341 | 0.59 | [0.41, 0.75] | <1e-4 | 0.0009 |
+| delta_clad | She (16) vs Strict Dialect Islands (42) | 0.360 | 0.338 | 0.54 | [0.30, 0.75] | 0.0015 | 0.0105 |
+| delta_clad | Strict Dialect Islands (42) vs Heartland Hakka (167) | 0.338 | 0.341 | -0.04 | [-0.25, 0.16] | 0.6550 | 1.0000 |
+| q_clad | She (16) vs Heartland Hakka (167) | 0.0341 | 0.0286 | 0.64 | [0.43, 0.82] | <1e-4 | 0.0003 |
+| q_clad | She (16) vs Strict Dialect Islands (42) | 0.0341 | 0.0238 | 0.71 | [0.49, 0.88] | <1e-4 | 0.0004 |
+| q_clad | Strict Dialect Islands (42) vs Heartland Hakka (167) | 0.0238 | 0.0286 | -0.22 | [-0.43, 0.00] | 0.0293 | 0.1110 |
 
-The She lects have **lower δ** than heartland Hakka (median 0.088 vs
-0.103; Cliff's δ = -0.79, Holm q
-< 1e-4) and **higher Q** (median 0.351 vs
-0.328; Cliff's δ = 0.54, Holm q
-= 0.0027). Lower δ means a weaker split signal (more star-like quartets)
-and higher Q means a larger residual from the best quartet split: both point to **more reticulate,
-less tree-like She structure**, consistent with contact with Min and Wu varieties. The contrast
-is weaker on the cladistic matrix (δ 0.115 vs 0.129;
-Holm q = 0.0008).
+Using the standard Holland et al. (2002) δ-score `(m1 - m2) / (m1 - m3)` and Gray et al. (2010)
+mean-1-rescaled Q-residual `(m1 - m2)^2` (where **higher** values on both metrics indicate greater
+departure from a strict tree): She exhibits significantly **higher Holland δ** than heartland Hakka
+on both phonetic distance (median 0.351 vs 0.328;
+Cliff's δ = +0.54, Holm q = 0.0030)
+and 96-feature cladistic distance (median 0.360 vs 0.341;
+Cliff's δ = +0.59, Holm q = 0.0009).
+Under the branch-length-robust Gray et al. (2010) Q-residual, She remains significantly **more
+reticulate on the 96 Middle Chinese cladistic features** (median 0.0341 vs
+0.0286; Cliff's δ = +0.64, Holm q
+= 0.0003), whereas phonetic Q-residual does **not** differ
+significantly from heartland Hakka (median 0.0154 vs 0.0165;
+Cliff's δ = -0.07, Holm q = 1.0000).
+This metric split reflects the exact scaling property noted by Gray et al. (2010): on surface
+phonetic distances, She's elevated δ is partly amplified by narrower quartet distance spans, whereas
+conflicting historical phonological innovations in the cladistic matrix produce robust reticulation
+under both δ and Q-residual.
 
 ### 4.2 Monophyly and placement of the 16 She lects
 
@@ -503,7 +511,7 @@ results.
 ## 8. Files and reproduction
 
 ```
-run_e1_phylo_she.py            full pipeline (seed 42, 76s)
+run_e1_phylo_she.py            full pipeline (seed 42, 75s)
 results_e1.json                every headline number
 dist_phon_broad_225.tsv        primary phonetic matrix
 dist_phon_bipa_225.tsv         strict-BIPA feature matrix

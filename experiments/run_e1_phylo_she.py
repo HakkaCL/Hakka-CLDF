@@ -59,11 +59,13 @@ warnings.filterwarnings("ignore", category=RuntimeWarning)
 # 0. Configuration
 # --------------------------------------------------------------------------------------
 
-ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SIBLING_CLDF = REPO_ROOT.parent / "hakka-cldf"
+ROOT = REPO_ROOT if (REPO_ROOT / "cldf" / "wordlist" / "forms.csv").exists() else SIBLING_CLDF
 WORDLIST = ROOT / "cldf" / "wordlist"
 STRUCTURE = ROOT / "cldf" / "structure"
-DATA = ROOT / "data"
-SPECS = ROOT / "specs"
+DATA = REPO_ROOT / "data" if (REPO_ROOT / "data" / "tongyong_13pts_clean.tsv").exists() else ROOT / "data"
+SPECS = REPO_ROOT / "specs" if (REPO_ROOT / "specs").exists() else ROOT / "specs"
 CLTS_PATH = ROOT / ".cache" / "clts"
 OUT = Path(__file__).resolve().parent
 
@@ -1336,37 +1338,85 @@ def clustering_metrics(D: np.ndarray, labels: np.ndarray, k: int, prefix: str = 
 
 def quartet_scores(D: np.ndarray, n_quartets: int = N_QUARTETS, seed: int = SEED,
                    focal: int | None = None) -> dict:
-    """Per-lect mean δ-score and Q-residual over random quartets containing the lect."""
+    """Per-lect mean Holland (2002) δ-score and Gray et al. (2010) Q-residual.
+
+    For each quartet {i, j, k, l} with sorted distance sums m1 >= m2 >= m3
+    (smax >= smid >= smin):
+      * Holland et al. (2002) δ-score: (m1 - m2) / (m1 - m3) if m1 > m3 else 0.
+        Bounded in [0, 1], scale-invariant, and 0 on any additive or star tree.
+      * Gray, Bryant & Greenhill (2010, Phil. Trans. R. Soc. B 365:3923-3933)
+        Q-residual: rescale D so the mean off-diagonal pairwise distance equals
+        1.0 (D_scaled = D / mean(D[i<j])), then compute (m1_scaled - m2_scaled)^2.
+        Scale-invariant, 0 on any additive or star tree, and less sensitive than
+        δ to peripheral/star-like branch lengths.
+    Uses exact enumeration when C(n-1, 3) <= n_quartets, else deterministic
+    Monte Carlo sampling over unique triples (j, k, l) != i.
+    """
+    from itertools import combinations
+
+    D = np.asarray(D, dtype=float)
     n = len(D)
+    if n < 4:
+        raise ValueError("quartet_scores requires at least 4 taxa")
+    iu = np.triu_indices(n, k=1)
+    mean_d = float(np.mean(D[iu]))
+    D_scaled = D / mean_d if mean_d > 1e-12 else np.zeros_like(D)
+
     rng = np.random.default_rng(seed)
     delta = np.zeros(n)
     qres = np.zeros(n)
     per = {}
+    n_total_triples = math.comb(n - 1, 3)
+    exact_mode = n_total_triples <= n_quartets
+
     for i in range(n):
         others = np.array([j for j in range(n) if j != i])
-        m_other = len(others)
-        t = rng.integers(0, m_other, size=(n_quartets, 3))
-        bad = (t[:, 0] == t[:, 1]) | (t[:, 0] == t[:, 2]) | (t[:, 1] == t[:, 2])
-        guard = 0
-        while bad.any() and guard < 50:
-            t[bad] = rng.integers(0, m_other, size=(int(bad.sum()), 3))
+        if exact_mode:
+            triples = np.array(list(combinations(others, 3)), dtype=int)
+            j, k, l = triples[:, 0], triples[:, 1], triples[:, 2]
+        else:
+            m_other = len(others)
+            t = rng.integers(0, m_other, size=(n_quartets, 3))
             bad = (t[:, 0] == t[:, 1]) | (t[:, 0] == t[:, 2]) | (t[:, 1] == t[:, 2])
-            guard += 1
-        j, k, l = others[t[:, 0]], others[t[:, 1]], others[t[:, 2]]
-        dij, dik, dil = D[i, j], D[i, k], D[i, l]
-        djk, djl, dkl = D[j, k], D[j, l], D[k, l]
-        S = np.stack([dij + dkl, dik + djl, dil + djk], axis=1)
+            guard = 0
+            while bad.any() and guard < 50:
+                t[bad] = rng.integers(0, m_other, size=(int(bad.sum()), 3))
+                bad = (t[:, 0] == t[:, 1]) | (t[:, 0] == t[:, 2]) | (t[:, 1] == t[:, 2])
+                guard += 1
+            j, k, l = others[t[:, 0]], others[t[:, 1]], others[t[:, 2]]
+
+        # Holland (2002) δ-score: (m1 - m2) / (m1 - m3) where m1 >= m2 >= m3
+        S = np.stack([D[i, j] + D[k, l], D[i, k] + D[j, l], D[i, l] + D[j, k]], axis=1)
         S.sort(axis=1)
         smin, smid, smax = S[:, 0], S[:, 1], S[:, 2]
-        with np.errstate(invalid="ignore", divide="ignore"):
-            dlt = (smax - smin) / np.maximum(smax + smin, 1e-12)
-            q = (smax - smid) / np.maximum(smax - smin, 1e-12)
-        dlt = np.nan_to_num(dlt)
-        q = np.nan_to_num(q)
-        delta[i] = dlt.mean()
-        qres[i] = q.mean()
+        span = smax - smin
+        dlt = np.where(span > 1e-12, (smax - smid) / np.where(span > 1e-12, span, 1.0), 0.0)
+
+        # Gray et al. (2010) Q-residual: (m1_scaled - m2_scaled)^2 on mean-1 rescaled D
+        Ss = np.stack(
+            [D_scaled[i, j] + D_scaled[k, l],
+             D_scaled[i, k] + D_scaled[j, l],
+             D_scaled[i, l] + D_scaled[j, k]],
+            axis=1,
+        )
+        Ss.sort(axis=1)
+        q = (Ss[:, 2] - Ss[:, 1]) ** 2
+
+        delta[i] = float(np.mean(dlt))
+        qres[i] = float(np.mean(q))
         per[i] = {"delta": float(delta[i]), "q": float(qres[i])}
-    return {"delta": delta, "q": qres, "per_lect": per}
+
+    return {
+        "delta": delta,
+        "q": qres,
+        "per_lect": per,
+        "mean_pairwise_dist": mean_d,
+        "exact_enumeration": exact_mode,
+        "formula": {
+            "delta": "Holland et al. (2002): (m1 - m2) / (m1 - m3), 0 when m1 == m3",
+            "q_residual": "Gray, Bryant & Greenhill (2010): (m1 - m2)^2 after rescaling D by mean off-diagonal distance",
+        },
+    }
 
 
 def cliffs_delta(x: np.ndarray, y: np.ndarray) -> float:
@@ -1941,14 +1991,42 @@ def run_pipeline(out_dir: Path = OUT, n_perm: int = N_PERM, n_boot: int = N_BOOT
     }
     she_idx = np.where(she_mask)[0]
     she_set = set(she_idx.tolist())
+    all_tips = set(range(n))
     monophyly = {}
     for tname, tree in trees.items():
         if tname.startswith("nj"):
             mono = nj_monophyletic(tree, she_set, n)
             extra = _tree_sister(tree, she_set, n, lects)
+            leafsets = nj_leafsets(tree, n)
         else:
             mono = upgma_monophyletic(tree, she_set)
             extra = {"n_outsiders": 0 if mono else None, "outsiders": []}
+            leafsets = tree["leafsets"]
+        # Core majority-pure She clade diagnostic (best clade covering >=75% of She)
+        best_core = None
+        for s in leafsets.values():
+            if len(s) < 2 or len(s) >= n:
+                continue
+            c = s if (not tname.startswith("nj")) else (s if len(s) <= n - len(s) else all_tips - s)
+            in_she = c & she_set
+            if len(in_she) / len(she_set) >= 0.75:
+                purity = len(in_she) / len(c)
+                cand = (purity, len(in_she), -len(c), c)
+                if best_core is None or cand[:3] > best_core[:3]:
+                    best_core = cand
+        if best_core is not None:
+            c_set = best_core[3]
+            missing_ids = [lect_ids[i] for i in sorted(she_set - c_set)]
+            missing_names = [lects.iloc[i]["Name"] for i in sorted(she_set - c_set)]
+            outsider_ids = [lect_ids[i] for i in sorted(c_set - she_set)]
+            extra["core_she_clade"] = {
+                "size": len(c_set),
+                "n_she_inside": len(c_set & she_set),
+                "purity": r6(best_core[0]),
+                "missing_she_ids": missing_ids,
+                "missing_she_names": missing_names,
+                "non_she_inside_ids": outsider_ids[:10],
+            }
         monophyly[tname] = {"monophyletic": bool(mono), **extra}
 
     # nearest subgroup to She by mean distance (both matrices)
@@ -2159,6 +2237,11 @@ def run_pipeline(out_dir: Path = OUT, n_perm: int = N_PERM, n_boot: int = N_BOOT
         "rq1": rq1,
         "ablation": ablation,
         "rq2": {
+            "quartet_formula": qp["formula"],
+            "quartet_mean_pairwise_dist": {
+                "D_phon_broad": r6(qp["mean_pairwise_dist"]),
+                "D_cladistic_96": r6(qc["mean_pairwise_dist"]),
+            },
             "group_comparisons": comparisons,
             "group_medians": {
                 g: {m: r6(np.median(vals[group_masks[g]])) for m, vals in metrics.items()}
@@ -2360,36 +2443,53 @@ def make_all_figures(out_dir: Path, P: dict, mc: dict, lex: dict, lects: pd.Data
     plt.close(fig)
 
     # ================= Figure 2 =================
-    fig, axes = plt.subplots(1, 2, figsize=(9.2, 4.5), gridspec_kw={"width_ratios": [0.95, 1.25]})
-    ax = axes[0]
-    gnames = ["Heartland\nHakka", "Strict\nIslands", "She"]
+    # Split panel (a) into two stacked axes because Holland δ ∈ [0, 1] (~0.33–0.36)
+    # and Gray et al. (2010) Q-residual (~0.015–0.035) live on distinct scales.
+    fig = plt.figure(figsize=(9.4, 4.7))
+    gs = fig.add_gridspec(2, 2, width_ratios=[0.95, 1.25], hspace=0.38, wspace=0.28)
+    ax_d = fig.add_subplot(gs[0, 0])
+    ax_q = fig.add_subplot(gs[1, 0])
+    ax_h = fig.add_subplot(gs[:, 1])
+
+    gnames = ["Heartland Hakka (167)", "Strict Islands (42)", "She (16)"]
     gmasks = [~she_mask & ~island_mask, island_mask, she_mask]
     gcols = ["#4c72b0", "#55a868", "#c44e52"]
-    panels = [("delta_phon", r"$\delta$ (phonetic)"), ("q_phon", "Q-residual (phonetic)"),
-              ("delta_clad", r"$\delta$ (cladistic)"), ("q_clad", "Q-residual (cladistic)")]
-    for pi, (key, lab) in enumerate(panels):
-        vals = qp["delta"] if key == "delta_phon" else qp["q"] if key == "q_phon" else \
-            qc["delta"] if key == "delta_clad" else qc["q"]
-        bp = ax.boxplot([vals[m] for m in gmasks], positions=[pi * 4 + j for j in range(3)],
-                        widths=0.62, patch_artist=True, showfliers=False,
-                        medianprops=dict(color="black", lw=1.0),
-                        whiskerprops=dict(lw=0.7), capprops=dict(lw=0.7))
-        for patch, c in zip(bp["boxes"], gcols):
-            patch.set_facecolor(c)
-            patch.set_alpha(0.55)
-            patch.set_edgecolor("black")
-            patch.set_linewidth(0.6)
-    ax.set_xticks([p * 4 + 1 for p in range(4)])
-    ax.set_xticklabels([p[1] for p in panels], fontsize=6.6)
-    ax.set_ylabel("Quartet score")
-    ax.set_title("(a) Reticulation: δ and Q-residual", loc="left")
-    handles = [plt.Rectangle((0, 0), 1, 1, fc=c, alpha=0.55, ec="black", lw=0.6) for c in gcols]
-    ax.legend(handles, gnames, loc="upper center", bbox_to_anchor=(0.5, -0.16),
-              ncol=3, frameon=False, fontsize=6.2)
-    ax.tick_params(length=2)
+
+    def _draw_quartet_panel(ax, panel_specs, ylabel, title):
+        for pi, (vals, lab) in enumerate(panel_specs):
+            bp = ax.boxplot([vals[m] for m in gmasks], positions=[pi * 4 + j for j in range(3)],
+                            widths=0.65, patch_artist=True, showfliers=False,
+                            medianprops=dict(color="black", lw=1.0),
+                            whiskerprops=dict(lw=0.7), capprops=dict(lw=0.7))
+            for patch, c in zip(bp["boxes"], gcols):
+                patch.set_facecolor(c)
+                patch.set_alpha(0.60)
+                patch.set_edgecolor("black")
+                patch.set_linewidth(0.6)
+        ax.set_xticks([p * 4 + 1 for p in range(len(panel_specs))])
+        ax.set_xticklabels([p[1] for p in panel_specs], fontsize=7.0)
+        ax.set_ylabel(ylabel, fontsize=7.2)
+        ax.set_title(title, loc="left", fontsize=8.2)
+        ax.tick_params(length=2, labelsize=6.8)
+
+    _draw_quartet_panel(
+        ax_d,
+        [(qp["delta"], "Phonetic (CLTS-broad)"), (qc["delta"], "Cladistic (96 MC)")],
+        r"Holland $\delta$-score",
+        r"(a) Quartet $\delta$-score (Holland et al., 2002)",
+    )
+    _draw_quartet_panel(
+        ax_q,
+        [(qp["q"], "Phonetic (CLTS-broad)"), (qc["q"], "Cladistic (96 MC)")],
+        "Gray Q-residual",
+        "(b) Quartet Q-residual (Gray et al., 2010)",
+    )
+    handles = [plt.Rectangle((0, 0), 1, 1, fc=c, alpha=0.60, ec="black", lw=0.6) for c in gcols]
+    ax_q.legend(handles, gnames, loc="upper center", bbox_to_anchor=(0.5, -0.26),
+                ncol=3, frameon=False, fontsize=6.2)
 
     # heatmap: top discriminative features, proportion in She-modal state
-    ax = axes[1]
+    ax = ax_h
     top = feat_df.sort_values(["cramers_v", "p_value"], ascending=[False, True]).head(20)
     cols = [SHE_SG] + [s for s in SUBGROUP_ORDER if s not in (SHE_SG, ISLAND_SG)]
     colnames = ["She"] + [SUBGROUP_EN[s] for s in cols[1:]]
@@ -2407,11 +2507,11 @@ def make_all_figures(out_dir: Path, P: dict, mc: dict, lex: dict, lects: pd.Data
     ax.set_xticklabels(colnames, rotation=55, ha="right", fontsize=6.2)
     ax.set_yticks(range(len(top)))
     ax.set_yticklabels(top["feature_id"].tolist(), fontsize=6.0)
-    ax.set_title("(b) Top-20 diagnostic MC features\n(share of lects in the She-modal state)", loc="left", fontsize=8.2)
+    ax.set_title("(c) Top-20 diagnostic MC features\n(share of lects in the She-modal state)", loc="left", fontsize=8.2)
     cb = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02)
     cb.set_label("proportion", fontsize=6.5)
     cb.ax.tick_params(labelsize=6, length=2)
-    fig.tight_layout()
+    fig.subplots_adjust(bottom=0.14)
     fig.savefig(out_dir / "fig2_she_reticulation_and_features.pdf", bbox_inches="tight")
     fig.savefig(out_dir / "fig2_she_reticulation_and_features.png", bbox_inches="tight", dpi=300)
     plt.close(fig)
@@ -2539,7 +2639,8 @@ def write_summary(out_dir: Path, R: dict, P: dict, mc: dict, lex: dict,
     # ---------------- group comparisons ----------------
     gc_rows = []
     for c in rq2["group_comparisons"]:
-        gc_rows.append([c["metric"], f"{c['x']} vs {c['y']}", fmt(c["median_x"]), fmt(c["median_y"]),
+        nd = 4 if str(c["metric"]).startswith("q_") else 3
+        gc_rows.append([c["metric"], f"{c['x']} vs {c['y']}", fmt(c["median_x"], nd), fmt(c["median_y"], nd),
                         fmt(c["cliffs_delta"], 2),
                         f"[{fmt(c['cliffs_delta_ci95'][0],2)}, {fmt(c['cliffs_delta_ci95'][1],2)}]",
                         fmt_p(c["p"]), fmt_p(c["q_holm"])])
@@ -2880,23 +2981,31 @@ assemblage in every replicate.
 
 Median values (per-lect means over {R['meta']['n_quartets']:,} quartets):
 
-| Group | δ phonetic | Q phonetic | δ cladistic | Q cladistic |
+| Group | δ phonetic (Holland) | Q phonetic (Gray) | δ cladistic (Holland) | Q cladistic (Gray) |
 |---|---:|---:|---:|---:|
-| She (16) | {she_med['delta_phon']:.3f} | {she_med['q_phon']:.3f} | {she_med['delta_clad']:.3f} | {she_med['q_clad']:.3f} |
-| Heartland Hakka (167) | {hh_med['delta_phon']:.3f} | {hh_med['q_phon']:.3f} | {hh_med['delta_clad']:.3f} | {hh_med['q_clad']:.3f} |
-| Strict islands (42) | {ii_med['delta_phon']:.3f} | {ii_med['q_phon']:.3f} | {ii_med['delta_clad']:.3f} | {ii_med['q_clad']:.3f} |
+| She (16) | {she_med['delta_phon']:.4f} | {she_med['q_phon']:.4f} | {she_med['delta_clad']:.4f} | {she_med['q_clad']:.4f} |
+| Heartland Hakka (167) | {hh_med['delta_phon']:.4f} | {hh_med['q_phon']:.4f} | {hh_med['delta_clad']:.4f} | {hh_med['q_clad']:.4f} |
+| Strict islands (42) | {ii_med['delta_phon']:.4f} | {ii_med['q_phon']:.4f} | {ii_med['delta_clad']:.4f} | {ii_med['q_clad']:.4f} |
 
 {gc_tbl}
 
-The She lects have **{delta_dir} δ** than heartland Hakka (median {she_med['delta_phon']:.3f} vs
-{hh_med['delta_phon']:.3f}; Cliff's δ = {she_cmp['delta_phon']['cliffs_delta']:.2f}, Holm q
-{fmt_p_narr(she_cmp['delta_phon']['q_holm'])}) and **{q_dir} Q** (median {she_med['q_phon']:.3f} vs
-{hh_med['q_phon']:.3f}; Cliff's δ = {she_cmp['q_phon']['cliffs_delta']:.2f}, Holm q
-{fmt_p_narr(she_cmp['q_phon']['q_holm'])}). Lower δ means a weaker split signal (more star-like quartets)
-and higher Q means a larger residual from the best quartet split: both point to **more reticulate,
-less tree-like She structure**, consistent with contact with Min and Wu varieties. The contrast
-is weaker on the cladistic matrix (δ {she_med['delta_clad']:.3f} vs {hh_med['delta_clad']:.3f};
-Holm q {fmt_p_narr(she_cmp['delta_clad']['q_holm'])}).
+Using the standard Holland et al. (2002) δ-score `(m1 - m2) / (m1 - m3)` and Gray et al. (2010)
+mean-1-rescaled Q-residual `(m1 - m2)^2` (where **higher** values on both metrics indicate greater
+departure from a strict tree): She exhibits significantly **higher Holland δ** than heartland Hakka
+on both phonetic distance (median {she_med['delta_phon']:.3f} vs {hh_med['delta_phon']:.3f};
+Cliff's δ = {she_cmp['delta_phon']['cliffs_delta']:+.2f}, Holm q {fmt_p_narr(she_cmp['delta_phon']['q_holm'])})
+and 96-feature cladistic distance (median {she_med['delta_clad']:.3f} vs {hh_med['delta_clad']:.3f};
+Cliff's δ = {she_cmp['delta_clad']['cliffs_delta']:+.2f}, Holm q {fmt_p_narr(she_cmp['delta_clad']['q_holm'])}).
+Under the branch-length-robust Gray et al. (2010) Q-residual, She remains significantly **more
+reticulate on the 96 Middle Chinese cladistic features** (median {she_med['q_clad']:.4f} vs
+{hh_med['q_clad']:.4f}; Cliff's δ = {she_cmp['q_clad']['cliffs_delta']:+.2f}, Holm q
+{fmt_p_narr(she_cmp['q_clad']['q_holm'])}), whereas phonetic Q-residual does **not** differ
+significantly from heartland Hakka (median {she_med['q_phon']:.4f} vs {hh_med['q_phon']:.4f};
+Cliff's δ = {she_cmp['q_phon']['cliffs_delta']:+.2f}, Holm q {fmt_p_narr(she_cmp['q_phon']['q_holm'])}).
+This metric split reflects the exact scaling property noted by Gray et al. (2010): on surface
+phonetic distances, She's elevated δ is partly amplified by narrower quartet distance spans, whereas
+conflicting historical phonological innovations in the cladistic matrix produce robust reticulation
+under both δ and Q-residual.
 
 ### 4.2 Monophyly and placement of the 16 She lects
 

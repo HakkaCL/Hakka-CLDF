@@ -16,18 +16,21 @@ Crossing **Standard Mandarin phonological alignment** with **1860-1926
 pre-Putonghua historical Hakka texts** (1860 Xin'an, 1900 Meihui, 1919 Tingzhou,
 1926 Zonghe) cleanly separates Q2 into three objective, auditable strata:
 
-1. ``native`` -- Pan-Hakka native irregularity / archaic or substratum candidate
+1. ``native`` -- Pan-Hakka native irregularity / archaic or substratum hypothesis
    (departed feature contradicts *both* Middle Chinese and Modern Mandarin, e.g.
    蚊 mun1 vs. wén, 母 mu1 vs. mǔ, 貓 miau5 vs. māo, 褲 fu5 vs. kù,
    梯 tʰoi1 vs. tī, 膝 tsʰit7 vs. xī, 杉 tsʰam5 vs. shān).
-2. ``mandarin_modern`` -- Post-1926 Modern Putonghua diffusion (all departed
-   slots match Standard Mandarin, and the irregular reflex is *not* attested in
-   1860-1926 missionary Hakka texts, e.g. 拼 pʰin1, 估 ku1, 礦 kʰɔŋ5, 闖 tsʰɔŋ3,
-   台 tʰɔi2, 蝦 ha1, 杉 sa1).
-3. ``mandarin_historical`` -- Guanhua / Putonghua-aligned vernacular shift (all
-   departed slots match Standard Mandarin, and the shift already emerged in
+2. ``mandarin_modern`` -- Post-1926 Modern Putonghua diffusion hypothesis (all departed
+   slots match Standard Mandarin, the character IS attested in 1860-1926 historical
+   texts, and those texts do NOT attest the irregular reflex, e.g. 拼 pʰin1, 估 ku1,
+   礦 kʰɔŋ5, 闖 tsʰɔŋ3, 蝦 ha1, 杉 sa1).
+3. ``mandarin_historical`` -- Guanhua / Putonghua-aligned vernacular shift hypothesis
+   (all departed slots match Standard Mandarin, and the shift already emerged in
    1860-1926 pre-Putonghua texts and was subsequently reinforced by Putonghua,
    e.g. 拖 tʰo1, 摸 mo1, 跳 tʰiau5, 搭 tap7, 慌 fɔŋ1, 缸 kɔŋ1, 套 tʰau5).
+4. ``mandarin_unattested_hist`` -- Mandarin-aligned, historically unattested (departed
+   slots match Standard Mandarin, but the character has ZERO attestation in any of the
+   four 1860-1926 historical inventories, so pre- vs. post-1926 dating is indeterminate).
 """
 
 from __future__ import annotations
@@ -47,7 +50,11 @@ E4_DIR = REPO_ROOT / "data" / "wp4" / "e4"
 CANDIDATES_PATH = E4_DIR / "substratum_candidates.tsv"
 RESULTS_PATH = E4_DIR / "results_e4.json"
 DEFAULT_DB = REPO_ROOT.parent / "hakka" / "python" / "src" / "pyhakka" / "data" / "hakka.sqlite3"
-WORDLIST_DIR = REPO_ROOT / "cldf" / "wordlist"
+WORDLIST_DIR = (
+    REPO_ROOT / "cldf" / "wordlist"
+    if (REPO_ROOT / "cldf" / "wordlist" / "forms.csv").exists()
+    else REPO_ROOT.parent / "hakka-cldf" / "cldf" / "wordlist"
+)
 
 MAND_TONE_TO_HAKKA: dict[str, set[str]] = {
     "1": {"1"},
@@ -119,6 +126,7 @@ STRATUM_COLUMNS = (
     "diff_dims",
     "mandarin_match_dims",
     "hist_1860_1926_ipa",
+    "hist_char_attested",
     "hist_attested_irregular",
     "stratum",
 )
@@ -151,25 +159,28 @@ def mandarin_rhyme_compatible(
             return True
     if mand_coda == "n" and irr_cod == "n":
         return True
-    if mand_coda == "∅" and irr_cod == "∅":
-        if f in {"o", "uo"} and irr_nuc in {"o", "ɔ"}:
-            return True
-        if f in {"a", "ia", "ua"} and irr_nuc in {"a", "ɑ"}:
-            return True
-        if f in {"e", "ie", "ue", "ve"} and irr_nuc in {"e", "ɛ", "ə", "ɤ", "o", "ɔ"}:
-            return True
-        if f in {"i", "yi"} and irr_nuc in {"i", "ɿ", "ʅ"}:
-            return True
-        if f in {"u", "wu"} and irr_nuc in {"u"}:
-            return True
-        if f in {"ao", "iao"} and irr_nuc in {"a"}:
-            return True
-        if f in {"ou", "iou", "iu"} and irr_nuc in {"e", "o", "ə", "u"}:
-            return True
-        if f in {"ai", "uai"} and irr_nuc in {"a"}:
-            return True
-        if f in {"ei", "uei", "ui"} and irr_nuc in {"e", "i", "u"}:
-            return True
+    if mand_coda == "∅":
+        if irr_cod == "∅":
+            if f in {"o", "uo"} and irr_nuc in {"o", "ɔ"}:
+                return True
+            if f in {"a", "ia", "ua"} and irr_nuc in {"a", "ɑ"}:
+                return True
+            if f in {"e", "ie", "ue", "ve"} and irr_nuc in {"e", "ɛ", "ə", "ɤ", "o", "ɔ"}:
+                return True
+            if f in {"i", "yi"} and irr_nuc in {"i", "ɿ", "ʅ"}:
+                return True
+            if f in {"u", "wu"} and irr_nuc in {"u"}:
+                return True
+        if irr_cod in {"∅", "u"}:
+            if f in {"ao", "iao"} and irr_nuc in {"a", "ɑ", "ɔ", "o"}:
+                return True
+            if f in {"ou", "iou", "iu"} and irr_nuc in {"e", "o", "ə", "u", "i"}:
+                return True
+        if irr_cod in {"∅", "i"}:
+            if f in {"ai", "uai"} and irr_nuc in {"a", "ɑ"}:
+                return True
+            if f in {"ei", "uei", "ui"} and irr_nuc in {"e", "i", "u", "o", "ɔ"}:
+                return True
     return False
 
 
@@ -385,9 +396,15 @@ def stratify_candidates(
                 seen_h.add(pair)
                 dedup_hist.append(pair)
 
-        h_ok = hist_matches_irregular(dedup_hist, diff_dims, i_on, i_nuc, i_cod, i_ton)
+        has_hist_char = len(dedup_hist) > 0
+        h_ok = hist_matches_irregular(dedup_hist, diff_dims, i_on, i_nuc, i_cod, i_ton) if has_hist_char else False
         if mand_full:
-            stratum = "mandarin_historical" if h_ok else "mandarin_modern"
+            if not has_hist_char:
+                stratum = "mandarin_unattested_hist"
+            elif h_ok:
+                stratum = "mandarin_historical"
+            else:
+                stratum = "mandarin_modern"
         else:
             stratum = "native"
 
@@ -400,6 +417,7 @@ def stratify_candidates(
         out["diff_dims"] = "+".join(diff_dims)
         out["mandarin_match_dims"] = "+".join(best_match_dims)
         out["hist_1860_1926_ipa"] = hist_summary
+        out["hist_char_attested"] = "1" if has_hist_char else "0"
         out["hist_attested_irregular"] = "1" if h_ok else "0"
         out["stratum"] = stratum
         enriched_rows.append(out)
@@ -424,18 +442,46 @@ def stratify_candidates(
         writer.writerows(enriched_rows)
 
     total = len(enriched_rows)
-    mand_total = counts["mandarin_modern"] + counts["mandarin_historical"]
+    mand_total = (
+        counts["mandarin_modern"]
+        + counts["mandarin_historical"]
+        + counts["mandarin_unattested_hist"]
+    )
+    # Unique-character counts (each character counted once by its highest-ranked entry)
+    seen_chars: set[str] = set()
+    uniq_counts: Counter[str] = Counter()
+    for er in enriched_rows:
+        c = er["char"]
+        if c not in seen_chars:
+            seen_chars.add(c)
+            uniq_counts[er["stratum"]] += 1
+    n_uniq = len(seen_chars)
     top500_ctrl = compute_top500_control(candidates_path.parent / "top500_surprisal_audit.tsv")
     summary = {
+        "classification_note": (
+            "Automated source-stratum hypotheses across canonicalized (char, reflex) Q2 pairs; "
+            "mandarin_unattested_hist separates Mandarin-aligned items with zero 1860-1926 "
+            "attestation instead of defaulting them to mandarin_modern."
+        ),
         "total_candidates": total,
+        "unique_chars": n_uniq,
         "native": counts["native"],
         "mandarin_modern": counts["mandarin_modern"],
         "mandarin_historical": counts["mandarin_historical"],
+        "mandarin_unattested_hist": counts["mandarin_unattested_hist"],
         "mandarin_aligned_total": mand_total,
         "native_share": round(counts["native"] / total, 4) if total else 0.0,
         "mandarin_modern_share": round(counts["mandarin_modern"] / total, 4) if total else 0.0,
         "mandarin_historical_share": round(counts["mandarin_historical"] / total, 4) if total else 0.0,
+        "mandarin_unattested_hist_share": round(counts["mandarin_unattested_hist"] / total, 4) if total else 0.0,
         "mandarin_aligned_share": round(mand_total / total, 4) if total else 0.0,
+        "unique_char_counts": {
+            "total": n_uniq,
+            "native": uniq_counts["native"],
+            "mandarin_modern": uniq_counts["mandarin_modern"],
+            "mandarin_historical": uniq_counts["mandarin_historical"],
+            "mandarin_unattested_hist": uniq_counts["mandarin_unattested_hist"],
+        },
         "top500_control": top500_ctrl,
         "examples_by_stratum": dict(examples_by_stratum),
     }

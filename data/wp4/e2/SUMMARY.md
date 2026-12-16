@@ -6,7 +6,7 @@ Worker E2, WP4 Scientific Experiments (Hakka-CLDF). Seed = 42.
 
 ## 1. Data and clean cohort separation
 
-The CLDF contains 244 language records. After excluding 4 historical lects, 13 *tongyong* duplicate points, and the two Meixian diachronic points, the contemporary base universe is **225** lects. Sixteen She lects are held out for comparison only (E1 analyses She in depth). The migration universe contains **82** non-She targets: **42** strict dialect islands plus **40** additional dispersed / overseas / Taiwan lects. The reference homeland pool is **127** non-dispersed, non-island, non-She heartland lects.
+The CLDF contains 231 language records. After excluding 4 historical lects, 0 *tongyong* duplicate points, and the two Meixian diachronic points, the contemporary base universe is **225** lects. Sixteen She lects are held out for comparison only (E1 analyses She in depth). The migration universe contains **82** non-She targets: **42** strict dialect islands plus **40** additional dispersed / overseas / Taiwan lects. The reference homeland pool is **127** non-dispersed, non-island, non-She heartland lects.
 
 Two Taiwan-tier lects (臺灣饒平腔, 臺灣詔安腔) carry `Is_Dispersed = 0` in the CLDF but are unambiguously Taiwan diaspora varieties. They are promoted to the target universe transparently; all six Taiwan varieties are therefore targets. Two Guangdong East enclaves (博羅郭前, 深圳橫崗) are retained as a separate `Guangdong_East_Enclave` category rather than being forced into a long-distance stream; `Other` is empty.
 
@@ -109,26 +109,58 @@ The Founder Retention Index averages four a-priori diagnostic components: (i) vo
 | overall | contact_min | 82 | 0.174 | [-0.078, 0.411] | 0.1171 | 0.5854 |
 | region_centred | contact_min | 82 | 0.098 | [-0.142, 0.311] | 0.3791 | 1 |
 
-### 6.2 Kruskal–Wallis across migration streams
+### 6.2 Kruskal–Wallis across migration streams (explicit scope disclosure)
 
-| Index | H (df=4) | p | q | ε² | 95% CI |
-|---|---:|---:|---:|---:|---|
-| founder_retention | 12.159 | 0.01621 | 0.01621 | 0.049 | [0.028, 0.087] |
-| contact_mandarin | 28.876 | 8.285e-06 | 2.486e-05 | 0.148 | [0.114, 0.206] |
-| contact_yue_gx | 23.443 | 0.0001033 | 0.0002066 | 0.116 | [0.046, 0.215] |
+**Primary scope (`targets_all8`, n = 82, df = 7):** all 82 migration targets across all 8 regional migration streams, with zero targets excluded and without pooling the 127 Heartland reference lects into the stream test.
 
-Pairwise Mann–Whitney U tests (10 pairs × 3 indices) with Holm correction are reported in full in `results_e2.json`; the largest effects are summarised here.
+| Index | n | df | H | p | q | ε² | 95% CI |
+|---|---:|---:|---:|---:|---:|---:|---|
+| founder_retention | 82 | 7 | 27.990 | 0.0002208 | 0.0004416 | 0.284 | [0.186, 0.489] |
+| contact_mandarin | 82 | 7 | 58.470 | 3.047e-10 | 9.142e-10 | 0.696 | [0.636, 0.800] |
+| contact_yue_gx | 82 | 7 | 22.096 | 0.002445 | 0.002445 | 0.204 | [0.077, 0.455] |
+
+**Sensitivity & Heartland-baseline scopes (transparent comparison):**
+
+| Scope | n | df | Index | H | p | q | ε² |
+|---|---:|---:|---|---:|---:|---:|---:|
+| `targets_ge3` | 78 | 5 | founder_retention | 24.631 | 0.0001642 | 0.0003283 | 0.273 |
+| `targets_ge3` | 78 | 5 | contact_mandarin | 56.199 | 7.394e-11 | 2.218e-10 | 0.711 |
+| `targets_ge3` | 78 | 5 | contact_yue_gx | 20.182 | 0.001155 | 0.001155 | 0.211 |
+| `targets_4major` | 46 | 3 | founder_retention | 18.545 | 0.0003395 | 0.000679 | 0.370 |
+| `targets_4major` | 46 | 3 | contact_mandarin | 22.045 | 6.384e-05 | 0.0001915 | 0.453 |
+| `targets_4major` | 46 | 3 | contact_yue_gx | 14.000 | 0.002905 | 0.002905 | 0.262 |
+| `all8_plus_heartland` | 209 | 8 | founder_retention | 22.897 | 0.003498 | 0.003498 | 0.074 |
+| `all8_plus_heartland` | 209 | 8 | contact_mandarin | 65.062 | 4.691e-11 | 1.407e-10 | 0.285 |
+| `all8_plus_heartland` | 209 | 8 | contact_yue_gx | 27.068 | 0.0006882 | 0.001376 | 0.095 |
+| `major4_plus_heartland` | 173 | 4 | founder_retention | 12.159 | 0.01621 | 0.01621 | 0.049 |
+| `major4_plus_heartland` | 173 | 4 | contact_mandarin | 28.876 | 8.285e-06 | 2.486e-05 | 0.148 |
+| `major4_plus_heartland` | 173 | 4 | contact_yue_gx | 23.443 | 0.0001033 | 0.0002066 | 0.116 |
+
+Pairwise Mann–Whitney U tests across the 8 target streams (28 pairs × 3 indices) with Holm correction are reported in full in `results_e2.json`; the largest effects are summarised here.
 
 | Index | Contrast | Δ median | Rank-biserial | p | q (all) |
 |---|---|---:|---:|---:|---:|
-| founder_retention | Sichuan_Chongqing vs Taiwan | -0.247 | -1.000 | 0.001166 | 0.03147 |
-| founder_retention | Sichuan_Chongqing vs Southeast_Asia | -0.197 | -1.000 | 0.01667 | 0.3167 |
-| contact_mandarin | Sichuan_Chongqing vs Taiwan | +0.623 | +1.000 | 0.001166 | 0.03147 |
-| contact_mandarin | Sichuan_Chongqing vs Southeast_Asia | +0.601 | +1.000 | 0.01667 | 0.3167 |
-| contact_yue_gx | Sichuan_Chongqing vs Taiwan | -0.040 | -1.000 | 0.001166 | 0.03147 |
-| contact_mandarin | Sichuan_Chongqing vs Guangxi | +0.586 | +0.981 | 7.77e-07 | 2.253e-05 |
-| contact_mandarin | Sichuan_Chongqing vs Heartland | +0.443 | +0.957 | 2.251e-08 | 6.752e-07 |
-| contact_yue_gx | Guangxi vs Southeast_Asia | +0.102 | +0.756 | 0.03586 | 0.5521 |
+| founder_retention | Sichuan_Chongqing vs Taiwan | -0.247 | -1.000 | 0.001166 | 0.08741 |
+| founder_retention | Sichuan_Chongqing vs Southeast_Asia | -0.197 | -1.000 | 0.01667 | 1 |
+| founder_retention | Sichuan_Chongqing vs Hainan | -0.224 | -1.000 | 0.05556 | 1 |
+| founder_retention | Sichuan_Chongqing vs Guangdong_East_Enclave | -0.273 | -1.000 | 0.05556 | 1 |
+| contact_mandarin | Sichuan_Chongqing vs Taiwan | +0.623 | +1.000 | 0.001166 | 0.08741 |
+| contact_mandarin | Sichuan_Chongqing vs Southeast_Asia | +0.601 | +1.000 | 0.01667 | 1 |
+| contact_mandarin | Sichuan_Chongqing vs Hainan | +0.567 | +1.000 | 0.05556 | 1 |
+| contact_mandarin | Sichuan_Chongqing vs Guangdong_West_Pearl | +0.614 | +1.000 | 0.0003108 | 0.02424 |
+
+### 6.2b Joint multivariable OLS models (n = 82 targets, HC3 robust SEs)
+
+Each model jointly includes great-circle displacement (per 1,000 km), destination migration stream (`migration_region`), inferred homeland cluster (`top1_homeland`), strict-island indicator, and log clean lexicon size (note: `tier=='taiwan'` is identical to `migration_region=='Taiwan'` among the 82 targets and is omitted to preserve full rank). Nested partial F-tests compare the incremental R² of destination stream vs. displacement holding all other covariates fixed.
+
+| Outcome | R²(dist) | R²(region) | R²(full) | ΔR²(region|others) | F_reg | q_reg | ΔR²(dist|others) | p_dist |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| contact_mandarin | 0.000 | 0.787 | 0.846 | +0.232 | 14.25 | 2.02e-10 | +0.003 | 0.285 |
+| contact_mandarin_nostop | 0.001 | 0.750 | 0.857 | +0.263 | 17.37 | 4.81e-12 | +0.000 | 0.906 |
+| founder_retention | 0.001 | 0.339 | 0.566 | +0.114 | 2.48 | 0.101 | +0.004 | 0.448 |
+| founder_retention_nocoda | 0.009 | 0.234 | 0.475 | +0.075 | 1.35 | 0.642 | +0.003 | 0.564 |
+| contact_yue_gx | 0.003 | 0.242 | 0.370 | +0.043 | 0.64 | 0.72 | +0.010 | 0.317 |
+| contact_yue_gx_nocoda | 0.000 | 0.305 | 0.401 | +0.090 | 1.42 | 0.642 | +0.011 | 0.268 |
 
 ### 6.3 Contact ecology: founder retention vs. areal drift
 
@@ -166,7 +198,7 @@ Summary: **5 fully supported**, **2 partial**, **1 not supported**, **1 referenc
 
 The results support a **founder-effect-with-contact-ecology** account, not a simple distance-decay account. Taiwan Sixian and South Sixian reconstruct strongly to the Meihui heartland (0.91/0.88), Taiwan Hailu is a reference-only singleton (Luhe is ranked fifth in the phonetic profile, within 0.01 of the nearest individual, while the seven-cluster model assigns Longhua), and Sabah/Kuching, Hainan, and Guangdong West retain clear Huiyang/Hopo/Meihui/Longhua affiliations. Guangxi Xinmin/Majie lects combine Meihui/Longhua (or northern-route Yuebei) components with a measurable Yue/Pinghua contact profile. Sichuan is the critical negative case: Chengdu Heping retains a Longhua component (0.29), Yilong shows the expected Yuebei component (0.25), but Chengdu Longtan is contact-converged toward a Jiangxi/Fujian profile (Meihui + Longhua = 0.005). Xichang's Longhua/Meihui component is only 0.18, so it is not supported either. The Sichuan results thus falsify a uniform 'Sichuan = Meihui/Wuhua' founder narrative while confirming that Southwestern Mandarin contact is the dominant drift force.
 
-Geographic distance alone is a weak predictor: founder retention vs. displacement gives ρ = -0.093 (q = 1), and Mandarin contact vs. displacement gives ρ = -0.062 (q = 1). What matters is the contact ecology of the destination. Across targets, founder retention is strongly negatively associated with Mandarin contact (ρ = -0.738, q = 1.7e-14) and remains negative after removing the shared coda/stop-loss components (ρ = -0.474, p = 6.7e-06 for founder-without-coda vs. Mandarin-without-stop-loss). The strictest variant, which also removes the shared voiced-obstruent aspiration/de-aspiration family, attenuates to ρ = -0.211 (p = 0.057); the association is therefore partly definitional, and the regional contrast in §6.2 is the stronger evidence. The headline positive founder–Yue association (ρ = +0.364) is largely shared coda conservatism: after removing coda from both sides it drops to ρ = +0.067 (p = 0.55). Kruskal–Wallis tests confirm that founder retention, Mandarin contact, and Yue/Pinghua contact differ across migration streams (q = 0.016, 2.5e-05, 0.00021). Long-distance Taiwan and Southeast Asian lects retain founder mass because they did not acquire a dominant Mandarin contact profile; Sichuan lects lost it because they did.
+Geographic distance alone is a weak predictor: founder retention vs. displacement gives ρ = -0.093 (q = 1), and Mandarin contact vs. displacement gives ρ = -0.062 (q = 1). What matters is the contact ecology of the destination. Across targets, founder retention is strongly negatively associated with Mandarin contact (ρ = -0.738, q = 1.7e-14) and remains negative after removing the shared coda/stop-loss components (ρ = -0.474, p = 6.7e-06 for founder-without-coda vs. Mandarin-without-stop-loss). The strictest variant, which also removes the shared voiced-obstruent aspiration/de-aspiration family, attenuates to ρ = -0.211 (p = 0.057); the association is therefore partly definitional, and the regional contrast in §6.2 is the stronger evidence. The headline positive founder–Yue association (ρ = +0.364) is largely shared coda conservatism: after removing coda from both sides it drops to ρ = +0.067 (p = 0.55). Kruskal–Wallis tests confirm that founder retention, Mandarin contact, and Yue/Pinghua contact differ across migration streams (q = 0.00044, 9.1e-10, 0.0024). Long-distance Taiwan and Southeast Asian lects retain founder mass because they did not acquire a dominant Mandarin contact profile; Sichuan lects lost it because they did.
 
 ## 9. Limitations
 
@@ -186,7 +218,3 @@ Geographic distance alone is a weak predictor: founder retention vs. displacemen
 - `migration_stream_summary.tsv`
 - `test_e2.py`
 - `SUMMARY.md`
-- `fig4_migration_flow_map.pdf`
-- `fig4_migration_flow_map.png`
-- `fig5_founder_vs_contact.pdf`
-- `fig5_founder_vs_contact.png`

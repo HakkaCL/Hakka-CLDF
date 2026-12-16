@@ -2,8 +2,8 @@ cff-version: 1.2.0
 title: "Hakka-CLDF: Cross-Linguistic Data Formats Dataset and Quantitative Dialectology Pipeline Across 229 Hakka and She Varieties (1860–2024)"
 message: "If you use Hakka-CLDF or its computational dialectology pipelines in your research, please cite this dataset and its accompanying paper."
 type: dataset
-version: "0.1.0"
-date-released: "2026-12-15"
+version: "0.1.1"
+date-released: "2026-12-17"
 license: MIT
 repository-code: "https://github.com/HakkaCL/Hakka-CLDF"
 url: "https://github.com/HakkaCL/Hakka-CLDF"

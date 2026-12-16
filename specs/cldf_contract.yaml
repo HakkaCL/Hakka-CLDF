@@ -1,7 +1,7 @@
 # Master Contract for CLDF-Hakka Release (WP1 Deliverable)
 # Standard: CLDF 1.2 (Wordlist + StructureDataset), validated by `cldf validate`
 
-version: "0.1.0"
+version: "0.1.1"
 dataset_id: "hakka-cldf"
 title: "Hakka-CLDF: Cross-Linguistic Phonological, Lexical, and Historical Dataset of 229+ Hakka and She Varieties (1860-2024)"
 

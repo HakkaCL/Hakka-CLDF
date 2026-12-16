@@ -4,11 +4,11 @@
     "n_perm": 10000,
     "n_boot": 200,
     "n_quartets": 5000,
-    "runtime_sec": 72.78203,
+    "runtime_sec": 65.650921,
     "python": "3.12.7",
     "numpy": "2.5.5",
     "pandas": "3.1.2",
-    "script_sha256": "9e533ffb21323768049144e09800cb04d981eedcfb09b55fe567c4d5102ce0d9"
+    "script_sha256": "4444ec745db3ad7f7bdb4eb2bb83dd289f9c517176f0e392261bb513d3700004"
   },
   "lects": {
     "n_total": 225,
@@ -2866,64 +2866,15 @@
     }
   },
   "rq2": {
+    "quartet_formula": {
+      "delta": "Holland et al. (2002): (m1 - m2) / (m1 - m3), 0 when m1 == m3",
+      "q_residual": "Gray, Bryant & Greenhill (2010): (m1 - m2)^2 after rescaling D by mean off-diagonal distance"
+    },
+    "quartet_mean_pairwise_dist": {
+      "D_phon_broad": 0.179434,
+      "D_cladistic_96": 0.401236
+    },
     "group_comparisons": [
-      {
-        "x": "She (16)",
-        "y": "Heartland Hakka (167)",
-        "n_x": 16,
-        "n_y": 167,
-        "median_x": 0.088193,
-        "median_y": 0.10263,
-        "mean_x": 0.088295,
-        "mean_y": 0.103477,
-        "U": 281.0,
-        "p": 0.0,
-        "cliffs_delta": -0.789671,
-        "cliffs_delta_ci95": [
-          -0.895977,
-          -0.653406
-        ],
-        "metric": "delta_phon",
-        "q_holm": 2e-06
-      },
-      {
-        "x": "She (16)",
-        "y": "Strict Dialect Islands (42)",
-        "n_x": 16,
-        "n_y": 42,
-        "median_x": 0.088193,
-        "median_y": 0.096018,
-        "mean_x": 0.088295,
-        "mean_y": 0.096501,
-        "U": 106.0,
-        "p": 6.5e-05,
-        "cliffs_delta": -0.684524,
-        "cliffs_delta_ci95": [
-          -0.892857,
-          -0.425446
-        ],
-        "metric": "delta_phon",
-        "q_holm": 0.000718
-      },
-      {
-        "x": "Strict Dialect Islands (42)",
-        "y": "Heartland Hakka (167)",
-        "n_x": 42,
-        "n_y": 167,
-        "median_x": 0.096018,
-        "median_y": 0.10263,
-        "mean_x": 0.096501,
-        "mean_y": 0.103477,
-        "U": 2123.0,
-        "p": 7.8e-05,
-        "cliffs_delta": -0.394639,
-        "cliffs_delta_ci95": [
-          -0.532663,
-          -0.243477
-        ],
-        "metric": "delta_phon",
-        "q_holm": 0.000785
-      },
       {
         "x": "She (16)",
         "y": "Heartland Hakka (167)",
@@ -2940,8 +2891,8 @@
           0.382429,
           0.681886
         ],
-        "metric": "q_phon",
-        "q_holm": 0.00265
+        "metric": "delta_phon",
+        "q_holm": 0.00303
       },
       {
         "x": "She (16)",
@@ -2959,8 +2910,8 @@
           0.130952,
           0.639881
         ],
-        "metric": "q_phon",
-        "q_holm": 0.0888
+        "metric": "delta_phon",
+        "q_holm": 0.111
       },
       {
         "x": "Strict Dialect Islands (42)",
@@ -2978,65 +2929,65 @@
           0.05556,
           0.387233
         ],
-        "metric": "q_phon",
-        "q_holm": 0.0888
+        "metric": "delta_phon",
+        "q_holm": 0.111
       },
       {
         "x": "She (16)",
         "y": "Heartland Hakka (167)",
         "n_x": 16,
         "n_y": 167,
-        "median_x": 0.11545,
-        "median_y": 0.128792,
-        "mean_x": 0.11768,
-        "mean_y": 0.128465,
-        "U": 541.0,
-        "p": 8.7e-05,
-        "cliffs_delta": -0.59506,
+        "median_x": 0.015371,
+        "median_y": 0.016525,
+        "mean_x": 0.015934,
+        "mean_y": 0.016722,
+        "U": 1238.0,
+        "p": 0.63,
+        "cliffs_delta": -0.073353,
         "cliffs_delta_ci95": [
-          -0.793451,
-          -0.349457
+          -0.273297,
+          0.120509
         ],
-        "metric": "delta_clad",
-        "q_holm": 0.000785
+        "metric": "q_phon",
+        "q_holm": 1.0
       },
       {
         "x": "She (16)",
         "y": "Strict Dialect Islands (42)",
         "n_x": 16,
         "n_y": 42,
-        "median_x": 0.11545,
-        "median_y": 0.127624,
-        "mean_x": 0.11768,
-        "mean_y": 0.126622,
-        "U": 152.0,
-        "p": 0.00141,
-        "cliffs_delta": -0.547619,
+        "median_x": 0.015371,
+        "median_y": 0.013347,
+        "mean_x": 0.015934,
+        "mean_y": 0.014032,
+        "U": 499.0,
+        "p": 0.0047,
+        "cliffs_delta": 0.485119,
         "cliffs_delta_ci95": [
-          -0.797693,
-          -0.261905
+          0.217262,
+          0.717262
         ],
-        "metric": "delta_clad",
-        "q_holm": 0.00846
+        "metric": "q_phon",
+        "q_holm": 0.0282
       },
       {
         "x": "Strict Dialect Islands (42)",
         "y": "Heartland Hakka (167)",
         "n_x": 42,
         "n_y": 167,
-        "median_x": 0.127624,
-        "median_y": 0.128792,
-        "mean_x": 0.126622,
-        "mean_y": 0.128465,
-        "U": 3161.0,
-        "p": 0.324,
-        "cliffs_delta": -0.09866,
+        "median_x": 0.013347,
+        "median_y": 0.016525,
+        "mean_x": 0.014032,
+        "mean_y": 0.016722,
+        "U": 2147.0,
+        "p": 0.000104,
+        "cliffs_delta": -0.387796,
         "cliffs_delta_ci95": [
-          -0.284003,
-          0.083939
+          -0.54007,
+          -0.210408
         ],
-        "metric": "delta_clad",
-        "q_holm": 0.648
+        "metric": "q_phon",
+        "q_holm": 0.000941
       },
       {
         "x": "She (16)",
@@ -3054,8 +3005,8 @@
           0.413922,
           0.753743
         ],
-        "metric": "q_clad",
-        "q_holm": 0.000785
+        "metric": "delta_clad",
+        "q_holm": 0.000941
       },
       {
         "x": "She (16)",
@@ -3073,8 +3024,8 @@
           0.300595,
           0.752976
         ],
-        "metric": "q_clad",
-        "q_holm": 0.00846
+        "metric": "delta_clad",
+        "q_holm": 0.0105
       },
       {
         "x": "Strict Dialect Islands (42)",
@@ -3092,28 +3043,85 @@
           -0.251226,
           0.15772
         ],
+        "metric": "delta_clad",
+        "q_holm": 1.0
+      },
+      {
+        "x": "She (16)",
+        "y": "Heartland Hakka (167)",
+        "n_x": 16,
+        "n_y": 167,
+        "median_x": 0.034102,
+        "median_y": 0.028566,
+        "mean_x": 0.033952,
+        "mean_y": 0.028293,
+        "U": 2191.0,
+        "p": 2.4e-05,
+        "cliffs_delta": 0.63997,
+        "cliffs_delta_ci95": [
+          0.425131,
+          0.816673
+        ],
         "metric": "q_clad",
-        "q_holm": 0.655
+        "q_holm": 0.000292
+      },
+      {
+        "x": "She (16)",
+        "y": "Strict Dialect Islands (42)",
+        "n_x": 16,
+        "n_y": 42,
+        "median_x": 0.034102,
+        "median_y": 0.023808,
+        "mean_x": 0.033952,
+        "mean_y": 0.026189,
+        "U": 574.0,
+        "p": 3.6e-05,
+        "cliffs_delta": 0.708333,
+        "cliffs_delta_ci95": [
+          0.485119,
+          0.880952
+        ],
+        "metric": "q_clad",
+        "q_holm": 0.000396
+      },
+      {
+        "x": "Strict Dialect Islands (42)",
+        "y": "Heartland Hakka (167)",
+        "n_x": 42,
+        "n_y": 167,
+        "median_x": 0.023808,
+        "median_y": 0.028566,
+        "mean_x": 0.026189,
+        "mean_y": 0.028293,
+        "U": 2743.0,
+        "p": 0.0293,
+        "cliffs_delta": -0.21785,
+        "cliffs_delta_ci95": [
+          -0.432592,
+          0.003464
+        ],
+        "metric": "q_clad",
+        "q_holm": 0.111
       }
     ],
     "group_medians": {
       "She (16)": {
-        "delta_phon": 0.088193,
-        "q_phon": 0.351328,
-        "delta_clad": 0.11545,
-        "q_clad": 0.36031
+        "delta_phon": 0.351328,
+        "q_phon": 0.015371,
+        "delta_clad": 0.36031,
+        "q_clad": 0.034102
       },
       "Heartland Hakka (167)": {
-        "delta_phon": 0.10263,
-        "q_phon": 0.327533,
-        "delta_clad": 0.128792,
-        "q_clad": 0.340897
+        "delta_phon": 0.327533,
+        "q_phon": 0.016525,
+        "delta_clad": 0.340897,
+        "q_clad": 0.028566
       },
       "Strict Dialect Islands (42)": {
-        "delta_phon": 0.096018,
-        "q_phon": 0.339763,
-        "delta_clad": 0.127624,
-        "q_clad": 0.337705
+        "delta_phon": 0.339763,
+        "q_phon": 0.013347,
+        "delta_clad": 0.337705,
+        "q_clad": 0.023808
       }
     },
     "monophyly": {
@@ -3146,7 +3154,23 @@
           "mcp_115",
           "mcp_132",
           "mcp_133"
-        ]
+        ],
+        "core_she_clade": {
+          "size": 13,
+          "n_she_inside": 13,
+          "purity": 1.0,
+          "missing_she_ids": [
+            "mcp_116",
+            "mcp_147",
+            "mcp_163"
+          ],
+          "missing_she_names": [
+            "潮州鳳凰山",
+            "華安官畲",
+            "豐順鳳坪"
+          ],
+          "non_she_inside_ids": []
+        }
       },
       "nj_clad": {
         "monophyletic": false,
@@ -3177,17 +3201,67 @@
           "mcp_207",
           "mcp_208",
           "tw-raoping"
-        ]
+        ],
+        "core_she_clade": {
+          "size": 13,
+          "n_she_inside": 13,
+          "purity": 1.0,
+          "missing_she_ids": [
+            "mcp_127",
+            "mcp_147",
+            "mcp_187"
+          ],
+          "missing_she_names": [
+            "福州日溪",
+            "華安官畲",
+            "鉛山太源"
+          ],
+          "non_she_inside_ids": []
+        }
       },
       "upgma_phon": {
         "monophyletic": false,
         "n_outsiders": null,
-        "outsiders": []
+        "outsiders": [],
+        "core_she_clade": {
+          "size": 13,
+          "n_she_inside": 13,
+          "purity": 1.0,
+          "missing_she_ids": [
+            "mcp_116",
+            "mcp_147",
+            "mcp_163"
+          ],
+          "missing_she_names": [
+            "潮州鳳凰山",
+            "華安官畲",
+            "豐順鳳坪"
+          ],
+          "non_she_inside_ids": []
+        }
       },
       "upgma_clad": {
         "monophyletic": false,
         "n_outsiders": null,
-        "outsiders": []
+        "outsiders": [],
+        "core_she_clade": {
+          "size": 12,
+          "n_she_inside": 12,
+          "purity": 1.0,
+          "missing_she_ids": [
+            "mcp_127",
+            "mcp_147",
+            "mcp_163",
+            "mcp_187"
+          ],
+          "missing_she_names": [
+            "福州日溪",
+            "華安官畲",
+            "豐順鳳坪",
+            "鉛山太源"
+          ],
+          "non_she_inside_ids": []
+        }
       }
     },
     "placement": {
@@ -5959,5 +6033,5 @@
     "dist_lexical_13pt.tsv": "49196804b1dce2cef0eb40d8689f82a8fc9e5537d82a3d087494fd8fd6240c32",
     "hakka_225_phon_broad.nex": "bede4401267b5f43e7383cae2165e7a73a4602d3f13bd2877e0d091b0b265655"
   },
-  "runtime_sec": 76.108883
+  "runtime_sec": 74.695854
 }
