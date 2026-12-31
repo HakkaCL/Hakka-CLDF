@@ -941,8 +941,48 @@ def test_wordlist_mc_enrichment(parameters) -> None:
     assert int(one["MC_Alignment_Count"]) > 0
     assert 0 <= float(one["MC_EM_Posterior_Mean"]) <= 1
     assert 0 <= float(one["MC_Strict_1to1_Rate"]) <= 1
+    teach = next(r for r in parameters if r["Name"] == "教")
+    teach_readings = json.loads(teach["MC_Readings"])
+    assert teach_readings[0][0] == teach["MC_Pos"]
+    assert {pos for pos, _ in teach_readings} == {"見開二肴平", "見開二肴去"}
+    assert all(
+        r["MC_Readings"]
+        for r in parameters
+        if r["Parameter_Type"] == "char" and r["MC_Pos"]
+    )
     # Concept rows never carry MC fields.
     assert all(not r["MC_Pos"] for r in parameters if r["Parameter_Type"] == "concept")
+    assert all(
+        not r["MC_Readings"] for r in parameters if r["Parameter_Type"] == "concept"
+    )
+
+
+def test_guangyun_readings_parser(tmp_path) -> None:
+    import build_cldf
+
+    path = tmp_path / "guangyun.csv"
+    path.write_text(
+        "\n".join(
+            [
+                "小韻號,小韻字號,韻目原貌,音韻地位,反切,直音,字頭,字頭說明,釋義,釋義參照",
+                "688,1,肴,見開二肴平,古肴,,教,,, ",
+                "2791,1,效,見開二肴去,古孝,,教,,, ",
+                "1,2,庚,澄開二庚平,直庚,,䟫〈𣥺〉,,, ",
+                "2,3,陽,昌開三陽上,昌兩,,䟫,,, ",
+                "3,1,齊,匣合四齊平,戶圭,,｛𪈥｝,,, ",
+            ]
+        ),
+        encoding="utf-8",
+    )
+    readings = build_cldf.load_guangyun_readings(path)
+    assert readings["教"] == [("見開二肴平", "古肴"), ("見開二肴去", "古孝")]
+    assert readings["䟫"] == [("澄開二庚平", "直庚"), ("昌開三陽上", "昌兩")]
+    assert "𪈥" not in readings
+    merged = build_cldf.merge_mc_readings(
+        "見開二肴去",
+        [("見開二肴平", "古肴"), ("見開二肴去", "古孝")],
+    )
+    assert merged == [["見開二肴去", "古孝"], ["見開二肴平", "古肴"]]
 
 
 def test_mc_parameter_summary_enrichment() -> None:

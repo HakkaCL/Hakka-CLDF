@@ -66,6 +66,9 @@ DEFAULT_DATA_DIR = REPO_ROOT / "data"
 DEFAULT_DB = REPO_ROOT.parent / "hakka" / "python" / "src" / "pyhakka" / "data" / "hakka.sqlite3"
 DEFAULT_OUT_DIR = REPO_ROOT / "cldf"
 DEFAULT_MC_SCHEMA = REPO_ROOT / "specs" / "mc_innovation_schema.yaml"
+DEFAULT_GUANGYUN = (
+    REPO_ROOT.parent / "sinitic-lexicon-skills" / "shared" / "cache" / "廣韻.csv"
+)
 
 ID_PATTERN = re.compile(r"^[a-zA-Z0-9_-]+$")
 ID_DATATYPE = {"base": "string", "format": "[a-zA-Z0-9_\\-]+"}
@@ -398,6 +401,14 @@ def wordlist_metadata(*, include_cognates: bool = False) -> dict[str, Any]:
         # W4 Middle Chinese summary (blank when --mc-dir is not supplied).
         column("MC_Pos", datatype="string"),
         column("MC_Pos_Count", datatype="integer"),
+        column(
+            "MC_Readings",
+            datatype="string",
+            description=(
+                "JSON array of [音韻地位, 反切] pairs from 廣韻.csv; "
+                "the primary/aligned position is first when MC_Pos is present."
+            ),
+        ),
         column("MC_Initial", datatype="string"),
         column("MC_Voicing", datatype="string"),
         column("MC_She", datatype="string"),
@@ -1083,6 +1094,7 @@ def build_wordlist(
     out_dir: Path,
     db_path: Path,
     mc_dir: Path | None,
+    guangyun_path: Path | None = None,
     *,
     quiet: bool = False,
 ) -> tuple[dict[str, Any], BuildStats]:
@@ -1147,16 +1159,29 @@ def build_wordlist(
 
     # MC enrichment --------------------------------------------------------
     mc_summary: dict[str, dict[str, Any]] = {}
+    guangyun_summary: dict[str, list[tuple[str, str]]] = {}
     if mc_dir:
         mc_summary = load_mc_parameter_summary(mc_dir)
         if not quiet:
             print(f"  MC parameter summary: {len(mc_summary):,} characters", file=sys.stderr)
+    if guangyun_path:
+        guangyun_summary = load_guangyun_readings(guangyun_path)
+        if not quiet:
+            print(
+                f"  Guangyun readings: {len(guangyun_summary):,} characters, "
+                f"{sum(len(v) for v in guangyun_summary.values()):,} positions",
+                file=sys.stderr,
+            )
 
     # Parameters -----------------------------------------------------------
     param_rows: list[list[Any]] = []
     for char in sorted(char_langs, key=lambda c: ord(c)):
         pid = char_parameter_id(char)
         mc = mc_summary.get(char, {})
+        mc_readings = merge_mc_readings(
+            clean_cell(mc.get("mc_pos", "")),
+            guangyun_summary.get(char, []),
+        )
         param_rows.append(
             [
                 pid,
@@ -1165,6 +1190,7 @@ def build_wordlist(
                 len(char_langs[char]),
                 mc.get("mc_pos", ""),
                 mc.get("mc_pos_count", ""),
+                json.dumps(mc_readings, ensure_ascii=False, separators=(",", ":")) if mc_readings else "",
                 mc.get("mc_initial", ""),
                 mc.get("mc_voicing", ""),
                 mc.get("mc_she", ""),
@@ -1227,6 +1253,7 @@ def build_wordlist(
             "Core_Dialect_Count",
             "MC_Pos",
             "MC_Pos_Count",
+            "MC_Readings",
             "MC_Initial",
             "MC_Voicing",
             "MC_She",
@@ -1532,6 +1559,8 @@ def build_wordlist(
         "normalized_chars_sha256": sha256_file(norm_path),
         "hakka_db_sha256": sha256_file(db_path),
     }
+    if guangyun_path:
+        manifest_inputs["guangyun_sha256"] = sha256_file(guangyun_path)
     manifest_file_names = [
         "languages.csv",
         "parameters.csv",
@@ -1581,6 +1610,57 @@ def _resolve_mc_file(mc_dir: Path, stem: str, suffix: str) -> Path | None:
         if candidate.exists():
             return candidate
     return None
+
+
+GUANGYUN_HAN_RE = re.compile(
+    r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\U00020000-\U000323af]"
+)
+
+
+def load_guangyun_readings(path: Path) -> dict[str, list[tuple[str, str]]]:
+    """Load complete Guangyun readings (音韻地位 + 反切) from 廣韻.csv.
+
+    Annotated headwords retain the first Han character (``汦〈泜〉`` → 汦);
+    entries wrapped in ``｛…｝`` are marked for removal and skipped.  Rows are
+    deduplicated by 音韻地位 per character, preserving source order.
+    """
+    readings: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    seen: dict[str, set[str]] = defaultdict(set)
+    with path.open(encoding="utf-8-sig", newline="") as fh:
+        for row in csv.DictReader(fh):
+            raw_head = (row.get("字頭") or "").strip()
+            if not raw_head or raw_head.startswith("｛") or raw_head.startswith("{"):
+                continue
+            match = GUANGYUN_HAN_RE.search(raw_head)
+            if not match or "⿱" in raw_head:
+                continue
+            ch = match.group(0)
+            position = re.sub(r"\s+", "", (row.get("音韻地位") or "").strip())
+            fanqie = (row.get("反切") or "").strip()
+            if not position or position in seen[ch]:
+                continue
+            seen[ch].add(position)
+            readings[ch].append((position, fanqie))
+    return dict(readings)
+
+
+def merge_mc_readings(
+    primary: str,
+    readings: Sequence[tuple[str, str]],
+) -> list[list[str]]:
+    """Put the aligned primary position first, then all remaining GY readings."""
+    merged: list[list[str]] = []
+    seen: set[str] = set()
+    if primary:
+        fanqie = next((fq for pos, fq in readings if pos == primary), "")
+        merged.append([primary, fanqie])
+        seen.add(primary)
+    for position, fanqie in readings:
+        if position in seen:
+            continue
+        seen.add(position)
+        merged.append([position, fanqie])
+    return merged
 
 
 def load_mc_parameter_summary(mc_dir: Path) -> dict[str, dict[str, Any]]:
@@ -2027,6 +2107,13 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     p.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
     p.add_argument("--db", type=Path, default=DEFAULT_DB)
     p.add_argument(
+        "--guangyun",
+        type=Path,
+        default=DEFAULT_GUANGYUN,
+        help="Path to 廣韻.csv (nk2028/tshet-uinh-data, CC0). "
+        "Used to populate the complete MC_Readings column.",
+    )
+    p.add_argument(
         "--modules",
         choices=["all", "wordlist", "structure"],
         default="all",
@@ -2047,6 +2134,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     out_dir: Path = args.out_dir.resolve()
     db_path: Path = args.db.resolve()
     mc_dir = args.mc_dir.resolve() if args.mc_dir else None
+    guangyun_path: Path | None = args.guangyun.resolve() if args.guangyun else None
 
     if not data_dir.exists():
         print(f"error: data dir not found: {data_dir}", file=sys.stderr)
@@ -2064,6 +2152,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     if mc_dir is not None and not mc_dir.exists():
         print(f"error: --mc-dir not found: {mc_dir}", file=sys.stderr)
         return 2
+    if guangyun_path is not None and not guangyun_path.exists():
+        if not args.quiet:
+            print(
+                f"note: Guangyun CSV not found at {guangyun_path}; MC_Readings will be blank.",
+                file=sys.stderr,
+            )
+        guangyun_path = None
 
     out_dir.mkdir(parents=True, exist_ok=True)
     manifests: dict[str, Any] = {}
@@ -2071,7 +2166,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.modules in {"all", "wordlist"}:
         if not args.quiet:
             print(f"[wordlist] {data_dir} -> {out_dir / 'wordlist'}", file=sys.stderr)
-        manifest, stats = build_wordlist(data_dir, out_dir, db_path, mc_dir, quiet=args.quiet)
+        manifest, stats = build_wordlist(
+            data_dir,
+            out_dir,
+            db_path,
+            mc_dir,
+            guangyun_path,
+            quiet=args.quiet,
+        )
         manifests["wordlist"] = manifest
         if not args.quiet:
             print(

@@ -267,6 +267,12 @@ The StructureDataset is built from three W4 files:
   `dominant_ratio`, `secondary_reflex`, `secondary_ratio`, `entropy_bits`).
 * `mc_aligned_231.tsv.gz` — optional; used only to enrich character
   `parameters.csv` with modal MC position and alignment diagnostics.
+* `../sinitic-lexicon-skills/shared/cache/廣韻.csv` — nk2028/tshet-uinh-data
+  (`CC0 1.0`); read directly by `build_cldf.py --guangyun` to populate
+  `MC_Readings` with every 音韻地位 and 反切 for the character. The aligned
+  primary position is placed first; `MC_Pos_Count` remains the distinct
+  position count from the aligned table, while `MC_Readings` is the complete
+  Guangyun dictionary record.
 
 `state_code == "?"` means the W4 cell fell below `min_sample_size`. It is
 written as an empty `Value` and empty `Code_ID`, not as a fake code. This is the

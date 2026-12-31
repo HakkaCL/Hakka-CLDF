@@ -59,7 +59,7 @@ modules:
     metadata: "cldf/wordlist/Wordlist-metadata.json"
     tables:
       - "languages.csv"       # 229 base + 2 Meixian diachronic slices + 13 Tongyong points (or linked)
-      - "parameters.csv"      # Part A: CJK characters aligned to Guangyun MC; Part B: TY0001..TY1347 concepts
+      - "parameters.csv"      # Part A: CJK characters aligned to Guangyun MC (MC_Readings holds every position + fanqie); Part B: TY0001..TY1347 concepts
       - "forms.csv"           # Value (raw_ipa), Form (clean_ipa), Segments (space-separated clts_bipa), Broad_Segments (clts_broad), Onset, Medial, Nucleus, Coda, Tone_Class, Tone_Contour, Reading_Mark, Provenance_License
       - "cognates.csv"        # Tongyong-1347 cognate sets + char-level cognate/MC-position alignment
       - "sources.bib"

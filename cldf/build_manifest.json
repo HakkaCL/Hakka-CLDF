@@ -57,7 +57,8 @@
       },
       "inputs": {
         "normalized_chars_sha256": "09edfe522865803c7a0a2597095ccff99d6426585832f88643ff4b1864a95498",
-        "hakka_db_sha256": "0dbcacf2f4ef69916023526f3f400284c5daf1fe0a599548ca5c276033bc7fdb"
+        "hakka_db_sha256": "0dbcacf2f4ef69916023526f3f400284c5daf1fe0a599548ca5c276033bc7fdb",
+        "guangyun_sha256": "f2b66197355d4fbff0776ab34e4aece817363b00446fbcf08e2f1677a7ac0c5f"
       },
       "files": {
         "languages.csv": {
@@ -66,7 +67,7 @@
         },
         "parameters.csv": {
           "rows": 17775,
-          "sha256": "d27ba32cc574197d44a4721ed125258db4f2ba444cbed7dffeb5e52b1cf9833a"
+          "sha256": "64968e5c6f90c497ca502fc38ebae96edbf74801f71b4147040b8733553c2f08"
         },
         "forms.csv": {
           "rows": 714323,
@@ -78,7 +79,7 @@
         },
         "Wordlist-metadata.json": {
           "rows": null,
-          "sha256": "19c1c4605a62370ee1098e05ccd90730f38323e135557c36f220a5e635504dfa"
+          "sha256": "c47a41c7b32a267ef0a422c849376c65cb53d614cfcbb9e2d6a9fae6efa1c567"
         }
       }
     },

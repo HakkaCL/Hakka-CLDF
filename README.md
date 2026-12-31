@@ -15,7 +15,7 @@ pipeline across **229 open-source Hakka and She varieties (1860–2024)**.
 ## 核心內容
 
 - **CLDF 1.2 雙模組數據集（`cldf/`）**：
-  - `cldf/wordlist/`（Wordlist）：231 個語言條目（225 現代點＋4 歷史文獻斷面 1860–1926＋2 梅縣歷時斷面）、17,775 個漢字參數（附《廣韻》音韻地位摘要）與 714,323 條 CLTS/BIPA 切分讀音，零錯誤通過 `cldf validate`。
+  - `cldf/wordlist/`（Wordlist）：231 個語言條目（225 現代點＋4 歷史文獻斷面 1860–1926＋2 梅縣歷時斷面）、17,775 個漢字參數（附《廣韻》完整音韻地位與反切，`MC_Readings` 為 JSON 陣列，主音排首位）與 714,323 條 CLTS/BIPA 切分讀音，零錯誤通過 `cldf validate`。
   - `cldf/structure/`（StructureDataset）：105 項中古音演變與區域同言線特徵（96 項系統發生特徵＋9 項標誌性同言線）× 231 方言點，合計 24,255 筆結構編碼與 663 個狀態碼。
 - **系統發生與客畬關係（`data/wp4/e1/`）**：225 個現代方言點的 96 特徵分支學 Gower 距離矩陣、CLTS 寬式音韻距離矩陣、標準 Holland (2002) `δ` / Gray (2010) `Q`-殘差診斷、SplitsTree/BEAST NEXUS 與客畬共享特徵檢驗。
 - **82 個方言島七原鄉溯源（`data/wp4/e2/`）**：覆蓋 42 個嚴格方言島與 40 個遷徙擴散點（川渝、廣西、臺灣、海南、東南亞等），估計七大原鄉祖源混合權重、全 82 目標跨 8 條遷徙流組間檢定與多變量 OLS 接觸生態模型。
