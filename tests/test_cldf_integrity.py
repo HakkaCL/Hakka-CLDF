@@ -953,6 +953,7 @@ def test_wordlist_mc_enrichment(parameters) -> None:
     wei = next(r for r in parameters if r["Name"] == "為")
     wei_readings = json.loads(wei["MC_Readings"])
     assert wei["MC_Pos"] == "云合三B支平"
+    assert wei["MC_Tone"] == "平"
     assert {pos for pos, _ in wei_readings} == {"云合三B支平", "云合三B支去"}
     assert all(fanqie for _pos, fanqie in wei_readings)
     # Concept rows never carry MC fields.

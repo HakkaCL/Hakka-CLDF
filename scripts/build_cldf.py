@@ -55,7 +55,7 @@ from typing import Any, Iterable, Iterator, Sequence
 # ---------------------------------------------------------------------------
 
 DATASET_ID = "hakka-cldf"
-DATASET_VERSION = "0.1.3"
+DATASET_VERSION = "0.1.4"
 DATASET_TITLE = (
     "Hakka-CLDF: Cross-Linguistic Phonological and Historical "
     "Dataset of 229 Hakka and She Varieties (1860-2024)"
@@ -1745,12 +1745,7 @@ def load_mc_parameter_summary(mc_dir: Path) -> dict[str, dict[str, Any]]:
         lambda: {
             "positions": Counter(),
             "own_positions": Counter(),
-            "initials": Counter(),
-            "voicings": Counter(),
-            "shes": Counter(),
-            "divisions": Counter(),
-            "kaihes": Counter(),
-            "tones": Counter(),
+            "pos_components": {},
             "posterior": [],
             "strict": [],
             "via": [],
@@ -1763,21 +1758,22 @@ def load_mc_parameter_summary(mc_dir: Path) -> dict[str, dict[str, Any]]:
             continue
         d = counters[char]
         d["n"] += 1
-        for key, field_name in [
-            ("mc_pos", "positions"),
-            ("mc_initial", "initials"),
-            ("mc_voicing", "voicings"),
-            ("mc_she", "shes"),
-            ("mc_division", "divisions"),
-            ("mc_kaihe", "kaihes"),
-            ("mc_tone", "tones"),
-        ]:
-            value = clean_cell(row.get(key, ""))
-            if value:
-                d[field_name][value] += 1
-        if d["positions"] and clean_cell(row.get("mc_pos", "")):
+        mc_pos = clean_cell(row.get("mc_pos", ""))
+        if mc_pos:
+            d["positions"][mc_pos] += 1
+            d["pos_components"].setdefault(
+                mc_pos,
+                (
+                    clean_cell(row.get("mc_initial", "")),
+                    clean_cell(row.get("mc_voicing", "")),
+                    clean_cell(row.get("mc_she", "")),
+                    clean_cell(row.get("mc_division", "")),
+                    clean_cell(row.get("mc_kaihe", "")),
+                    clean_cell(row.get("mc_tone", "")),
+                ),
+            )
             if str(row.get("via_variant", "")).strip() != "1":
-                d["own_positions"][clean_cell(row.get("mc_pos", ""))] += 1
+                d["own_positions"][mc_pos] += 1
         try:
             d["posterior"].append(float(row.get("em_posterior") or 0))
         except ValueError:
@@ -1787,12 +1783,6 @@ def load_mc_parameter_summary(mc_dir: Path) -> dict[str, dict[str, Any]]:
 
     out: dict[str, dict[str, Any]] = {}
     for char, d in counters.items():
-        def mode(counter: Counter) -> str:
-            if not counter:
-                return ""
-            # Deterministic tie-break: highest count, then lexical order.
-            return sorted(counter.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
-
         def mode_position() -> str:
             counter = d["positions"]
             if not counter:
@@ -1807,16 +1797,21 @@ def load_mc_parameter_summary(mc_dir: Path) -> dict[str, dict[str, Any]]:
             return sorted(tied)[0]
 
         n = d["n"]
+        primary = mode_position()
+        components = d["pos_components"].get(
+            primary,
+            ("", "", "", "", "", ""),
+        )
         out[char] = {
-            "mc_pos": mode_position(),
+            "mc_pos": primary,
             "mc_pos_count": len(d["positions"]),
             "mc_positions": tuple(sorted(d["positions"])),
-            "mc_initial": mode(d["initials"]),
-            "mc_voicing": mode(d["voicings"]),
-            "mc_she": mode(d["shes"]),
-            "mc_division": mode(d["divisions"]),
-            "mc_kaihe": mode(d["kaihes"]),
-            "mc_tone": mode(d["tones"]),
+            "mc_initial": components[0],
+            "mc_voicing": components[1],
+            "mc_she": components[2],
+            "mc_division": components[3],
+            "mc_kaihe": components[4],
+            "mc_tone": components[5],
             "mc_alignment_count": n,
             "mc_em_posterior_mean": round(sum(d["posterior"]) / len(d["posterior"]), 6)
             if d["posterior"]
