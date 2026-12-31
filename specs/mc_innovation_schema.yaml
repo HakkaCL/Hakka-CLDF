@@ -53,8 +53,8 @@ outputs:
       - "mc_kaihe"          # 開/合/''
       - "mc_tone"           # 平/上/去/入
       - "em_posterior"      # float [0, 1]
-      - "via_variant"       # 0 or 1 (matched via yitizi/ST bridge)
-      - "is_strict_1to1"    # 1 if char has single MC position and single reading in dialect
+      - "via_variant"       # 1 if the chosen position is not an own-character position (full/overlap variant or simp-trad bridge)
+      - "is_strict_1to1"    # 1 if the candidate set has a single position and the char has a single reading in the dialect
 
   mc_feature_catalog_json:
     filename: "mc_feature_catalog.json"

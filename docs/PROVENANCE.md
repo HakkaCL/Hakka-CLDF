@@ -1,6 +1,6 @@
 # Hakka-CLDF Provenance, Schema, and License Firewall
 
-> **Public Open-Source Release Scope (v0.1.2):** This public repository releases
+> **Public Open-Source Release Scope (v0.1.3):** This public repository releases
 > strictly the **231 open-source lects** (`229` base Hakka/She varieties + `2`
 > Meixian diachronic slices `meixian-1995` / `meixian-2020`, `17,775` character
 > parameters, `714,323` CLTS/BIPA forms, `21` BibTeX sources, and `105 × 231`
@@ -14,7 +14,7 @@ companion to `specs/cldf_contract.yaml` and `specs/mc_innovation_schema.yaml`.
 
 ## 1. Dataset at a glance
 
-| Module | Metadata | Tables (Public v0.1.2) |
+| Module | Metadata | Tables (Public v0.1.3) |
 |---|---|---|
 | Wordlist | `cldf/wordlist/Wordlist-metadata.json` | `languages.csv`, `parameters.csv`, `forms.csv`, `sources.bib` |
 | StructureDataset | `cldf/structure/StructureDataset-metadata.json` | `languages.csv`, `parameters.csv`, `codes.csv`, `values.csv`, `sources.bib` |
@@ -25,9 +25,9 @@ W4's Middle Chinese alignment/innovation output and is present only when
 `fixtures/mock_mc/` so the StructureDataset path can be tested end-to-end
 before W4 freezes its full matrix.
 
-### Wordlist row counts (Public v0.1.2 vs. full manuscript evaluation)
+### Wordlist row counts (Public v0.1.3 vs. full manuscript evaluation)
 
-| Table | Public v0.1.2 | Full manuscript (+13 Tongyong, non-redistributed) | Notes |
+| Table | Public v0.1.3 | Full manuscript (+13 Tongyong, non-redistributed) | Notes |
 |---|---:|---:|---|
 | `languages.csv` | **231** | 244 | 229 base + 2 Meixian slices (`+13` Tongyong sites withheld) |
 | `parameters.csv` | **17,775** | 19,122 | 17,775 character parameters (`+1,347` Tongyong concepts withheld) |
@@ -35,7 +35,7 @@ before W4 freezes its full matrix.
 | `cognates.csv` | — | 17,865 | Excluded from public release (5,201 Tongyong cognate sets retained only in private manuscript archive) |
 | `sources.bib` | **21 entries** | 22 entries | every citekey used by `Source` is defined |
 
-In the public v0.1.2 release, `forms.csv` contains **714,323** character rows
+In the public v0.1.3 release, `forms.csv` contains **714,323** character rows
 (706,722 base readings + 7,601 Meixian-slice rows). The 7,601
 Meixian-slice rows are intentional duplicates of parent `meixian` readings (see
 §4). The only dropped character readings are the two `lpa` placeholder rows
@@ -214,7 +214,7 @@ same treatment of `clts_broad`.
 Every public language row (231 total) carries one of three machine-readable
 licenses in `Source_License`:
 
-| License | Public v0.1.2 Rows | Scope |
+| License | Public v0.1.3 Rows | Scope |
 |---|---:|---|
 | `MIT` | 212 | MCPDict-derived lects (including the four historical slices) |
 | `CC BY 4.0` | 13 | HakkaCL standard (1) + core tables (10) + Meixian diachronic slices (2) |
@@ -228,7 +228,7 @@ The Tongyong 2004 dictionary (*Kejiahua Tongyong Cidian*, Luo et al., 2004) is
 an in-copyright lexical compilation. Even though our manuscript evaluation
 stripped all definitions, glosses, and example sentences down to abstract
 concept/cognate IDs, the entire 13-point Tongyong layer (`ty_*` / `cognates.csv`)
-is **withheld from the public v0.1.2 distribution** out of strict copyright
+is **withheld from the public v0.1.3 distribution** out of strict copyright
 deference.
 
 ## 7. Copyright firewall
@@ -274,7 +274,29 @@ The StructureDataset is built from three W4 files:
   `MC_Readings` with every 音韻地位 and 反切 for the character. The aligned
   primary position is placed first; `MC_Pos_Count` remains the distinct
   position count from the aligned table, while `MC_Readings` is the complete
-  Guangyun dictionary record.
+  record for the character: its 廣韻 rows plus positions evidenced by aligned
+  orthographic-variant readings (e.g. 為 includes both 平 and 去).
+
+### 8.1 Candidate model and variant priors
+
+The W4 alignment (`scripts/align_mc_231.py`) is a three-round EM over each
+lect's BIPA readings.  Candidate Guangyun positions are generated in three
+tiers:
+
+* **own character** positions — prior `1.0`;
+* **full orthographic variants** — YITIZI `=` groups, JihThex 全等 and
+  簡體/繁體 columns, 其他異體, and the OpenCC simplified→traditional bridge —
+  prior `0.25`;
+* **overlap variants** — YITIZI non-`=` groups and JihThex 語義交疊 — prior
+  `0.05`.
+
+The lower tiers are additive: a character that already has its own Guangyun
+position can still gain a missing reading from a full variant (e.g. 為 gains
+去聲 from 爲), while semantic-overlap evidence can only win when the
+phonological likelihood is strong.  YITIZI inline comments are stripped
+before parsing so gloss prose cannot leak into the candidate graph.  The
+reported `via_variant` records whether the *chosen* position came from a
+non-own tier.
 
 `state_code == "?"` means the W4 cell fell below `min_sample_size`. It is
 written as an empty `Value` and empty `Code_ID`, not as a fake code. This is the

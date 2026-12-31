@@ -157,7 +157,7 @@
           {
             "name": "MC_Readings",
             "datatype": "string",
-            "dc:description": "JSON array of [音韻地位, 反切] pairs from 廣韻.csv; the primary/aligned position is first when MC_Pos is present."
+            "dc:description": "JSON array of [音韻地位, 反切] pairs; the character's 廣韻 rows plus positions evidenced by aligned variant readings, with the primary position first when MC_Pos is present."
           },
           {
             "name": "MC_Initial",

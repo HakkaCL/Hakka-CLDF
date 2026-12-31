@@ -932,7 +932,7 @@ def test_structure_builder_deterministic(mock_structure_dir: Path, tmp_path: Pat
 def test_wordlist_mc_enrichment(parameters) -> None:
     """The shipped build used --mc-dir, so Part A carries W4 MC summaries."""
     mc_rows = [r for r in parameters if r["MC_Pos"]]
-    assert len(mc_rows) == 14582
+    assert len(mc_rows) == 14583
     one = next(r for r in parameters if r["ID"] == "CHAR_U4E00")
     assert one["MC_Pos"]
     assert one["MC_Initial"] == "影"
@@ -950,6 +950,11 @@ def test_wordlist_mc_enrichment(parameters) -> None:
         for r in parameters
         if r["Parameter_Type"] == "char" and r["MC_Pos"]
     )
+    wei = next(r for r in parameters if r["Name"] == "為")
+    wei_readings = json.loads(wei["MC_Readings"])
+    assert wei["MC_Pos"] == "云合三B支平"
+    assert {pos for pos, _ in wei_readings} == {"云合三B支平", "云合三B支去"}
+    assert all(fanqie for _pos, fanqie in wei_readings)
     # Concept rows never carry MC fields.
     assert all(not r["MC_Pos"] for r in parameters if r["Parameter_Type"] == "concept")
     assert all(
@@ -960,12 +965,21 @@ def test_wordlist_mc_enrichment(parameters) -> None:
 def test_wordlist_form_mc_alignment(forms) -> None:
     """Each lect-form carries the Guangyun position aligned to that reading."""
     huiyang_teach: dict[str, str] = {}
+    wei: dict[str, str] = {}
     for row in forms:
-        if row["Parameter_ID"] == "CHAR_U6559" and row["Language_ID"] == "huiyang":
+        if row["Language_ID"] != "huiyang":
+            continue
+        if row["Parameter_ID"] == "CHAR_U6559":
             huiyang_teach[row["Value"]] = row["MC_Pos"]
+        elif row["Parameter_ID"] == "CHAR_U70BA":
+            wei[row["Value"]] = row["MC_Pos"]
     assert huiyang_teach == {
         "kau5": "見開二肴去",
         "kau1": "見開二肴平",
+    }
+    assert wei == {
+        "vui2": "云合三B支平",
+        "vui5": "云合三B支去",
     }
 
 
@@ -995,6 +1009,13 @@ def test_guangyun_readings_parser(tmp_path) -> None:
         [("見開二肴平", "古肴"), ("見開二肴去", "古孝")],
     )
     assert merged == [["見開二肴去", "古孝"], ["見開二肴平", "古肴"]]
+    extended = build_cldf.merge_mc_readings(
+        "丙",
+        [("甲", "a")],
+        ("乙", "丙"),
+        {"乙": "b", "丙": "c"},
+    )
+    assert extended == [["丙", "c"], ["甲", "a"], ["乙", "b"]]
 
 
 def test_mc_parameter_summary_enrichment() -> None:

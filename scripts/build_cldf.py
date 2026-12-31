@@ -55,7 +55,7 @@ from typing import Any, Iterable, Iterator, Sequence
 # ---------------------------------------------------------------------------
 
 DATASET_ID = "hakka-cldf"
-DATASET_VERSION = "0.1.2"
+DATASET_VERSION = "0.1.3"
 DATASET_TITLE = (
     "Hakka-CLDF: Cross-Linguistic Phonological and Historical "
     "Dataset of 229 Hakka and She Varieties (1860-2024)"
@@ -405,8 +405,9 @@ def wordlist_metadata(*, include_cognates: bool = False) -> dict[str, Any]:
             "MC_Readings",
             datatype="string",
             description=(
-                "JSON array of [音韻地位, 反切] pairs from 廣韻.csv; "
-                "the primary/aligned position is first when MC_Pos is present."
+                "JSON array of [音韻地位, 反切] pairs; the character's 廣韻 rows "
+                "plus positions evidenced by aligned variant readings, with the "
+                "primary position first when MC_Pos is present."
             ),
         ),
         column("MC_Initial", datatype="string"),
@@ -1179,6 +1180,11 @@ def build_wordlist(
                 f"{sum(len(v) for v in guangyun_summary.values()):,} positions",
                 file=sys.stderr,
             )
+    guangyun_fanqie: dict[str, str] = {}
+    for char_readings in guangyun_summary.values():
+        for position, fanqie in char_readings:
+            if fanqie:
+                guangyun_fanqie.setdefault(position, fanqie)
     if mc_dir:
         form_alignment = load_mc_form_alignment(mc_dir)
         if not quiet:
@@ -1195,6 +1201,8 @@ def build_wordlist(
         mc_readings = merge_mc_readings(
             clean_cell(mc.get("mc_pos", "")),
             guangyun_summary.get(char, []),
+            mc.get("mc_positions", ()),
+            guangyun_fanqie,
         )
         param_rows.append(
             [
@@ -1695,12 +1703,16 @@ def load_guangyun_readings(path: Path) -> dict[str, list[tuple[str, str]]]:
 def merge_mc_readings(
     primary: str,
     readings: Sequence[tuple[str, str]],
+    extra_positions: Sequence[str] = (),
+    fanqie_by_position: dict[str, str] | None = None,
 ) -> list[list[str]]:
     """Put the aligned primary position first, then all remaining GY readings."""
     merged: list[list[str]] = []
     seen: set[str] = set()
     if primary:
         fanqie = next((fq for pos, fq in readings if pos == primary), "")
+        if not fanqie and fanqie_by_position:
+            fanqie = fanqie_by_position.get(primary, "")
         merged.append([primary, fanqie])
         seen.add(primary)
     for position, fanqie in readings:
@@ -1708,6 +1720,14 @@ def merge_mc_readings(
             continue
         seen.add(position)
         merged.append([position, fanqie])
+    for position in extra_positions:
+        if not position or position in seen:
+            continue
+        seen.add(position)
+        merged.append([
+            position,
+            (fanqie_by_position or {}).get(position, ""),
+        ])
     return merged
 
 
@@ -1724,6 +1744,7 @@ def load_mc_parameter_summary(mc_dir: Path) -> dict[str, dict[str, Any]]:
     counters: dict[str, dict[str, Any]] = defaultdict(
         lambda: {
             "positions": Counter(),
+            "own_positions": Counter(),
             "initials": Counter(),
             "voicings": Counter(),
             "shes": Counter(),
@@ -1754,6 +1775,9 @@ def load_mc_parameter_summary(mc_dir: Path) -> dict[str, dict[str, Any]]:
             value = clean_cell(row.get(key, ""))
             if value:
                 d[field_name][value] += 1
+        if d["positions"] and clean_cell(row.get("mc_pos", "")):
+            if str(row.get("via_variant", "")).strip() != "1":
+                d["own_positions"][clean_cell(row.get("mc_pos", ""))] += 1
         try:
             d["posterior"].append(float(row.get("em_posterior") or 0))
         except ValueError:
@@ -1769,10 +1793,24 @@ def load_mc_parameter_summary(mc_dir: Path) -> dict[str, dict[str, Any]]:
             # Deterministic tie-break: highest count, then lexical order.
             return sorted(counter.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
 
+        def mode_position() -> str:
+            counter = d["positions"]
+            if not counter:
+                return ""
+            top = max(counter.values())
+            tied = [key for key, count in counter.items() if count == top]
+            if len(tied) > 1:
+                own = d["own_positions"]
+                own_top = max(own.get(key, 0) for key in tied)
+                if own_top > 0:
+                    tied = [key for key in tied if own.get(key, 0) == own_top]
+            return sorted(tied)[0]
+
         n = d["n"]
         out[char] = {
-            "mc_pos": mode(d["positions"]),
+            "mc_pos": mode_position(),
             "mc_pos_count": len(d["positions"]),
+            "mc_positions": tuple(sorted(d["positions"])),
             "mc_initial": mode(d["initials"]),
             "mc_voicing": mode(d["voicings"]),
             "mc_she": mode(d["shes"]),

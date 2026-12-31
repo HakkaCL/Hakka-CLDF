@@ -432,6 +432,18 @@ def _xy_sort_key(xy: str) -> Tuple[int, str]:
     return (int(m.group(1)), m.group(2))
 
 
+def _project_relative(path: Path) -> str:
+    """Stable relative path for catalog inputs (no local absolute paths)."""
+    resolved = path.resolve()
+    try:
+        return resolved.relative_to(PROJECT).as_posix()
+    except ValueError:
+        try:
+            return "../" + resolved.relative_to(PROJECT.parent).as_posix()
+        except ValueError:
+            return str(path)
+
+
 def load_mc() -> Tuple[List[MCPosition], Dict[str, Tuple[int, ...]]]:
     """Load Guangyun positions and index them by character."""
     raw: Dict[str, Dict[str, Any]] = {}
@@ -491,20 +503,36 @@ def load_mc() -> Tuple[List[MCPosition], Dict[str, Tuple[int, ...]]]:
     return positions, char_pos
 
 
-def load_variants() -> Dict[str, Tuple[str, ...]]:
-    """Load yitizi/JihThex/STCharacters bridges (deterministic adjacency)."""
-    adj: Dict[str, set] = defaultdict(set)
+def load_variants() -> Tuple[
+    Dict[str, Tuple[str, ...]],
+    Dict[str, Tuple[str, ...]],
+]:
+    """Load orthographic variants in two evidence tiers.
+
+    Returns ``(equivalence, overlap)`` adjacency maps.  Equivalence contains
+    full glyph equivalence (YITIZI ``=`` groups, JihThex 全等), JihThex
+    simplified/traditional forms, 其他異體, and OpenCC's ST bridge.  Overlap
+    contains YITIZI's non-``=`` groups and JihThex's 語義交疊 column; these can
+    supply a missing reading (e.g. 㨾 for 樣) but must receive a lower prior.
+
+    Inline YITIZI comments are stripped before parsing: they contain example
+    prose whose Hanzi previously leaked into the adjacency.
+    """
+    equivalent: Dict[str, set] = defaultdict(set)
+    overlap: Dict[str, set] = defaultdict(set)
     if YITIZI.exists():
         for line in YITIZI.read_text(encoding="utf-8").splitlines():
-            s = line.strip()
-            if not s or s.startswith("#") or ">" in s:
+            s = line.split("#", 1)[0].strip()
+            if not s or ">" in s:
                 continue
+            is_equiv = s.startswith("=")
             chars = s.lstrip("=")
             if len(chars) < 2:
                 continue
-            for c in chars:
-                if len(c) == 1:
-                    adj[c].update(chars)
+            han = [c for c in chars if HANZI_RE.fullmatch(c)]
+            target = equivalent if is_equiv else overlap
+            for c in han:
+                target[c].update(x for x in han if x != c)
     for path in (JIH, THAJIH):
         if not path.exists():
             continue
@@ -512,14 +540,27 @@ def load_variants() -> Dict[str, Tuple[str, ...]]:
             if not line or line.startswith("#"):
                 continue
             cols = line.split(",")
-            if len(cols) >= 2 and len(cols[0]) == 1:
-                c0 = cols[0]
-                for cell in cols[1:]:
-                    for v in cell:
-                        if len(v) == 1 and "\u3400" <= v <= "\u9fff":
-                            adj[c0].add(v)
-                            adj[v].add(c0)
-    # OpenCC simplified -> traditional bridge
+            if len(cols) < 2 or len(cols[0]) != 1:
+                continue
+            c0 = cols[0]
+            if path == JIH:
+                # 字, 全等, 語義交疊, 簡體, 繁體
+                equiv_cells = [cols[1]] + cols[3:]
+                overlap_cells = [cols[2]]
+            else:
+                equiv_cells = cols[1:]
+                overlap_cells = []
+            for cell in equiv_cells:
+                for v in cell:
+                    if HANZI_RE.fullmatch(v) and v != c0:
+                        equivalent[c0].add(v)
+                        equivalent[v].add(c0)
+            for cell in overlap_cells:
+                for v in cell:
+                    if HANZI_RE.fullmatch(v) and v != c0:
+                        overlap[c0].add(v)
+                        overlap[v].add(c0)
+    # OpenCC simplified -> traditional bridge.
     if STCHAR.exists():
         for line in STCHAR.read_text(encoding="utf-8").splitlines():
             if not line or line.startswith("#"):
@@ -529,8 +570,11 @@ def load_variants() -> Dict[str, Tuple[str, ...]]:
                 s = parts[0]
                 for v in parts[1].split():
                     if len(v) == 1:
-                        adj[s].add(v)
-    return {k: tuple(sorted(v)) for k, v in adj.items()}
+                        equivalent[s].add(v)
+    return (
+        {k: tuple(sorted(v)) for k, v in equivalent.items()},
+        {k: tuple(sorted(v)) for k, v in overlap.items()},
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -632,28 +676,62 @@ def add_meixian_slices(rows_by: Dict[str, List[Reading]]) -> None:
 # EM alignment
 # ---------------------------------------------------------------------------
 
+class CandidateSet(NamedTuple):
+    indices: Tuple[int, ...]
+    own_indices: Tuple[int, ...]
+    priors: Tuple[float, ...]
+    via_any: int
+
+
+EQUIVALENT_PRIOR = 0.25
+OVERLAP_PRIOR = 0.05
+
+
 def make_candidate_lookup(
     char_pos: Dict[str, Tuple[int, ...]],
-    variants: Dict[str, Tuple[str, ...]],
+    equivalent: Dict[str, Tuple[str, ...]],
+    overlap: Dict[str, Tuple[str, ...]],
 ):
-    """Return a memoised ``char -> (position_indices, via_variant)`` function."""
-    cache: Dict[str, Tuple[Tuple[int, ...], int]] = {}
+    """Return a memoised candidate set for each character.
 
-    def get(ch: str) -> Tuple[Tuple[int, ...], int]:
+    A character's own Guangyun positions are always retained.  Positions from
+    full-equivalence variants and simplified/traditional forms are added even
+    when the character already has its own positions (e.g. 為 gains 去聲 from
+    爲).  Overlap variants are retained as a weaker tier so that they can fill
+    genuine coverage gaps without easily overriding own-character readings.
+    """
+    cache: Dict[str, CandidateSet] = {}
+
+    def get(ch: str) -> CandidateSet:
         hit = cache.get(ch)
         if hit is not None:
             return hit
-        if ch in char_pos:
-            out = char_pos[ch]
-            via = 0
-        else:
-            idxs = set()
-            for v in variants.get(ch, ()):
-                idxs.update(char_pos.get(v, ()))
-            out = tuple(sorted(idxs))
-            via = 1 if out else 0
-        cache[ch] = (out, via)
-        return out, via
+        own = char_pos.get(ch, ())
+        own_set = set(own)
+        equivalent_extra: set[int] = set()
+        for v in equivalent.get(ch, ()):
+            equivalent_extra.update(char_pos.get(v, ()))
+        overlap_extra: set[int] = set()
+        for v in overlap.get(ch, ()):
+            overlap_extra.update(char_pos.get(v, ()))
+        idxs = own_set | equivalent_extra | overlap_extra
+        out = tuple(sorted(idxs))
+        priors = tuple(
+            1.0
+            if idx in own_set
+            else EQUIVALENT_PRIOR
+            if idx in equivalent_extra
+            else OVERLAP_PRIOR
+            for idx in out
+        )
+        candidate_set = CandidateSet(
+            indices=out,
+            own_indices=tuple(own),
+            via_any=1 if (idxs - set(own)) else 0,
+            priors=priors,
+        )
+        cache[ch] = candidate_set
+        return candidate_set
 
     return get
 
@@ -670,19 +748,27 @@ def em_align_lect(
     (earlier) 小韻 number.
     """
     reading_count: Counter = Counter(r.char for r in rows)
-    items: List[Tuple[str, str, str, str, Tuple[int, ...]]] = []
+    items: List[
+        Tuple[str, str, str, Tuple[int, ...], str, Tuple[float, ...]]
+    ] = []
     for r in rows:
-        cands, _via = get_cand(r.char)
+        candidate_set = get_cand(r.char)
+        cands = candidate_set.indices
         if not cands:
             continue
         onset = norm_onset(r.onset)
         fin = r.medial + r.nucleus + _last_token(r.coda)
-        items.append((onset, fin, r.tone, cands, r.char))  # type: ignore[arg-type]
+        items.append(
+            (onset, fin, r.tone, cands, r.char, candidate_set.priors)
+        )
     if not items:
         return []
 
-    # Uniform initial weights.
-    weights: List[List[float]] = [[1.0 / len(it[3])] * len(it[3]) for it in items]
+    # Initialise from the own-vs-variant prior.
+    weights: List[List[float]] = []
+    for _, _, _, _cands, _, priors in items:
+        total = sum(priors) or 1.0
+        weights.append([w / total for w in priors])
     n_ini = max((p.ini_ctx for p in positions), default=0) + 1
     n_fin = max((p.fin_ctx for p in positions), default=0) + 1
     n_tone = max((p.tone_ctx for p in positions), default=0) + 1
@@ -691,7 +777,7 @@ def em_align_lect(
         ci = [Counter() for _ in range(n_ini)]
         cf = [Counter() for _ in range(n_fin)]
         ct = [Counter() for _ in range(n_tone)]
-        for (onset, fin, tone, cands, _ch), ws in zip(items, weights):
+        for (onset, fin, tone, cands, _ch, _priors), ws in zip(items, weights):
             for pos_idx, w in zip(cands, ws):
                 p = positions[pos_idx]
                 ci[p.ini_ctx][onset] += w
@@ -701,14 +787,14 @@ def em_align_lect(
         cf_tot = [sum(c.values()) for c in cf]
         ct_tot = [sum(c.values()) for c in ct]
         new_weights: List[List[float]] = []
-        for onset, fin, tone, cands, _ch in items:
+        for onset, fin, tone, cands, _ch, priors in items:
             ws: List[float] = []
-            for pos_idx in cands:
+            for pos_idx, prior in zip(cands, priors):
                 p = positions[pos_idx]
                 pi = (ci[p.ini_ctx][onset] + 0.1) / (ci_tot[p.ini_ctx] + 2.0)
                 pf = (cf[p.fin_ctx][fin] + 0.1) / (cf_tot[p.fin_ctx] + 5.0)
                 pt = (ct[p.tone_ctx][tone] + 0.1) / (ct_tot[p.tone_ctx] + 1.0)
-                ws.append(pi * pf * pt)
+                ws.append(pi * pf * pt * prior)
             tot = sum(ws) or 1.0
             new_weights.append([w / tot for w in ws])
         weights = new_weights
@@ -716,7 +802,8 @@ def em_align_lect(
     aligned: List[Tuple[Reading, MCPosition, float, int]] = []
     item_i = 0
     for r in rows:
-        cands, _via = get_cand(r.char)
+        candidate_set = get_cand(r.char)
+        cands = candidate_set.indices
         if not cands:
             continue
         ws = weights[item_i]
@@ -2678,10 +2765,10 @@ def build_catalog(lect_count: int) -> Dict[str, Any]:
             "total_count": lect_count,
         },
         "inputs": {
-            "normalized_chars": str(NORMALIZED),
-            "guangyun_csv": str(GY_CSV),
-            "hakka_db": str(Hakka_DB),
-            "subgroup_fix_map": str(SUBGROUP_MAP),
+            "normalized_chars": _project_relative(NORMALIZED),
+            "guangyun_csv": _project_relative(GY_CSV),
+            "hakka_db": _project_relative(Hakka_DB),
+            "subgroup_fix_map": _project_relative(SUBGROUP_MAP),
         },
         "feature_count": len(features),
         "domain_counts": {d: domain_counts.get(d, 0) for d in DOMAINS},
@@ -2783,12 +2870,16 @@ def run(
     t0 = time.time()
     out_dir.mkdir(parents=True, exist_ok=True)
     positions, char_pos = load_mc()
-    variants = load_variants()
+    equivalent_variants, overlap_variants = load_variants()
     forms = load_forms()
     rows_by, stats = load_readings(forms, keep_slugs=keep_slugs)
     if keep_slugs is None or "meixian" in keep_slugs:
         add_meixian_slices(rows_by)
-    get_cand = make_candidate_lookup(char_pos, variants)
+    get_cand = make_candidate_lookup(
+        char_pos,
+        equivalent_variants,
+        overlap_variants,
+    )
 
     lects = sorted(rows_by)
     tiers = load_tier_map()
@@ -2820,7 +2911,8 @@ def run(
                 w.writerow(ALIGNED_COLUMNS)
                 for slug in lects:
                     for r, pos, post, strict in sorted(aligned_by[slug], key=lambda x: (x[0].char, x[0].seq)):
-                        _cands, via = get_cand(r.char)
+                        candidate_set = get_cand(r.char)
+                        via = 0 if pos.idx in candidate_set.own_indices else 1
                         w.writerow([
                             slug, r.char, r.seq, r.bipa, r.broad, r.onset, r.medial,
                             r.nucleus, r.coda, r.tone, r.contour, pos.pos,
