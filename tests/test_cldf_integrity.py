@@ -957,6 +957,18 @@ def test_wordlist_mc_enrichment(parameters) -> None:
     )
 
 
+def test_wordlist_form_mc_alignment(forms) -> None:
+    """Each lect-form carries the Guangyun position aligned to that reading."""
+    huiyang_teach: dict[str, str] = {}
+    for row in forms:
+        if row["Parameter_ID"] == "CHAR_U6559" and row["Language_ID"] == "huiyang":
+            huiyang_teach[row["Value"]] = row["MC_Pos"]
+    assert huiyang_teach == {
+        "kau5": "見開二肴去",
+        "kau1": "見開二肴平",
+    }
+
+
 def test_guangyun_readings_parser(tmp_path) -> None:
     import build_cldf
 

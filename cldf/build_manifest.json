@@ -1,10 +1,10 @@
 {
   "dataset": "hakka-cldf",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "modules": {
     "wordlist": {
       "dataset": "hakka-cldf",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "module": "wordlist",
       "counts": {
         "languages_total": 231,
@@ -58,7 +58,8 @@
       "inputs": {
         "normalized_chars_sha256": "09edfe522865803c7a0a2597095ccff99d6426585832f88643ff4b1864a95498",
         "hakka_db_sha256": "0dbcacf2f4ef69916023526f3f400284c5daf1fe0a599548ca5c276033bc7fdb",
-        "guangyun_sha256": "f2b66197355d4fbff0776ab34e4aece817363b00446fbcf08e2f1677a7ac0c5f"
+        "guangyun_sha256": "f2b66197355d4fbff0776ab34e4aece817363b00446fbcf08e2f1677a7ac0c5f",
+        "mc_aligned_sha256": "1f3e173da34c89ec4df7c41ef6aa9fc9abad737a35ebf2a32d9e0d856b1f39af"
       },
       "files": {
         "languages.csv": {
@@ -71,7 +72,7 @@
         },
         "forms.csv": {
           "rows": 714323,
-          "sha256": "868d5c8f93c4d780423717f88287fc4e4be553f197235695f5366d04074ee49e"
+          "sha256": "036552c8dac49b6d56793bfb104d7c779cb524581a8a2edebe0652002adcac86"
         },
         "sources.bib": {
           "rows": null,
@@ -79,13 +80,13 @@
         },
         "Wordlist-metadata.json": {
           "rows": null,
-          "sha256": "c47a41c7b32a267ef0a422c849376c65cb53d614cfcbb9e2d6a9fae6efa1c567"
+          "sha256": "b958d71ea4f7f4457939cd2d7e6ff633d5553198f1d5751a513db03c90bb7950"
         }
       }
     },
     "structure": {
       "dataset": "hakka-cldf",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "module": "structure",
       "mc_dir": "data/mc",
       "counts": {

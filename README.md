@@ -15,7 +15,7 @@ pipeline across **229 open-source Hakka and She varieties (1860–2024)**.
 ## 核心內容
 
 - **CLDF 1.2 雙模組數據集（`cldf/`）**：
-  - `cldf/wordlist/`（Wordlist）：231 個語言條目（225 現代點＋4 歷史文獻斷面 1860–1926＋2 梅縣歷時斷面）、17,775 個漢字參數（附《廣韻》完整音韻地位與反切，`MC_Readings` 為 JSON 陣列，主音排首位）與 714,323 條 CLTS/BIPA 切分讀音，零錯誤通過 `cldf validate`。
+  - `cldf/wordlist/`（Wordlist）：231 個語言條目（225 現代點＋4 歷史文獻斷面 1860–1926＋2 梅縣歷時斷面）、17,775 個漢字參數（附《廣韻》完整音韻地位與反切，`MC_Readings` 為 JSON 陣列，主音排首位）與 714,323 條 CLTS/BIPA 切分讀音（每條讀音另附 `MC_Pos`／`MC_EM_Posterior` 逐腔對齊），零錯誤通過 `cldf validate`。
   - `cldf/structure/`（StructureDataset）：105 項中古音演變與區域同言線特徵（96 項系統發生特徵＋9 項標誌性同言線）× 231 方言點，合計 24,255 筆結構編碼與 663 個狀態碼。
 - **系統發生與客畬關係（`data/wp4/e1/`）**：225 個現代方言點的 96 特徵分支學 Gower 距離矩陣、CLTS 寬式音韻距離矩陣、標準 Holland (2002) `δ` / Gray (2010) `Q`-殘差診斷、SplitsTree/BEAST NEXUS 與客畬共享特徵檢驗。
 - **82 個方言島七原鄉溯源（`data/wp4/e2/`）**：覆蓋 42 個嚴格方言島與 40 個遷徙擴散點（川渝、廣西、臺灣、海南、東南亞等），估計七大原鄉祖源混合權重、全 82 目標跨 8 條遷徙流組間檢定與多變量 OLS 接觸生態模型。
@@ -42,7 +42,7 @@ Hakka-CLDF/
   tests/                   # pycldf 校驗、覆蓋率與版權防火牆測試套件
 ```
 
-> 註：`cldf/wordlist/forms.csv`（約 82 MB）與大型中間表 `data/normalized_chars.tsv.gz`、`data/mc/mc_aligned_231.tsv.gz` 依 `.gitignore` 排除於 Git 之外；可直接自 [GitHub Releases (`v0.1.1`)](https://github.com/HakkaCL/Hakka-CLDF/releases/tag/v0.1.1) 下載預編譯之 `hakka-cldf-v0.1.1-cldf.tar.gz`（含 SHA-256 校驗碼），或由本地 `scripts/build_cldf.py` 確定性重建。
+> 註：`cldf/wordlist/forms.csv`（約 82 MB）與大型中間表 `data/normalized_chars.tsv.gz`、`data/mc/mc_aligned_231.tsv.gz` 依 `.gitignore` 排除於 Git 之外；可直接自 [GitHub Releases (`v0.1.2`)](https://github.com/HakkaCL/Hakka-CLDF/releases/tag/v0.1.2) 下載預編譯之 `hakka-cldf-v0.1.2-cldf.tar.gz`（含 SHA-256 校驗碼），或由本地 `scripts/build_cldf.py` 確定性重建。
 
 ---
 
@@ -68,7 +68,7 @@ python3 -m venv .venv
 ## 授權、資料分層與引用
 
 - **程式碼與腳本**：[MIT License](LICENSE)。
-- **兩層版權防火牆（Public v0.1.1 vs. 論文評估層）**：
-  - **本公開倉庫（v0.1.1）**僅收錄純開源授權層的 **231 個語言條目**（229 基礎變體＋2 梅縣歷時斷面）、**17,775 個漢字參數**、**714,323 條 CLTS/BIPA 讀音**、**21 條 BibTeX 來源**與 **231 × 105 中古音結構矩陣**，**嚴格排除任何版權詞典釋義、例句及受限書目詞表**；全部資料均逐行保留上游來源與授權標記（[MCPDict](https://github.com/osfans/MCPDict) `MIT`、HKILANG `MIT`、[`Hakka-Char-Tables`](https://github.com/HakkaCL/Hakka-Char-Tables) `CC BY 4.0`、臺灣教育部《臺灣客語辭典》`CC BY-ND 3.0 TW`、[nk2028/qieyun-data](https://github.com/nk2028/qieyun-data) `CC0` / `CC BY 4.0`），詳見 [docs/PROVENANCE.md](docs/PROVENANCE.md)。
+- **兩層版權防火牆（Public v0.1.2 vs. 論文評估層）**：
+  - **本公開倉庫（v0.1.2）**僅收錄純開源授權層的 **231 個語言條目**（229 基礎變體＋2 梅縣歷時斷面）、**17,775 個漢字參數**、**714,323 條 CLTS/BIPA 讀音**、**21 條 BibTeX 來源**與 **231 × 105 中古音結構矩陣**，**嚴格排除任何版權詞典釋義、例句及受限書目詞表**；全部資料均逐行保留上游來源與授權標記（[MCPDict](https://github.com/osfans/MCPDict) `MIT`、HKILANG `MIT`、[`Hakka-Char-Tables`](https://github.com/HakkaCL/Hakka-Char-Tables) `CC BY 4.0`、臺灣教育部《臺灣客語辭典》`CC BY-ND 3.0 TW`、[nk2028/qieyun-data](https://github.com/nk2028/qieyun-data) `CC0` / `CC BY 4.0`），詳見 [docs/PROVENANCE.md](docs/PROVENANCE.md)。
   - **論文受限評估層（不隨本公開倉庫再散布）**：配套論文在 RQ1 額外對照之 13 點《客家話通用詞典》（羅美珍等，2004）概念同源矩陣（1,347 概念、17,865 條詞形／同源編碼）出於版權尊重不公開再散布，僅於論文私有複現檔保留；其餘 229 變體音韻、支序、方言島、百年歷時音變與驚奇度審計皆可完全基於本公開倉庫複現。
 - **學術引用**：詳見 [CITATION.cff](CITATION.cff)。

@@ -336,6 +336,15 @@
           {
             "name": "Provenance_License",
             "datatype": "string"
+          },
+          {
+            "name": "MC_Pos",
+            "datatype": "string",
+            "dc:description": "Guangyun position aligned to this Hakka form."
+          },
+          {
+            "name": "MC_EM_Posterior",
+            "datatype": "decimal"
           }
         ],
         "primaryKey": [

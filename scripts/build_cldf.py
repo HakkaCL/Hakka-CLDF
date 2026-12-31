@@ -55,7 +55,7 @@ from typing import Any, Iterable, Iterator, Sequence
 # ---------------------------------------------------------------------------
 
 DATASET_ID = "hakka-cldf"
-DATASET_VERSION = "0.1.1"
+DATASET_VERSION = "0.1.2"
 DATASET_TITLE = (
     "Hakka-CLDF: Cross-Linguistic Phonological and Historical "
     "Dataset of 229 Hakka and She Varieties (1860-2024)"
@@ -448,6 +448,12 @@ def wordlist_metadata(*, include_cognates: bool = False) -> dict[str, Any]:
         column("Is_Dirty", datatype="integer"),
         column("Is_Multisyllable", datatype="integer"),
         column("Provenance_License", datatype="string"),
+        column(
+            "MC_Pos",
+            datatype="string",
+            description="Guangyun position aligned to this Hakka form.",
+        ),
+        column("MC_EM_Posterior", datatype="decimal"),
     ]
     cognate_columns = [
         column("ID", property_name="id", required=True, datatype=ID_DATATYPE),
@@ -1160,6 +1166,7 @@ def build_wordlist(
     # MC enrichment --------------------------------------------------------
     mc_summary: dict[str, dict[str, Any]] = {}
     guangyun_summary: dict[str, list[tuple[str, str]]] = {}
+    form_alignment: dict[tuple[str, str, int], tuple[str, str]] = {}
     if mc_dir:
         mc_summary = load_mc_parameter_summary(mc_dir)
         if not quiet:
@@ -1170,6 +1177,13 @@ def build_wordlist(
             print(
                 f"  Guangyun readings: {len(guangyun_summary):,} characters, "
                 f"{sum(len(v) for v in guangyun_summary.values()):,} positions",
+                file=sys.stderr,
+            )
+    if mc_dir:
+        form_alignment = load_mc_form_alignment(mc_dir)
+        if not quiet:
+            print(
+                f"  MC form alignments: {len(form_alignment):,} per-lect forms",
                 file=sys.stderr,
             )
 
@@ -1307,6 +1321,8 @@ def build_wordlist(
         "Is_Dirty",
         "Is_Multisyllable",
         "Provenance_License",
+        "MC_Pos",
+        "MC_EM_Posterior",
     ]
 
     def char_form_rows() -> Iterator[list[Any]]:
@@ -1339,6 +1355,10 @@ def build_wordlist(
             form = "".join(segments)
             source = source_keys_for(lang, row.get("source", ""))
             stats.source_counts[source] += 1
+            mc_pos, mc_posterior = form_alignment.get(
+                (slug, char, int(row["seq"])),
+                ("", ""),
+            )
 
             common = [
                 param_id,
@@ -1367,7 +1387,7 @@ def build_wordlist(
             base_id = f"c_{lang.id}_{param_id}_{int(row['seq'])}"
             if not ID_PATTERN.match(base_id):
                 raise ValueError(f"invalid form ID: {base_id!r}")
-            yield [base_id, lang.id, *common]
+            yield [base_id, lang.id, *common, mc_pos, mc_posterior]
             stats.char_forms_base += 1
 
             # Diachronic slices duplicate the parent rows intentionally: the
@@ -1407,6 +1427,8 @@ def build_wordlist(
                         row.get("is_dirty", "0"),
                         row.get("is_multisyllable", "0"),
                         sl.source_license,
+                        mc_pos,
+                        mc_posterior,
                     ]
                     stats.char_forms_slices += 1
 
@@ -1459,6 +1481,8 @@ def build_wordlist(
                 0,
                 is_multi,
                 lang.source_license,
+                "",
+                "",
             ]
             cog_row = [
                 f"cog_{fid}",
@@ -1561,6 +1585,10 @@ def build_wordlist(
     }
     if guangyun_path:
         manifest_inputs["guangyun_sha256"] = sha256_file(guangyun_path)
+    if mc_dir:
+        aligned_path = _resolve_mc_file(mc_dir, "mc_aligned_231", ".tsv")
+        if aligned_path:
+            manifest_inputs["mc_aligned_sha256"] = sha256_file(aligned_path)
     manifest_file_names = [
         "languages.csv",
         "parameters.csv",
@@ -1610,6 +1638,26 @@ def _resolve_mc_file(mc_dir: Path, stem: str, suffix: str) -> Path | None:
         if candidate.exists():
             return candidate
     return None
+
+
+def load_mc_form_alignment(mc_dir: Path) -> dict[tuple[str, str, int], tuple[str, str]]:
+    """Load per-reading Guangyun alignment from the W4 aligned table."""
+    path = _resolve_mc_file(mc_dir, "mc_aligned_231", ".tsv")
+    if path is None:
+        return {}
+    out: dict[tuple[str, str, int], tuple[str, str]] = {}
+    for row in read_tsv(path):
+        slug = row.get("dialect_slug", "").strip()
+        char = row.get("char", "").strip()
+        seq_raw = row.get("seq", "").strip()
+        mc_pos = row.get("mc_pos", "").strip()
+        if not slug or not char or not seq_raw.isdigit() or not mc_pos:
+            continue
+        out[(slug, char, int(seq_raw))] = (
+            mc_pos,
+            row.get("em_posterior", "").strip(),
+        )
+    return out
 
 
 GUANGYUN_HAN_RE = re.compile(
