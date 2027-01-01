@@ -4,7 +4,7 @@ message: "If you use Hakka-CLDF or its computational dialectology pipelines in y
 type: dataset
 version: "0.1.4"
 date-released: "2027-01-01"
-license: MIT
+license: CC-BY-4.0
 repository-code: "https://github.com/HakkaCL/Hakka-CLDF"
 url: "https://github.com/HakkaCL/Hakka-CLDF"
 authors:
