@@ -8,9 +8,7 @@ license: MIT
 repository-code: "https://github.com/HakkaCL/Hakka-CLDF"
 url: "https://github.com/HakkaCL/Hakka-CLDF"
 authors:
-  - family-names: Huang
-    given-names: Junxin
-    affiliation: "Hong Kong Baptist University; HakkaCL"
+  - name: "HakkaCL contributors"
 keywords:
   - Hakka
   - Shehua
