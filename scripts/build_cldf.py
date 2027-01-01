@@ -55,7 +55,7 @@ from typing import Any, Iterable, Iterator, Sequence
 # ---------------------------------------------------------------------------
 
 DATASET_ID = "hakka-cldf"
-DATASET_VERSION = "0.1.4"
+DATASET_VERSION = "0.1.5"
 DATASET_TITLE = (
     "Hakka-CLDF: Cross-Linguistic Phonological and Historical "
     "Dataset of 229 Hakka and She Varieties (1860-2024)"
